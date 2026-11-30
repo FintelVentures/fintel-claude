@@ -1,7 +1,7 @@
 {
   "name": "fintel",
-  "version": "0.4.0",
-  "description": "Research stocks, funds, public manager portfolios, market breadth and macroeconomic series with 30 Fintel skills.",
+  "version": "0.4.1",
+  "description": "Research global equities, funds, options, and macroeconomic data with Fintel. Explore prices, company financials, earnings, ownership, short interest, and market breadth. Build stock screens and use watchlists, alerts, and private research tools with 30 guided workflows.",
   "author": {
     "name": "Fintel",
     "url": "https://fintel.io",
