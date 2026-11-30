@@ -11,10 +11,18 @@ SEC supports annual/quarterly statements and TTM additive income/cash-flow proje
 per-metric evidence, missing/conflicting lines, filing cohorts and revision reconciliation.
 Quarters follow observed fiscal boundaries; compatible YTD subtraction needs the returned
 same-filing proof. When present, `asFiledDifferences` shows fiscal Q4 estimates calculated from
-the original annual 10-K and nine-month 10-Q. Cite both filings and preserve the unverified
-revision status. Keep these estimates out of ratios and TTM. TTM needs four contiguous reconciled
-quarters: never sum balances, EPS or
-weighted shares. FCF is CFO minus reported PP&E payments, preserving signs. Returned margins are
+the original annual 10-K and nine-month 10-Q. A Q4 estimate can also appear in `values` with
+the `as_filed_q4_estimate_revision_unverified` metric warning when both originals agree with the
+selected facts. `period=ytd` with `source=sec` and `kind=cash_flow` returns cumulative amounts
+as reported from the fiscal year start. Standalone cash-flow estimates can appear in `values`
+with the `as_filed_cash_flow_estimate_revision_unverified` warning. Cite both filings and keep
+these estimates out of free cash flow, ratios and TTM.
+`revenue_reported_net_of_interest_expense` identifies revenue on that reported basis. Preserve
+the basis when comparing issuers. SEC TTM at a fiscal year-end uses
+reported annual flows. At an interim end, it can use the preceding 10-K as filed plus the change
+between comparable YTD values from one 10-Q. Preserve the evidence warning about revisions to
+the annual base. Four contiguous reconciled quarters can also support an interim result.
+FCF is CFO minus reported PP&E payments, preserving signs. Returned margins are
 fractions and dividend coverage is a multiple; use positive denominators, compatible currencies
 and joint revision evidence. A withheld ratio remains unavailable. Company Facts lacks original
 XBRL contexts/dimensions and does not reconstruct historical public knowledge.
@@ -36,11 +44,17 @@ values, financial/quote dates and `filing_provenance`, including share/ADR/FX ev
 `availability_fallback`. A retained baseline awaiting evidence retains its original effective
 date; it is not a newly verified quote or a current market cap. Null values and failed valuation
 validation must not be reconstructed from diagnostic components. These estimates are not certified
-for publication-time backtests.
+for publication-time backtests. For a calculation audit, inspect `meta.calculation_provenance`
+and `meta.calculation_provenance_status` when returned. Preserve exact decimal values and the
+selected source references. If replay is restricted, explain `meta.restriction_message` and
+any disclosed `restricted_inputs`; leave restricted operands unknown.
 
 `fintel.get_last_price` returns a retained trade or EOD fallback, not a feed heartbeat. Preserve
-`is_eod_fallback`, `as_of`, `as_of_date`, `freshness_class` and `freshness_status`. EOD fallback has
-no trade timestamp and does not itself mean stale. `is_quote_stale` is deprecated/null. For close
+`is_eod_fallback`, `as_of`, `as_of_date`, `freshness_class` and `freshness_status`. A retained trade
+is stale after seven UTC calendar days or when its market date precedes a newer traded close.
+An EOD close is stale after four UTC calendar days. Missing or future-dated observations are
+unavailable. For EOD fallback, report the closing date and leave the trade timestamp unknown.
+Use `meta.freshness_status` for freshness. For close
 comparisons use `last_eod_close` with `last_eod_close_date`, or date-matched bars. `previous_close`
 is strictly before the retained trade's market date (or fallback date), not necessarily the newest
 EOD bar. Range and volume can be unavailable when the retained trade predates newer bars; never
@@ -56,5 +70,5 @@ claims differ from omitted claims. There is no automatic forecast construction o
 Evaluation cases:
 - SEC TTM has one unreconciled quarter: report missing evidence; do not sum mixed filings or EPS.
 - A market cap carries a retained baseline: retain its original date and pending-evidence status.
-- EOD fallback after a missing trade: show closing date, unknown freshness and no invented timestamp.
+- EOD fallback after a missing trade: show the closing date and returned freshness, with no trade timestamp.
 - Screen price differs from a retained trade: compare date-matched daily closes before alleging an error.

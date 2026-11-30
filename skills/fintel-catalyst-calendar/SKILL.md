@@ -14,7 +14,9 @@ may also have `fintel.get_security_biotech_catalysts`; use returned published ID
 
 A dated list, soonest first, each item with the event, the date, whether the date is confirmed or
 estimated, and why it matters. Preserve date uncertainty; never present an estimated date as firm.
-Rank by likely relevance and note anything you could not check.
+Rank by likely relevance and note anything you could not check. For dividends, preserve the
+listing identity, ex-date, amount and currency when returned. A dividend amount, projected
+annual payout and yield each represent a different measure.
 
 ## Conventions (all Fintel skills)
 

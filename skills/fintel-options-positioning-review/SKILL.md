@@ -13,6 +13,10 @@ Contract: `options_positioning_review` / `options-positioning-review-v1`.
 
 Call all four required tools: `fintel.get_security_options_flow_sentiment`, `fintel.get_security_options_sentiment_by_expiration`, `fintel.get_security_implied_volatility` and `fintel.get_security_gamma_exposure`. Optional expiration analysis, positioning walls or current range may add context when available. Expiration analysis defaults to session and expiration-bucket totals. Request `include_detail=true` for entitled 0DTE intraday flow, strikes and the expiration heatmap. Preserve quote/session/expiration dates and distinguish live, completed-session and end-of-day records.
 
+When `meta.preview` is true, report the available sessions and any withheld fields. A single
+session supports a snapshot, so leave multi-session trends unassessed. Compute an expiration
+put/call ratio only when both sides are present on the same basis.
+
 Check coverage and timestamps first, then select optional positioning, flow or volatility detail according to the user's question. Explain flow, positioning, volatility, gamma, counterevidence and coverage, matching sessions before interpreting agreement or disagreement.
 
 Require gamma units, formula, multiplier, dollar scaling, move size and position-sign assumptions before interpreting exposure or walls; modeled open-interest exposure is not observed dealer inventory. Require quote quality and construction metadata before interpreting IV surfaces. Keep close/last-trade prices, EOD quotes, nominal 15:45 Greeks/spot and session volume/open interest separate. Check chain selection bounds, omitted counts and pagination before treating contracts as the universe. Inspect per-field IV-history dates, age and carry-forward provenance; repeated values alone do not prove a bug or freshness.

@@ -1,7 +1,7 @@
 {
   "name": "fintel",
-  "version": "0.3.2",
-  "description": "Research stocks, funds and public manager portfolios with 28 Fintel skills, including company briefings, earnings, peer comparisons, dividends, reverse valuation, short squeezes, options investigations and watchlist briefings.",
+  "version": "0.4.0",
+  "description": "Research stocks, funds, public manager portfolios, market breadth and macroeconomic series with 30 Fintel skills.",
   "author": {
     "name": "Fintel",
     "url": "https://fintel.io",

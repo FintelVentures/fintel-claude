@@ -4,6 +4,7 @@ Discover supported countries with `fintel.list_market_breadth`, then call
 `fintel.get_market_breadth` with a returned country. Default reads return the latest accepted
 observation. Use inclusive `start_date`/`end_date` and returned `meta.next_args` for bounded history.
 For an exact date set both bounds; end-only reads may return an earlier accepted date.
+Set `include_breakdowns=false` for country totals and technicals without group rows.
 
 Report the observation date, advance/decline/unchanged/comparable counts, resolved members,
 coverage and latest-attempt status. Advance percent uses comparable members, not every resolved
@@ -18,14 +19,16 @@ partial sums omit missing observations, and zero differs from null. Older observ
 limit interpretation. Keep calculation/revision provenance and warnings with historical results.
 
 Exchange and Fintel GICS-equivalent sector groups partition the canonical country universe;
-classification coverage differs from price coverage. Preserve UNKNOWN groups. Sector labels use
+classification coverage differs from price coverage. Exchange groups with fewer than five resolved
+members are counted in coverage but omitted from detail rows. Preserve returned UNKNOWN groups. Sector labels use
 supported standard codes, but assignments use the current retained master rather than historical
 point-in-time sectors. Index breakdowns are explicitly country subsets of stored public baskets,
 not guaranteed complete official indices; configured and comparable member counts differ.
 
 For taxonomy browsing start with `fintel.list_sectors` or `fintel.search_classifications`.
-Use returned level/slug/path with `fintel.get_classification`,
+Pass the returned `level` and use the returned `path` as the `slug` argument with `fintel.get_classification`,
 `fintel.list_classification_children` and `fintel.list_classification_securities`.
+Membership pages order issuers by recent USD-normalized market cap, with unavailable caps last.
 `fintel.get_security_classification` reads a resolved listing's assignment. Discover supported
 arguments from the live schema. Canonical sectors are separate from imported/unmapped roots in
 `meta.other_categories`. `child_count` counts active immediate taxonomy children, not companies

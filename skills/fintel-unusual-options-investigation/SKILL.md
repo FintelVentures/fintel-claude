@@ -9,12 +9,15 @@ Contract: `unusual_options_investigation` / `unusual-options-investigation-v1` i
 Resolve the listing with `fintel.search_securities`, then reuse the returned identifiers and name.
 Inspect the live schemas and entitlement results. Public read-only research needs no private tools.
 
-Choose an explicit bounded trade window, preserving the requested session/timezone and filters.
-Call `fintel.get_security_unusual_option_flow`, `fintel.get_security_option_flow` and
-`fintel.get_security_option_flow_summary` for the same window and compatible filters. Inspect
-supporting rows and cursor/limit/truncation metadata. Unusual rows are flagged observations, not
-necessarily the largest trades; preserve source ordering. Page when needed for the requested
-scope and disclose any unexamined remainder. An excerpt's summed premium is not population premium.
+Choose a bounded US trade session. Use `fintel.get_security_unusual_option_flow` with the supported
+`date` argument when the request names a session. The default `group_by=event` can include
+recorded events, inferred clusters and standalone flagged prints. Choose `group_by=trade` to
+inspect individual flagged prints. Keep event and constituent totals separate. For supporting
+prints use `fintel.get_security_option_flow`. Its current schema accepts pagination but has no
+session-date filter, so verify the dates of returned prints. The aggregate from
+`fintel.get_security_option_flow_summary` covers the latest completed observed session. Use it
+for a comparison only when its date and coverage match, and report unavailable same-session
+context otherwise. Follow the returned cursor and disclose any unexamined remainder.
 
 For key observations show returned trade identifiers, execution time, contract/strike/expiry,
 size, premium and units, bid/ask context, inferred direction and flag reason. Do not fabricate

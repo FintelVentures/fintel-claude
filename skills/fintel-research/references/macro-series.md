@@ -17,8 +17,8 @@ Use the actual returned date, which can precede the requested cutoff. An explici
 cell stays unavailable; do not silently skip it, fill it, or turn it into zero. Native values and
 `rate_decimal` are exact decimal strings or null. Zero and negative rates are valid observations.
 
-`rate_decimal` is present only for explicitly typed interest-rate percentages: 4.25 percent becomes
-0.0425. UNRATE is a percentage but is not an interest rate. CPI/PCE indexes are price levels, PAYEMS
+For explicitly typed interest-rate percentages, `rate_decimal` converts 4.25 percent to
+0.0425. Damodaran percentage rates also expose this field. UNRATE keeps its native percentage. CPI/PCE indexes are price levels, PAYEMS
 is an employment level in thousands, and GDP levels may use annualized reporting conventions;
 none of these is automatically a period change or growth rate. Preserve base years, seasonal
 adjustment and scale. For FX, quote `fx_quote_currency` per one `fx_base_currency`; do not invert

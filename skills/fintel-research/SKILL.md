@@ -11,6 +11,8 @@ Route full company briefs to `fintel-company-briefing`, curated comparable-compa
 `fintel-peer-comparison`, flagged-trade investigations to `fintel-unusual-options-investigation`
 and consolidated list developments to `fintel-watchlist-briefing`. Options market briefings use
 `fintel-options-positioning-review`; reverse valuation uses `fintel-valuation-expectations`.
+Route macroeconomic and rates briefings to `fintel-macro-rates-briefing`, and market participation,
+technical breadth and cross-market breadth comparisons to `fintel-market-breadth-briefing`.
 
 ## Workflow
 
@@ -30,14 +32,14 @@ and consolidated list developments to `fintel-watchlist-briefing`. Options marke
 - Insiders: `fintel.get_security_insiders`. Classifications, filing dates and trade dates matter; omitted plan information remains unknown.
 - Short selling: `fintel.get_short_interest`, `fintel.get_short_volume`, `fintel.get_borrow_rate`, `fintel.get_fails_to_deliver`. Short-sale volume and FTDs cannot substitute for short interest.
 - Dividends and earnings: `fintel.get_security_dividends`, `fintel.get_security_earnings`, `fintel.get_security_dividend_calendar`, `fintel.get_security_earnings_calendar`, `fintel.get_security_earnings_surprises`, `fintel.get_security_earnings_price_drift`.
-- Analyst views: `fintel.get_security_analyst_ratings`, `fintel.get_security_price_targets`, `fintel.get_security_forecast`, `fintel.get_security_analyst_estimates`. For retained revision history use `fintel.get_security_analyst_estimate_revisions`; US fiscal-target windows use `fintel.get_security_estimate_revision_signals` and `fintel.get_estimate_revision_rankings`. Distinguish receipt dates from provider revision/publication times and preserve excluded coverage.
-- Financial statements and calculations: `fintel.get_security_financial_statement` (balance, income, cash_flow) and `fintel.calculate_research_scenario` (cash_runway, reverse_valuation, earnings_quality, discounted_cash_flow). For US filing evidence request statement `source=sec` explicitly; `fintel.get_sec_financial_facts` reads unmapped observations by returned CIK. See [financial and price evidence](references/financial-and-price-evidence.md) before combining statements, ratios, valuation or prices. Match financial periods, currency and scale; normalize capex to positive spending for scenario-calculator inputs, and omit unknown inputs rather than guessing zeros.
+- Analyst views: `fintel.get_security_analyst_ratings`, `fintel.get_security_price_targets`, `fintel.get_security_forecast`, `fintel.get_security_analyst_estimates`. Use `fintel.get_security_analyst_estimate_revisions` for retained receipt history. Use `fintel.get_security_estimate_revision_signals` and `fintel.get_estimate_revision_rankings` for US fiscal-target windows when the live catalog lists them. Distinguish receipt dates from provider revision/publication times and preserve excluded coverage.
+- Financial statements and calculations: `fintel.get_security_financial_statement` (balance, income, cash_flow) and `fintel.calculate_research_scenario` (cash_runway, reverse_valuation, earnings_quality, discounted_cash_flow). For US filing evidence request statement `source=sec` explicitly. When exposed, `fintel.get_sec_financial_facts` reads unmapped observations by returned CIK. See [financial and price evidence](references/financial-and-price-evidence.md) before combining statements, ratios, valuation or prices. Match financial periods, currency and scale; normalize capex to positive spending for scenario-calculator inputs, and omit unknown inputs rather than guessing zeros.
 - Options: `fintel.get_security_options_flow_sentiment`, `fintel.get_security_options_sentiment_by_expiration`, `fintel.get_security_implied_volatility`, `fintel.get_security_gamma_exposure`. Preserve session/quote/expiration dates and model assumptions.
 - Biotech: `fintel.get_security_biotech_catalysts`, then `fintel.get_biotech_catalyst` using a returned published ID for detail. Empty coverage is not an invented pipeline.
 - Peers: `fintel.get_security_peers`, `fintel.get_security_peer_analysis` for the curated set and comparison provenance.
 - Rankings: `fintel.get_security_rankings`, `fintel.list_leaderboards`, `fintel.get_leaderboard`.
 - Definitions and individual metrics: `fintel.list_data_definitions`, `fintel.get_data_definition`, `fintel.get_security_data_point`. Use exact returned keys and units.
-- Changes: `fintel.get_security_changes` and `fintel.get_securities_changes` for retained filings, insider forms, analyst actions and estimate endpoint changes; page with returned `meta.next_args`. Empty events do not prove unchanged conditions.
+- Changes use `fintel.get_security_changes` and `fintel.get_securities_changes` for retained filings, insider forms and analyst actions. Estimate endpoint comparisons require an explicit `estimate_revisions` selection and paired receipts. Page with returned `meta.next_args`. Empty events do not prove unchanged conditions.
 - Custom screens: `fintel.get_screening_capabilities`, `fintel.validate_screen`, `fintel.run_screen`; use screen-builder for execution and owned saved-screen operations. Live execution returns rows in the same call. A criteria preview alone is unexecuted.
 - The user's account and lists: `fintel.get_account`, `fintel.list_stock_lists`, `fintel.get_stock_list`, `fintel.list_stock_list_items`. Restrict private reads to account-related requests.
 
@@ -67,8 +69,10 @@ collection/observation freshness warnings. Do not treat an economic date as a hi
 
 For private personal research, see [saved thesis tools](references/private-research.md).
 Do not read private thesis or watchlist data into team/public research. The public workflow does
-not require personal context. On quota exhaustion, use returned website billing links; billing
-status, purchases and subscription changes are not MCP tools. Never raise an API-key limit.
+not require personal context. On quota exhaustion, follow `billing_recovery.reason` and direct
+the user to the returned key-settings or credit-renewal link as applicable. For a subscription
+entitlement restriction, show the returned `subscription_cta` and `subscription_url`. The user
+controls purchases and key-limit changes.
 
 Public feed labels may be neutral identifiers. Preserve their distinctions and returned citations;
 do not infer confidential provider identities or describe a neutral label as an originating exchange.

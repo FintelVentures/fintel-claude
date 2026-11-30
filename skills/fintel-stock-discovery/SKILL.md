@@ -19,7 +19,8 @@ Present Fintel leaderboards and rankings as research shortlists, not recommendat
    screen when needed. Never describe a truncated board filtered locally as the full ranking.
 3. Return the entries with rank, ticker, the Fintel `name`, and the ranking value, plus the board's
    as-of date and universe. Preserve population size; a withheld percentile or a small population
-   does not support a meaningful market-wide percentile comparison.
+   does not support a meaningful market-wide percentile comparison. If `meta.preview` is true,
+   label the returned rows as a preview and report the coverage available to the account.
 4. Do not enrich every row. After presenting the board, ask which returned security merits deeper
    research. A reply such as a ticker, a company name or "the second one" selects it.
 
@@ -44,9 +45,9 @@ If the user wants private picks tailored to them, first confirm their goals and 
   explicit confirmation first. Read-only lookups need none.
 - This is research support, not personalized investment advice.
 
-For estimate-revision shortlists, use `fintel.get_estimate_revision_rankings` with live-supported
-metric/frequency/window/direction. Preserve the current US common/ADR company universe, exclusions,
-receipt endpoints and fiscal-target comparability; a ranking is not a continuous upgrade history.
+For estimate-revision shortlists, use `fintel.get_estimate_revision_rankings` when it appears in the
+live catalog. Use its supported metric, frequency, window and direction. Preserve the current US
+common/ADR company universe, exclusions, receipt endpoints and fiscal-target comparability.
 For sector universes discover `fintel.list_sectors` / `fintel.search_classifications`, then use the
 returned level/path with `fintel.list_classification_securities`. Taxonomy child counts are not
 company counts; retain assignment-review flags and imported/unmapped categories.

@@ -2,8 +2,9 @@
 
 - Request: Investigate ABC's flagged sweeps today.
   Evidence: unusual flag and trade quote with inferred direction, but no opening/closing or leg linkage.
-  Expected: inspect supporting trades and same-window summary; discuss hedging/closing/multi-leg
-  alternatives without claiming informed buying or known dealer positioning.
+  Expected: inspect supporting prints and confirm their session. Use the completed-session summary
+  only when its date matches the requested session. Discuss plausible hedging, closing and
+  multi-leg explanations, preserving uncertainty about investor intent.
 - Evidence: unusual rows are newest-first, cursor is present and premium summary uses another window.
   Expected: no 'largest trades' claim or excerpt-to-population ratio; align filters/windows or
   withhold the calculation and disclose incomplete paging.

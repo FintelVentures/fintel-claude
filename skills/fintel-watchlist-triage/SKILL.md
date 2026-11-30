@@ -9,11 +9,12 @@ Requires the user's signed-in Fintel account.
 
 1. List the available lists with `fintel.list_stock_lists`, then read the chosen one with
    `fintel.get_stock_list` and `fintel.list_stock_list_items`. Confirm which list if several match.
-2. Apply the same evidence funnel to every security using list-level tools such as
-   `fintel.get_stock_list_filings`, `fintel.get_stock_list_insiders` and
-   `fintel.get_stock_list_owners`.
+2. Apply the same evidence funnel to every security using the account's live tool catalog.
+   When exposed, use `fintel.get_stock_list_filings`, `fintel.get_stock_list_insiders` and
+   `fintel.get_stock_list_owners`. Report any unavailable evidence before assigning priorities.
 3. Classify each item as **investigate now**, **monitor** or **no material change**, with the
-   reason and the evidence date.
+   reason and the evidence date. Reserve **no material change** for examined evidence. Mark
+   items with insufficient evidence as unassessed.
 
 Triage is read-only. Adding or removing list items is a change: describe it and get confirmation.
 Do not use broad outside web search for this workflow.

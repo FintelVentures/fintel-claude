@@ -8,7 +8,7 @@ account tools. The plugin bundles:
 
 ## Skills
 
-Version 0.3.2 bundles 28 portable skills, including all ten R1 investment-question outcomes. Each linked skill describes when to use it, its evidence tools, output and limitations. All tools require an authenticated MCP connection and the account's entitlements; inspect the live tool list before relying on a dependency. A package version does not prove that the matching server tools have been deployed.
+Version 0.4.0 bundles 30 portable skills, including all ten R1 investment-question outcomes. Each linked skill describes when to use it, its evidence tools, output and limitations. All tools require an authenticated MCP connection and the account's entitlements; inspect the live tool list before relying on a dependency. A package version does not prove that the matching server tools have been deployed.
 
 ### Established workflows
 
@@ -21,6 +21,11 @@ Version 0.3.2 bundles 28 portable skills, including all ten R1 investment-questi
 - [`fintel-watchlist-triage`](skills/fintel-watchlist-triage/SKILL.md): Review a signed-in user's Fintel stock list using list-level filings, insider and ownership evidence to prioritize names for investigation or monitoring. Use for private watchlist triage; this does not edit lists or review a public manager portfolio.
 - [`fintel-claim-audit`](skills/fintel-claim-audit/SKILL.md): Check financial claims in supplied text or a discussion against cited evidence and available Fintel observations. Identify unsupported, stale, conflicting or unverifiable claims and citation mismatches without manufacturing outside support.
 - [`fintel-scenario-analysis`](skills/fintel-scenario-analysis/SKILL.md): Frame conditional upside, base and downside outcomes for a company or event with a common horizon, explicit assumptions, triggers and invalidation conditions. Use for what-if analysis; use valuation-expectations or dilution-and-runway for their dedicated calculations.
+
+### Market and economic briefings
+
+- [Market breadth briefing](skills/fintel-market-breadth-briefing/SKILL.md) compares participation, market coverage and technical breadth across dates and countries.
+- [Macro and rates briefing](skills/fintel-macro-rates-briefing/SKILL.md) compares dated FRED and Damodaran series, including Treasury yields, FX and country risk estimates.
 
 ### Specialist assessments
 
@@ -68,7 +73,7 @@ source coverage and account entitlements remain authoritative.
 
 Sixteen specialists, including company briefing and unusual-options investigation, correspond to the versioned contracts documented in `fintel-web/docs/Agentic-Message-Board-MCP-Plan.md`. The technical-analysis workflow is portable and does not add a separate server-side agent contract. Their adjacent evaluation cases cover sparse data and misleading interpretations. Packaging validation is separate from live-model evaluation of factual support, citations, freshness, entitlements and latency. These portable instructions do not enforce the server-side Fintel agent's deterministic evidence gates; Claude executes the workflow through the authenticated MCP tools.
 
-The package does not yet include dedicated filing-delta, private-portfolio-exposure, thread-synthesis, watchlist-review/curation/building or profile-building skills; the new watchlist-briefing skill reuses existing list-review capabilities. Some underlying tools are available; absence of a portable skill is not evidence that its tools are unavailable. General research now covers macro observations through the source/series tools; a dedicated macro-outlook workflow remains outside this release.
+The package does not yet include dedicated filing-delta, private-portfolio-exposure, thread-synthesis, watchlist-review/curation/building or profile-building skills; the new watchlist-briefing skill reuses existing list-review capabilities. Some underlying tools are available; absence of a portable skill is not evidence that its tools are unavailable.
 
 ## Sign-in
 
