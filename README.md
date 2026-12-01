@@ -8,7 +8,7 @@ account tools. The plugin bundles:
 
 ## Skills
 
-Version 0.4.1 bundles 30 portable skills, including all ten R1 investment-question outcomes. Each linked skill describes when to use it, its evidence tools, output and limitations. All tools require an authenticated MCP connection and the account's entitlements; inspect the live tool list before relying on a dependency. A package version does not prove that the matching server tools have been deployed.
+Version 0.4.2 bundles 30 portable skills, including all ten R1 investment-question outcomes. Each linked skill describes when to use it, its evidence tools, output and limitations. All tools require an authenticated MCP connection and the account's entitlements; inspect the live tool list before relying on a dependency. A package version does not prove that the matching server tools have been deployed.
 
 ### Established workflows
 
@@ -40,7 +40,7 @@ Version 0.4.1 bundles 30 portable skills, including all ten R1 investment-questi
 - [`fintel-institutional-positioning`](skills/fintel-institutional-positioning/SKILL.md): Assess disclosed institutional accumulation, distribution, concentration and reporting lag for one stock. Use to interpret positioning rather than just list holders or examine one manager's portfolio.
 - [`fintel-manager-portfolio-review`](skills/fintel-manager-portfolio-review/SKILL.md): Compare one investment manager's latest two disclosed 13F portfolios using amendment-aware changes and concentration evidence. Use for a public manager portfolio; this does not read the user's private portfolio or establish current trades or performance.
 - [`fintel-options-positioning-review`](skills/fintel-options-positioning-review/SKILL.md): Reconcile one stock's options flow, expiration positioning, implied volatility and gamma evidence. Use for options positioning around an event rather than one metric, a leaderboard or an execution strategy.
-- [`fintel-screen-builder`](skills/fintel-screen-builder/SKILL.md): Design, validate and execute custom stock screens with Fintel Workbench. Use for compound filters, formulas, rankings, historical screening, backtests and user-requested saved screens; use stock-discovery for existing leaderboard shortlists.
+- [`fintel-screen-builder`](skills/fintel-screen-builder/SKILL.md): Design, validate and execute custom stock screens with Fintel Workbench. Use for compound filters, formulas, rankings, dated screening and user-requested saved screens; use stock-discovery for existing leaderboard shortlists.
 - [`fintel-short-squeeze-assessment`](skills/fintel-short-squeeze-assessment/SKILL.md): Assess whether one named stock has a supported short-squeeze setup using short interest, borrowing conditions and price/volume evidence. Use for squeeze due diligence rather than a candidate leaderboard or a single short-interest lookup.
 - [`fintel-valuation-expectations`](skills/fintel-valuation-expectations/SKILL.md): Calculate revenue growth implied by a stock's valuation under explicit terminal-multiple, horizon and discount assumptions. Use for reverse valuation rather than a price target or a full DCF.
 
@@ -67,11 +67,11 @@ source coverage and account entitlements remain authoritative.
 
 - Resolve security listings for company or fund analysis; public manager research instead resolves an identity with `fintel.search_managers`. Screening starts with `fintel.get_screening_capabilities`, followed by metric definitions and validation. Ambiguity requires clarification.
 - Required data failures and denied entitlements are coverage gaps. Empty successful datasets do not justify positive or negative signals. Preserve financial periods, observation dates, currency, units and truncation metadata, and cite material facts.
-- Company specialist assessments use read-only research tools. Live custom screens return rows in the same call without stored receipts; historical backtests create private receipts. Watchlist triage reads the signed-in user's selected lists. Account changes require explicit authorization; research does not imply a trade, saved screen or alert.
-- Screen builder validates and executes live custom programs without polling, polls/pages historical backtest receipts, and supports user-requested saved screens and historical replay when the live tools are deployed. Execution does not save a definition. Manager comparisons and fund holdings are delayed disclosures, not current trades or complete live portfolios. Scenarios use explicit assumptions and do not promise returns or event probabilities.
+- Company specialist assessments use read-only research tools. Live custom screens return rows in the same call. Watchlist triage reads the signed-in user's selected lists. Account changes require explicit authorization; research does not imply a trade, saved screen or alert.
+- Screen builder validates custom queries and returns matching stocks through Fintel MCP. Saving a screen is a separate, user-requested action. Historical replays and backtest results are available in Fintel Workbench on the website. Manager comparisons and fund holdings are delayed disclosures, not current trades or complete live portfolios. Scenarios use explicit assumptions and do not promise returns or event probabilities.
 - The general research skill maps the current tool families. Prefer a specialist for a full assessment, a simple lookup for a single figure, and stock discovery for an existing ranked shortlist.
 
-Sixteen specialists, including company briefing and unusual-options investigation, correspond to the versioned contracts documented in `fintel-web/docs/Agentic-Message-Board-MCP-Plan.md`. The technical-analysis workflow is portable and does not add a separate server-side agent contract. Their adjacent evaluation cases cover sparse data and misleading interpretations. Packaging validation is separate from live-model evaluation of factual support, citations, freshness, entitlements and latency. These portable instructions do not enforce the server-side Fintel agent's deterministic evidence gates; Claude executes the workflow through the authenticated MCP tools.
+Sixteen specialists, including company briefing and unusual-options investigation, correspond to the versioned contracts documented in `fintel-web/docs/Agentic-Message-Board-MCP-Plan.md`. The technical-analysis workflow is portable and does not add a separate server-side agent contract. Their adjacent evaluation cases cover sparse data and misleading interpretations. Packaging validation is separate from live-model evaluation of factual support, citations, freshness, entitlements and latency. These portable instructions do not enforce the server-side Fintel agent's deterministic evidence gates; Claude uses authenticated MCP tools to retrieve Fintel data.
 
 The package does not yet include dedicated filing-delta, private-portfolio-exposure, thread-synthesis, watchlist-review/curation/building or profile-building skills; the new watchlist-briefing skill reuses existing list-review capabilities. Some underlying tools are available; absence of a portable skill is not evidence that its tools are unavailable.
 
@@ -86,10 +86,8 @@ Disconnect any time at https://fintel.io/oauth/connections.
 
 **Claude Code**
 
-```sh
-/plugin marketplace add FintelVentures/fintel-claude
-/plugin install fintel@fintel
-```
+Follow [Anthropic's Claude Code plugin installation guide](https://code.claude.com/docs/en/plugins/install).
+The Fintel marketplace source is **FintelVentures/fintel-claude**, and the plugin name is **Fintel**.
 
 Claude Code signs in through a `localhost` callback. Fintel accepts loopback callbacks
 (`localhost`, `127.0.0.1`, `[::1]` on any port, path `/callback` or `/oauth/callback`), and the
@@ -118,11 +116,9 @@ MIT, see `LICENSE`.
 
 Screening instructions in 0.2.1 are synchronized with the OpenAI package 0.2.4. Deploy the matching API/common/jobs/web screening implementation, refresh the host catalog and verify authenticated execution; source/package validation does not establish a live-host pass.
 
-Version 0.3.0 is synchronized with OpenAI 0.3.0. Export both plugins with the maintained
-`fintel-api/integrations/package-openai-plugin.py` script (`--provider claude` for this plugin).
-The exporter verifies byte-for-byte skill/reference parity and excludes marketplace wrappers
-from a single-plugin archive. An exported ZIP is not a published marketplace update or a
-recorded live-host evaluation. Current source-mode changes require normal application deployment
+Version 0.3.0 is synchronized with OpenAI 0.3.0. Fintel's release tooling verifies
+skill and reference parity and packages a single plugin for directory review. Marketplace publication
+and live-host evaluation are separate steps. Current source-mode changes require normal application deployment
 and restart; installing portable instructions alone does not deploy server contracts.
 
 ## Macro data update (0.3.1)

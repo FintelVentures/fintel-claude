@@ -5,7 +5,7 @@ description: Answer focused stock, fund, macroeconomic, interest-rate, financial
 
 # Fintel research
 
-General workflow for focused Fintel questions. Prefer dedicated skills for discovery, thesis, reported earnings, bull/bear, catalysts, watchlist triage, claim audits and scenarios. Fifteen specialists cover short squeezes, insider signals, dividend sustainability, institutional positioning, options positioning, biotech due diligence, cash runway/dilution, valuation expectations, screen design and execution, earnings previews, earnings quality, analyst expectations, fund holdings, public manager portfolios and intraday technical analysis. Use those for a full assessment rather than assembling an incomplete generic response.
+General workflow for focused Fintel questions. Prefer dedicated skills for discovery, thesis, reported earnings, bull/bear, catalysts, watchlist triage, claim audits and scenarios. Fifteen specialists cover short squeezes, insider signals, dividend sustainability, institutional positioning, options positioning, biotech due diligence, cash runway/dilution, valuation expectations, custom screening, earnings previews, earnings quality, analyst expectations, fund holdings, public manager portfolios and intraday technical analysis. Use those for a full assessment rather than assembling an incomplete generic response.
 
 Route full company briefs to `fintel-company-briefing`, curated comparable-company questions to
 `fintel-peer-comparison`, flagged-trade investigations to `fintel-unusual-options-investigation`
@@ -18,8 +18,8 @@ technical breadth and cross-market breadth comparisons to `fintel-market-breadth
 
 1. For macroeconomic series, start with `fintel.list_macro_series`; no security lookup is needed. Inspect metadata and coverage with `fintel.get_macro_series`, then use `fintel.get_macro_observations` for latest or historical values. Read [macro interpretation](references/macro-series.md) for rate selection, units and economic-date limitations. For a universe screen, use `fintel-screen-builder` starting with `fintel.get_screening_capabilities`; no individual listing lookup is needed. For company/fund research, resolve the security with `fintel.search_securities` (or `fintel.get_security` /
    `fintel.lookup_identifier` for an exact identifier). Ask if the match is ambiguous.
-2. Discover what is available from the connector's tool list; the catalog grows, so do not assume a
-   fixed set. Pick the fewest tools that answer the question.
+2. Use the advertised Fintel MCP tools for data and account operations. Choose only the tools
+   needed for the question and report gaps when a required tool is unavailable.
 3. Answer first, then support with a short table or bullets of the key figures.
 
 ## Tool map (verify against the live tool list)
@@ -40,7 +40,7 @@ technical breadth and cross-market breadth comparisons to `fintel-market-breadth
 - Rankings: `fintel.get_security_rankings`, `fintel.list_leaderboards`, `fintel.get_leaderboard`.
 - Definitions and individual metrics: `fintel.list_data_definitions`, `fintel.get_data_definition`, `fintel.get_security_data_point`. Use exact returned keys and units.
 - Changes use `fintel.get_security_changes` and `fintel.get_securities_changes` for retained filings, insider forms and analyst actions. Estimate endpoint comparisons require an explicit `estimate_revisions` selection and paired receipts. Page with returned `meta.next_args`. Empty events do not prove unchanged conditions.
-- Custom screens: `fintel.get_screening_capabilities`, `fintel.validate_screen`, `fintel.run_screen`; use screen-builder for execution and owned saved-screen operations. Live execution returns rows in the same call. A criteria preview alone is unexecuted.
+- Custom screens: `fintel.get_screening_capabilities`, `fintel.validate_screen`, `fintel.run_screen`. Use screen-builder for custom queries and saved-screen operations. Fintel Workbench returns matching rows in the same MCP response. A criteria preview contains no query results.
 - The user's account and lists: `fintel.get_account`, `fintel.list_stock_lists`, `fintel.get_stock_list`, `fintel.list_stock_list_items`. Restrict private reads to account-related requests.
 
 Filing-based data lags the period end. Keep report periods separate from filing and retrieval dates. Top-N excerpts cannot establish absent holdings or whole-portfolio overlap. Numeric values returned as normalized dollars do not need an additional historical thousands conversion.
@@ -60,8 +60,7 @@ Filing-based data lags the period end. Keep report periods separate from filing 
   Do not refuse with boilerplate such as "I can't give recommendations".
 - Analysis is not authorization. Never create, change or delete anything in the user's Fintel
   account (stock lists, alerts, notebooks, team content, saved screen definitions) without describing
-  the concrete change and obtaining explicit user intent. Read-only lookups need none. A request
-  to execute a live screen authorizes that call. Saving a definition requires explicit intent.
+  the concrete change and obtaining explicit user intent. Read-only lookups need none. A request for matching stocks authorizes a read-only screening call. Saving a definition requires explicit intent.
 - This is research support, not personalized investment advice.
 
 For macro questions, retain the provider citation/source link, economic date, retrieval time and
