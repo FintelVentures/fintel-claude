@@ -61,3 +61,7 @@ Preserve `filing_provenance.availability_fallback` and the original effective da
 baseline a newly verified quote. For a full DCF requested separately, discover the calculator's
 `discounted_cash_flow` schema and require explicit compatible FCFF forecasts, discount/terminal
 rates, claims and shares. A Treasury proxy or total ERP alone is not WACC.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `valuation-opportunity-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

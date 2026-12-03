@@ -65,3 +65,7 @@ may attach an issuer period end only for an unambiguous fiscal match; source/pro
 separate. Missing or conflicting accounting basis cannot support a beat/miss. Use
 `fintel.get_security_earnings_event_study` when requested for event-aligned price evidence, retaining
 benchmark and timing limits; it does not prove earnings caused the move.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `earnings-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

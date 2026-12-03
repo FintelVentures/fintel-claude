@@ -43,3 +43,7 @@ Read [evaluation cases](references/evaluation-cases.md) when validating this ski
 Preserve validation currency/unit diagnostics, not just syntax success. Do not combine incompatible
 monetary metrics or interpret fraction/whole-percent units from a name alone. Historical FX must
 use the returned dated evidence, not today's rate.
+
+## Recurring research
+
+For ongoing quantitative screening, rerun the same saved Workbench screen on the first applicable trading day each week. Preserve the exact definition and identify entries, exits and ordered rank movements. Use the optional saved-screen monitor if the live catalog exposes it and the user authorizes persistent captures. Keep a new request key per logical run and reuse it on retries. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

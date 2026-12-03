@@ -18,3 +18,7 @@ Reported values are normalized dollars. Missing multipliers mean one, matching O
 Example: “What changed in Alpha Manager’s latest disclosed portfolio?”
 
 Write in the user’s language. Cite material observations with their source dates and clearly identify missing metadata. Read [evaluation cases](references/evaluation-cases.md) when validating this skill or preparing a release.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `institutional-accumulation-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

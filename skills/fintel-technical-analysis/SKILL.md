@@ -32,3 +32,7 @@ fallback has a closing date, not a trade timestamp; neither category proves live
 Use `last_eod_close_date` for daily-close comparisons and `previous_close_date` for the daily-change
 baseline. Preserve unknown session/freshness and missing range/volume; never combine a retained
 older trade with newer daily bars as if they were one observation.
+
+## Recurring research
+
+For session monitoring, compare equal elapsed market windows and preserve the sampling and benchmark caveats. Skip market holidays; historical pattern validation remains outside this workflow. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

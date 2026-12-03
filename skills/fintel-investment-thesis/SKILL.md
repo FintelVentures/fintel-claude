@@ -47,3 +47,7 @@ supported retained sources without refreshing or monitoring them; unchanged does
 For requested saves/revisions, preview the exact complete snapshot and reason and obtain approval
 before `fintel.create_research_thesis` / `fintel.revise_research_thesis`. Follow the live version,
 approved and idempotency controls. Never read or publish private theses into a team/public context.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `investment-thesis-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

@@ -15,3 +15,7 @@ description: Build a dated briefing on inflation, employment, growth, Treasury y
 For risk-free inputs, match currency, maturity and nominal or real basis. A Treasury constant-maturity yield can serve as a proxy for those assumptions. For Damodaran estimates, preserve the provider update date and use total ERP directly when requested because it already includes the country risk premium. A modeled WACC requires its own assumptions and inputs.
 
 Read [evaluation cases](references/evaluation-cases.md) when validating this workflow.
+
+## Recurring research
+
+For a continuing macro question, align reviews with the relevant release calendar. Compare like units and series, preserve publication lag, and distinguish revised observations from new periods. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

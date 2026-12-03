@@ -36,3 +36,7 @@ fallback has a closing date, not a trade timestamp; neither category proves live
 Use `last_eod_close_date` for daily-close comparisons and `previous_close_date` for the daily-change
 baseline. Preserve unknown session/freshness and missing range/volume; never combine a retained
 older trade with newer daily bars as if they were one observation.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `short-squeeze-radar`, `securities-lending-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

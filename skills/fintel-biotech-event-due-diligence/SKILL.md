@@ -18,3 +18,7 @@ Explain the event, trial evidence, success conditions, risks, verification and c
 Example: “What would support or weaken the thesis for ABC's next trial readout?”
 
 Read [evaluation cases](references/evaluation-cases.md) when validating this skill or preparing a release.
+
+## Recurring research
+
+Revisit the research when a trial result or regulatory update is actually published. Preserve the prior trial design and evidence cutoff before comparing results. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

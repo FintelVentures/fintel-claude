@@ -51,3 +51,7 @@ from another source. Preserve fiscal periods, currencies and ratio units: margin
 cash-dividend coverage is a multiple. Use only reconciled contiguous quarters for TTM; missing
 revision proof remains unavailable. Provider-typed standalone quarters do not need adjacent-quarter
 subtraction; unverified duration values in `reportedValues` cannot support quarter/runway calculations.
+
+## Recurring research
+
+For an ongoing company briefing, review new results or material filings and retain the dated prior briefing for context. Use the relevant specialist workflow for focused ongoing research. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

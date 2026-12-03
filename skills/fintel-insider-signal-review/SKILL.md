@@ -18,3 +18,7 @@ Explain the assessment, transactions, clustering across distinct people, alterna
 Example: “How strong is the insider buying signal at ABC?”
 
 Read [evaluation cases](references/evaluation-cases.md) when validating this skill or preparing a release.
+
+## Recurring research
+
+For a continuing insider question, check for newly accepted filings on a weekly or disclosure cadence. Deduplicate by filing and keep transaction date, acceptance date and amendments separate. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

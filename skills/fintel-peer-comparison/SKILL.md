@@ -45,3 +45,7 @@ currency at the cap valuation date. Preserve `original_value`, `original_currenc
 own observation-date FX, so dividing displayed values may not reproduce the returned yield.
 Do not override it with that quotient. Respect withheld stale/mixed price bases, unsupported
 non-US split-adjusted growth, missing currencies and source/period coverage.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `valuation-opportunity-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

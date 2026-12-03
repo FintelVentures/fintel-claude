@@ -50,3 +50,7 @@ from another source. Preserve fiscal periods, currencies and ratio units: margin
 cash-dividend coverage is a multiple. Use only reconciled contiguous quarters for TTM; missing
 revision proof remains unavailable. Provider-typed standalone quarters do not need adjacent-quarter
 subtraction; unverified duration values in `reportedValues` cannot support quarter/runway calculations.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `dividend-sustainability-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

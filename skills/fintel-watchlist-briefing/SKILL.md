@@ -57,3 +57,7 @@ membership is not historical membership. Empty events do not establish unchanged
 When the live catalog lists `fintel.get_watchlist_estimate_revision_rankings`, use it for an
 explicitly requested personal list with its returned owned ID. Keep membership within the personal
 briefing.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `portfolio-health-monitor`, `watchlist-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

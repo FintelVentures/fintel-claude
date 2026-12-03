@@ -51,3 +51,7 @@ common/ADR company universe, exclusions, receipt endpoints and fiscal-target com
 For sector universes discover `fintel.list_sectors` / `fintel.search_classifications`, then use the
 returned level/path with `fintel.list_classification_securities`. Taxonomy child counts are not
 company counts; retain assignment-review flags and imported/unmapped categories.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `short-squeeze-radar`, `quantitative-stock-screening`, `sector-rotation-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

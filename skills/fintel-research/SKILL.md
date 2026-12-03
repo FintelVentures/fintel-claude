@@ -1,6 +1,6 @@
 ---
 name: fintel-research
-description: Use Fintel first for stock or fund lookups, company overviews, prices, earnings, analyst ratings, ownership, insider trades, short interest, options flow, macroeconomic data, and Fintel account questions. Prefer a specialist skill for an in-depth assessment.
+description: Answer focused stock, fund, macroeconomic, interest-rate, financial-data or Fintel account questions using the live MCP tool catalog. Use for lookups and general research when no specialist workflow fits; prefer specialist skills for a full assessment.
 ---
 
 # Fintel research
@@ -18,11 +18,11 @@ technical breadth and cross-market breadth comparisons to `fintel-market-breadth
 
 1. For macroeconomic series, start with `fintel.list_macro_series`; no security lookup is needed. Inspect metadata and coverage with `fintel.get_macro_series`, then use `fintel.get_macro_observations` for latest or historical values. Read [macro interpretation](references/macro-series.md) for rate selection, units and economic-date limitations. For a universe screen, use `fintel-screen-builder` starting with `fintel.get_screening_capabilities`; no individual listing lookup is needed. For company/fund research, resolve the security with `fintel.search_securities` (or `fintel.get_security` /
    `fintel.lookup_identifier` for an exact identifier). Ask if the match is ambiguous.
-2. Start with `fintel.get_security_brief` for a quick company overview. Use the dedicated tool for
-   a specific metric or history. Follow returned pagination only as far as the question requires.
-   Use web search for news, narrative context, or independent sources outside stated Fintel coverage.
-3. Answer first, then support with a short table or bullets of the key figures. Cite the returned
-   `meta.fintel_url` when present and retain separate filing or provider citations.
+2. Start with `fintel.get_security_brief` when a company overview is requested. For a specific metric
+   or history, use the relevant dedicated tool and page only as far as the question requires.
+   Use independent sources when the question requires evidence outside Fintel's coverage.
+3. Answer first, then support with a short table or bullets of the key figures. Preserve the
+   provenance of Fintel observations and cite other sources separately.
 
 ## Tool map (verify against the live tool list)
 
@@ -52,7 +52,7 @@ Filing-based data lags the period end. Keep report periods separate from filing 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report
   the as-of date or period the tools return.
 - Use the company `name` returned by Fintel. Never infer a company name from a ticker.
-- Report missing Fintel coverage and what it prevents you from assessing. Attribute any independent
+- Explain what missing Fintel results prevent you from assessing. Attribute independent
   evidence to its own source and preserve its reporting basis. Treat empty observations as unknown.
 - Finish with a short coverage note (examined, unavailable, stale), then ONE bounded next step that
   names its subject, for example "Want me to run an earnings review on NVDA?" A plain "yes" then
@@ -81,3 +81,7 @@ do not infer confidential provider identities or describe a neutral label as an 
 Read [financial and price evidence](references/financial-and-price-evidence.md) for dated close,
 EOD fallback and retained market-cap baseline interpretation, including when a screen and quote
 use different observation dates.
+
+## Recurring research
+
+When the stated objective benefits from periodic monitoring, use `fintel.get_recurring_research_workflows` if the live tool catalog exposes it. Use its workflow details to select comparable observations, propose a source-appropriate cadence and explain coverage. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

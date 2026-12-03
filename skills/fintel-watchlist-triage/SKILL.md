@@ -36,3 +36,7 @@ Do not use broad outside web search for this workflow.
   account (stock lists, alerts, notebooks, team content) without describing the change and getting
   explicit confirmation first. Read-only lookups need none.
 - This is research support, not personalized investment advice.
+
+## Recurring research
+
+When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `watchlist-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
