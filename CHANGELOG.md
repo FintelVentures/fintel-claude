@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2
+
+- Continue briefings and earnings previews when the calendar lacks a date.
+- Use exact-expiry options walls when available and show filing-backed debt components if EV is withheld.
+
 ## 0.5.1
 
 - Documented how to install all 32 skills in Claude Cowork.

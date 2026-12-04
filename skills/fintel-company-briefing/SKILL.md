@@ -11,13 +11,18 @@ description: Create a dated company tear sheet covering business, valuation, gro
    `fintel_get_security`, income, balance and cash flow separately with
    `fintel_get_security_financial_statement`, EV with `fintel_get_security_data_point`,
    a bounded `fintel_get_security_owners` page and `fintel_get_security_earnings_calendar`
-   for the relevant event window. Add peers, prices or dividend dates when requested.
+   for the relevant event window. Use an explicit forward window of up to 90 days for the next
+   earnings. If the calendar is empty, check the issuer's investor-relations calendar or release
+   announcement when web access is available. Cite the company source or mark the date unavailable.
+   Add peers, prices or dividend dates when requested.
 3. Match statement periods, units and currency. Calculate growth as current/prior − 1 with
    a positive prior denominator and cite both values. For latest retained US filings use
    `source=sec`. Use reconciled contiguous quarters for additive TTM figures only. Keep YTD,
    standalone quarters and annual figures distinct. Use filing receipts for publication dates.
    Use related figures from compatible source cohorts. Exclude unreconciled EV, unverified
-   duration values and withheld figures from calculations.
+   duration values and withheld figures from calculations. If EV is withheld, report available
+   filing-backed debt lines and their period separately. Keep current maturities, noncurrent debt
+   and short-term borrowings distinct, and leave missing components unknown.
 4. Date each ownership observation and distinguish holding dates from filing dates. A bounded
    holder page supports reported examples only. Explain missing sources and which conclusions
    depend on them. Produce a partial briefing when a required feed fails.

@@ -7,8 +7,13 @@ description: Create an earnings preview with the announcement status, period-spe
 
 1. Resolve the listing with `fintel_search_securities`. Ask if ambiguous. Reuse the returned
    country, symbol and company name and check each tool's live schema and entitlements.
-2. Use `fintel_get_security_earnings_calendar` for announcement status, fiscal period and session
-   timing. Use `fintel_get_security_analyst_estimates` for that specific fiscal period. Show
+2. Use `fintel_get_security_earnings_calendar` with an explicit forward window of up to 90 days for
+   announcement status, fiscal period and session timing. If empty, check investor relations when
+   web access is available. Cite any issuer-announced date. Treat provider-only dates as
+   unconfirmed unless the evidence establishes confirmation. If the date remains unavailable,
+   continue with consensus and history for a verified or requested fiscal target. If the target
+   is uncertain, show historical context and mark which preview fields require it.
+   Use `fintel_get_security_analyst_estimates` for the verified or requested fiscal period. Show
    consensus, dispersion and analyst count when available. Record the snapshot date and accounting
    basis separately from the forecast period. For revisions, use
    `fintel_get_security_analyst_estimate_revisions` and compare receipts for the same fiscal target.
