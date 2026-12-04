@@ -14,9 +14,14 @@ notebook, manage watchlist entries, set up supported alerts or share research wi
 /plugin install fintel@fintel
 ```
 
-**Claude on the web or desktop** — Search for Fintel in the connector directory if available, or
-add `https://mcp.fintel.io/mcp` under **Settings → Connectors → Add custom connector** to use the
-Fintel tools. The packaged skills are included in the Claude Code plugin.
+**Claude Cowork on desktop** — Open **Cowork → Customize → Plugins**. Select
+**Add → Add marketplace**, choose **Add from a repository**, and enter
+`FintelVentures/fintel-claude`. Then add **Fintel** from **Discover** to install all 32 skills
+and the connector. [Claude plugin installation guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+
+**Connector-only setup** — For direct access to Fintel tools, search for Fintel in the connector
+directory if available, or add `https://mcp.fintel.io/mcp` under **Settings → Connectors →
+Add custom connector**.
 
 ## Sign in
 

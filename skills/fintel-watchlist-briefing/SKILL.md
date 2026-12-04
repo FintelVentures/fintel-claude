@@ -17,9 +17,12 @@ description: Create a dated digest of meaningful developments for a requested Fi
    or `fintel_get_security_changes` for retained events. Use compatible per-security ownership
    and insider reads as needed. Current membership is not a historical snapshot.
 3. Add upcoming earnings or dividends when requested. For an explicit estimate comparison,
-   require paired fiscal-target receipts. For a requested owned list, use
-   `fintel_get_watchlist_estimate_revision_rankings` if exposed. Filing, holding and trade dates
-   describe different events. An empty or truncated read does not establish unchanged conditions.
+   pass the resolved list members to `fintel_get_securities_changes` with the
+   `estimate_revisions` family. Batch within the tool's listing limit using the same date window
+   and follow `meta.next_args`. Match returned records to the requested fiscal targets.
+   Require paired receipts and surface missing endpoints. Keep personal list membership within
+   the private briefing. Filing, holding and trade dates describe different events.
+   An empty or truncated read does not establish unchanged conditions.
 4. Distinguish material changes from successfully examined evidence with no material change and
    omitted or unverified coverage. Report examined versus requested listings, dates, and key gaps.
    When membership or consolidated evidence fails, label the report partial.

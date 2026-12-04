@@ -1,6 +1,6 @@
 ---
 name: fintel-analyst-expectations-review
-description: Reconcile analyst price targets, rating distributions, fiscal-period forecasts and estimate dispersion for one stock. Use for consensus and disagreement analysis; use retained revision tools for comparable historical consensus and fiscal-target revision windows when available.
+description: Reconcile analyst price targets, rating distributions, fiscal-period forecasts and estimate dispersion for one stock. Use for consensus and disagreement analysis; compare retained consensus receipts for a specified fiscal target.
 ---
 
 Use Fintel’s authenticated MCP tools for this public-data research workflow. Inspect tool availability and entitlement results before analysis. If required tools fail or are unavailable, explain the missing coverage; do not replace them with model memory. Successful empty results support only limited coverage claims. Use public research tools for this task; private account reads and mutations are unnecessary.
@@ -9,9 +9,11 @@ Resolve the listing with `fintel_search_securities`, then retrieve `fintel_get_s
 
 Explain consensus, target dispersion, rating distributions, forecast growth, analyst coverage, contradictory evidence and limitations. Preserve the source listing when secondary listings resolve to a primary listing. Distinguish forecast fiscal period, rating period, target record/update date and retained estimate receipt date; missing snapshot evidence remains unknown. Preserve fiscal/calendar reconciliation and quarantine statuses rather than inferring issuer period ends from provider dates.
 
-Targets are opinions, not fair values or guaranteed returns. Do not invent target horizons, currency or counts. Annual and quarterly estimates or incompatible EPS accounting bases cannot be compared directly. Rating-count changes do not establish estimate revisions. Use `fintel_get_security_analyst_estimate_revisions` for retained provider-date-target history, checking the live schema and matching metric, period, currency and EPS basis. When the live catalog lists `fintel_get_security_estimate_revision_signals`, use it to compare the explicit fiscal target across 7-, 30- and 90-day receipt windows for US common/ADR listings. When listed, `fintel_get_estimate_revision_rankings` selects one window, metric, frequency and direction across the covered current US company universe. These are endpoint comparisons, not a continuous history of analyst actions or provider revision times. Preserve target identity, baseline age, coverage/exclusions and unknown currency/accounting basis; nonpositive baselines cannot support ranked percentage changes. Analyst counts/dispersion do not identify individual analysts.
-
-When the live catalog lists `fintel_get_watchlist_estimate_revision_rankings`, use it only for an explicitly requested owned personal list, with its returned ID. Keep membership private and treat it as current. A public analyst assessment does not require private lists.
+Treat targets as analyst opinions. Preserve unknown target horizons, currency and counts.
+Use `fintel_get_security_analyst_estimate_revisions` to compare retained consensus receipts for
+the same metric, fiscal target, frequency, currency and accounting basis. For a requested date
+window, verify and date both usable endpoints or report the missing baseline. Receipt dates mark
+collection. Changes in ratings or analyst counts cannot establish estimate revisions.
 
 Example: “How optimistic is analyst consensus for US:ABC, and where do analysts disagree?”
 

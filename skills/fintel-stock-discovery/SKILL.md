@@ -49,9 +49,14 @@ If the user wants private picks tailored to them, first confirm their goals and 
   explicit confirmation first. Read-only lookups need none.
 - This is research support, not personalized investment advice.
 
-For estimate-revision shortlists, use `fintel_get_estimate_revision_rankings` when it appears in the
-live catalog. Use its supported metric, frequency, window and direction. Preserve the current US
-common/ADR company universe, exclusions, receipt endpoints and fiscal-target comparability.
+For an estimate-revision shortlist across a supplied set of listings, resolve the listings and
+use `fintel_get_securities_changes` with the `estimate_revisions` family and date window.
+Batch listings within the tool's limit and keep the same window across batches. Follow
+`meta.next_args` before ranking. Filter the returned EPS or revenue changes to the requested
+fiscal target and frequency, and require a positive baseline for percentage rankings. Report
+the examined universe and missing baselines. For a market-wide revision ranking, explain the
+available coverage and ask which bounded set the user wants to compare.
+
 For sector universes discover `fintel_list_sectors` / `fintel_search_classifications`, then use the
 returned level/path with `fintel_list_classification_securities`. Taxonomy child counts are not
 company counts; retain assignment-review flags and imported/unmapped categories.
