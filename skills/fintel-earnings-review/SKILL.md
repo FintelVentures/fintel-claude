@@ -5,8 +5,8 @@ description: Review reported earnings results, actual versus estimated figures, 
 
 # Earnings review
 
-Resolve the listing with `fintel.search_securities` and reuse its returned identifiers/name.
-Require Fintel earnings history before analyzing results: call `fintel.get_security_earnings`. If it is
+Resolve the listing with `fintel_search_securities` and reuse its returned identifiers/name.
+Require Fintel earnings history before analyzing results: call `fintel_get_security_earnings`. If it is
 unavailable, stop and say so.
 
 ## Output
@@ -16,10 +16,10 @@ unavailable, stop and say so.
 - Guidance and margin changes only if the tools return them; otherwise state that they were not
   available rather than guessing.
 - Why the surprise likely happened, labelled as interpretation.
-- Unresolved questions to watch on the next report. Use `fintel.get_security_earnings_calendar` for
-  the next date and `fintel.get_security_analyst_estimates` for period-specific forward estimates
-  when available. `fintel.get_security_earnings_surprises` and
-  `fintel.get_security_earnings_price_drift` can add historical context. Preserve EPS basis and
+- Unresolved questions to watch on the next report. Use `fintel_get_security_earnings_calendar` for
+  the next date and `fintel_get_security_analyst_estimates` for period-specific forward estimates
+  when available. `fintel_get_security_earnings_surprises` and
+  `fintel_get_security_earnings_price_drift` can add historical context. Preserve EPS basis and
   currency; exact calendar-day reactions are not trading-session moves. Use earnings-preview for
   a pre-announcement briefing and earnings-quality-review for cash conversion analysis.
 
@@ -41,7 +41,7 @@ unavailable, stop and say so.
   explicit confirmation first. Read-only lookups need none.
 - This is research support, not personalized investment advice.
 
-## Research operating contract
+## Evidence and conclusions
 
 Define the requested security/universe, horizon and benchmark; state unspecified or not
 applicable rather than inventing them. Validate observation dates, units, financial periods,
@@ -50,8 +50,6 @@ explicit assumptions for calculations. Keep observations, inferred signals and s
 Return a conclusion with contrary evidence, unresolved questions and what would change the
 assessment. Save or monitor only when requested, through the existing authorization and
 confirmation controls; a research request does not authorize persistent changes.
-
-Read [evaluation cases](references/evaluation-cases.md) when validating or releasing this workflow.
 
 Fiscal labels that conflict across source rows remain unknown; preserve source_lineage and do
 not assign a guessed year. Compare actuals with estimates retained for the same event, period,
@@ -63,9 +61,9 @@ are not beta-adjusted alpha or proof of earnings causality.
 Preserve reconciled earnings evidence and withheld fiscal identities. Current analyst estimates
 may attach an issuer period end only for an unambiguous fiscal match; source/provider dates remain
 separate. Missing or conflicting accounting basis cannot support a beat/miss. Use
-`fintel.get_security_earnings_event_study` when requested for event-aligned price evidence, retaining
+`fintel_get_security_earnings_event_study` when requested for event-aligned price evidence, retaining
 benchmark and timing limits; it does not prove earnings caused the move.
 
 ## Recurring research
 
-When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `earnings-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the user has an ongoing objective covered by this skill, check `fintel_get_recurring_research_workflows` for `earnings-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

@@ -25,3 +25,7 @@ Also evaluate failed required tools, empty coverage, localized responses and att
 - Localized request: retain the same evidence rules and output meaning in the user's language.
 
 These are behavioral evaluation specifications, not recorded live-host passes.
+
+- The scorecard separates short settlement, borrow and price/volume dates. With sufficient
+  compatible daily bars and chart tools it includes a labeled chart. Missing or delayed data
+  stays visible in the report.

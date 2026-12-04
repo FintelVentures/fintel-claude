@@ -12,8 +12,8 @@ Scenarios are conditional frames, not forecasts. Avoid forecast language such as
 
 For each of **upside**, **base** and **downside**: the assumptions, the trigger that would indicate
 it is unfolding, and the invalidation condition. Where Fintel data supports it, quantify the
-affected companies or levels (for example prices from `fintel.get_last_price`, estimates from
-`fintel.get_security_forecast`). Add monitoring triggers: the dated events or data releases to
+affected companies or levels (for example prices from `fintel_get_last_price`, estimates from
+`fintel_get_security_forecast`). Add monitoring triggers: the dated events or data releases to
 watch. Say clearly which numbers come from tools and which are the user's or your assumptions.
 
 ## Conventions (all Fintel skills)

@@ -1,46 +1,51 @@
 ---
 name: fintel-earnings-preview
-description: Prepare for a company earnings announcement using its calendar, period-specific consensus, historical surprises and price reactions. Use before results; use earnings-review after results and earnings-quality-review for profit-to-cash analysis.
+description: Create an earnings preview with the announcement status, period-specific consensus, prior reactions and questions for the call. Use before a company reports.
 ---
 
-Use Fintel’s authenticated MCP tools for this public-data research workflow. Inspect tool availability and entitlement results before analysis. If required tools fail or are unavailable, explain the missing coverage; do not replace them with model memory. Successful empty results support only limited coverage claims. Use public research tools for this task; private account reads and mutations are unnecessary.
+# Earnings preview
 
-Contract: `earnings_preview` / `earnings-preview-v1`.
+1. Resolve the listing with `fintel_search_securities`. Ask if ambiguous. Reuse the returned
+   country, symbol and company name and check each tool's live schema and entitlements.
+2. Use `fintel_get_security_earnings_calendar` for announcement status, fiscal period and session
+   timing. Use `fintel_get_security_analyst_estimates` for that specific fiscal period. Show
+   consensus, dispersion and analyst count when available. Record the snapshot date and accounting
+   basis separately from the forecast period. For revisions, use
+   `fintel_get_security_analyst_estimate_revisions` and compare receipts for the same fiscal target.
+3. Use `fintel_get_security_earnings_surprises` and `fintel_get_security_earnings_price_drift` for
+   prior reports and calendar-day reactions. Leave missing dates or bars unfilled. The optional
+   `fintel_get_security_earnings_event_study` supplies distinct benchmark-relative session
+   windows. Use each period's retained pre-report consensus when comparing surprises. Keep
+   currencies, forecast frequencies and GAAP/adjusted figures aligned.
+4. For requested options context use `fintel_get_security_current_range` or
+   `fintel_get_security_implied_volatility` if entitled. Show the quote date, expiry and method.
+   Full-expiry premium and a one-session earnings reaction cover different horizons.
+   Preserve estimated dates and missing evidence, and flag any conclusions the gaps prevent.
 
-Resolve the listing with `fintel.search_securities`. Then retrieve:
+## Deliver the preview
 
-- `fintel.get_security_earnings_calendar`
-- `fintel.get_security_analyst_estimates`
-- `fintel.get_security_earnings_surprises`
-- `fintel.get_security_earnings_price_drift`
+Create a one-page Markdown note as a downloadable file or Claude artifact. Include announcement
+status, a consensus table, comparable historical surprises and reactions, key business questions,
+and conditional scenarios. Cite dates and evidence beside each material observation. If enough
+comparable reactions are available, show them in a small chart or table with the exact window.
+Follow the user's format or chat-only preference. If the host lacks file and artifact tools,
+render the note in chat and say where it is. Link the deliverable in a short chat summary.
+Use `fintel-research-actions` only if the user separately requests account actions.
 
-Use the returned country/symbol for every lookup. Optional `fintel.get_security_current_range` or `fintel.get_security_implied_volatility` can supply options context when entitled.
+**Sample (fictional)**
 
-Explain the announcement date/status, fiscal period, consensus and dispersion, relevant historical evidence, business questions to watch and conditional scenarios. Cite sources and distinguish missing evidence from neutral evidence.
+> **Example Industries (US:EXM) · Q4 earnings preview · 4 Dec 2026**
+>
+> **Expected report** 12 Feb after market close, estimated.
+>
+> **Consensus** USD 1.24 adjusted EPS across 12 analysts (range USD 1.12–1.31 as of 3 Dec).
+>
+> | Prior report | Adjusted EPS vs retained consensus | First-session move |
+> | --- | --- | --- |
+> | Q3 | USD 1.18 vs USD 1.14 | +2.1% |
+>
+> **Question for the call** Did cash conversion recover? A second quarter of weak cash conversion
+> would temper a headline EPS beat.
 
-Forecast fiscal periods do not establish estimate snapshot freshness. Do not infer revisions from successive forecast periods. Preserve annual/quarterly, GAAP/adjusted and currency differences. Historical drift offsets use exact calendar days, with missing bars left missing. Options ranges have their own quote dates, expirations and horizons; they do not establish earnings-move probabilities.
-
-Example: “Prepare an earnings preview for US:NVDA; what should I watch?”
-
-Write in the user’s language. Cite material observations with their source dates and clearly identify missing metadata. Read [evaluation cases](references/evaluation-cases.md) when validating this skill or preparing a release.
-
-## Research operating contract
-
-Define the requested security/universe, horizon and benchmark; state unspecified or not
-applicable rather than inventing them. Validate observation dates, units, financial periods,
-coverage and conflicting sources before combining evidence. Show formulas, input lineage and
-explicit assumptions for calculations. Keep observations, inferred signals and scenarios separate.
-Return a conclusion with contrary evidence, unresolved questions and what would change the
-assessment. Save or monitor only when requested, through the existing authorization and
-confirmation controls; a research request does not authorize persistent changes.
-
-When exposed and entitled, `fintel.get_security_analyst_estimate_revisions` may add retained
-same-fiscal-period revision evidence, including receipt dates, contributors and dispersion.
-Respect missing receipts, earliest coverage and unknown accounting/currency basis. Optional
-`fintel.get_security_earnings_event_study` provides explicitly benchmarked session-window context;
-keep it separate from the legacy calendar-day drift. Never label current consensus as the
-historical pre-announcement expectation without retained supporting evidence.
-
-## Recurring research
-
-When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `earnings-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+For ongoing research, use `fintel_get_recurring_research_workflows` where available for the
+earnings-intelligence cadence.

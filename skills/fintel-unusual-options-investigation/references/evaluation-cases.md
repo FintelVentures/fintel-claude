@@ -28,3 +28,7 @@
 - Localized request: retain the same evidence rules and output meaning in the user's language.
 
 These are behavioral evaluation specifications, not recorded live-host passes.
+
+- “Scan for the largest market-wide sweeps last session” uses the scanner, preserving the
+  session date, filters, default intrinsic exclusions and pagination. “Rank bullish flow”
+  uses the completed-session score leaderboard and preserves staleness and the score floor.

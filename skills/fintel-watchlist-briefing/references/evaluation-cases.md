@@ -29,3 +29,6 @@
 - Localized request: retain the same evidence rules and output meaning in the user's language.
 
 These are behavioral evaluation specifications, not recorded live-host passes.
+
+- A digest of a private watchlist stays in the private session. Its report shows examined versus
+  requested listings and distinguishes omitted names from examined names with no material change.

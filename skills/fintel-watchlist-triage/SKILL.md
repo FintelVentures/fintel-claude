@@ -7,11 +7,11 @@ description: Review a signed-in user's Fintel stock list using list-level filing
 
 Requires the user's signed-in Fintel account.
 
-1. List the available lists with `fintel.list_stock_lists`, then read the chosen one with
-   `fintel.get_stock_list` and `fintel.list_stock_list_items`. Confirm which list if several match.
+1. List the available lists with `fintel_list_stock_lists`, then read the chosen one with
+   `fintel_get_stock_list` and `fintel_list_stock_list_items`. Confirm which list if several match.
 2. Apply the same evidence funnel to every security using the account's live tool catalog.
-   When exposed, use `fintel.get_stock_list_filings`, `fintel.get_stock_list_insiders` and
-   `fintel.get_stock_list_owners`. Report any unavailable evidence before assigning priorities.
+   When exposed, use `fintel_get_stock_list_filings`, `fintel_get_stock_list_insiders` and
+   `fintel_get_stock_list_owners`. Report any unavailable evidence before assigning priorities.
 3. Classify each item as **investigate now**, **monitor** or **no material change**, with the
    reason and the evidence date. Reserve **no material change** for examined evidence. Mark
    items with insufficient evidence as unassessed.
@@ -39,4 +39,4 @@ Do not use broad outside web search for this workflow.
 
 ## Recurring research
 
-When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `watchlist-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the user has an ongoing objective covered by this skill, check `fintel_get_recurring_research_workflows` for `watchlist-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

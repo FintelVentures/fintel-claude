@@ -16,10 +16,10 @@ description: Build a sourced investment thesis for one company with supporting a
 ## Evidence plan (bounded)
 
 Resolve the security, then gather only what the thesis needs from: ownership
-(`fintel.get_security_owners`), insiders (`fintel.get_security_insiders`), short interest
-(`fintel.get_short_interest`), earnings and dividends (`fintel.get_security_earnings`,
-`fintel.get_security_dividends`), analyst views (`fintel.get_security_analyst_ratings`,
-`fintel.get_security_price_targets`) and rankings (`fintel.get_security_rankings`). Keep the call
+(`fintel_get_security_owners`), insiders (`fintel_get_security_insiders`), short interest
+(`fintel_get_short_interest`), earnings and dividends (`fintel_get_security_earnings`,
+`fintel_get_security_dividends`), analyst views (`fintel_get_security_analyst_ratings`,
+`fintel_get_security_price_targets`) and rankings (`fintel_get_security_rankings`). Keep the call
 count small; omit optional sources that are irrelevant and say so.
 
 ## Conventions (all Fintel skills)
@@ -41,13 +41,13 @@ count small; omit optional sources that are irrelevant and say so.
 - This is research support, not personalized investment advice.
 
 When the user requests continuity with their private saved research, discover
-`fintel.get_research_context` after resolving the listing, then retrieve only relevant owned thesis
-versions. Separate saved beliefs from current evidence. `fintel.check_thesis_evidence` compares
+`fintel_get_research_context` after resolving the listing, then retrieve only relevant owned thesis
+versions. Separate saved beliefs from current evidence. `fintel_check_thesis_evidence` compares
 supported retained sources without refreshing or monitoring them; unchanged does not mean fresh.
 For requested saves/revisions, preview the exact complete snapshot and reason and obtain approval
-before `fintel.create_research_thesis` / `fintel.revise_research_thesis`. Follow the live version,
+before `fintel_create_research_thesis` / `fintel_revise_research_thesis`. Follow the live version,
 approved and idempotency controls. Never read or publish private theses into a team/public context.
 
 ## Recurring research
 
-When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `investment-thesis-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the user has an ongoing objective covered by this skill, check `fintel_get_recurring_research_workflows` for `investment-thesis-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

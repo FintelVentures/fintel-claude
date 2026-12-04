@@ -1,42 +1,47 @@
 ---
 name: fintel-short-squeeze-assessment
-description: Assess whether one named stock has a supported short-squeeze setup using short interest, borrowing conditions and price/volume evidence. Use for squeeze due diligence rather than a candidate leaderboard or a single short-interest lookup.
+description: Create a short-squeeze scorecard for one stock using short interest, borrowing conditions and price and volume evidence. Use for security-level squeeze research.
 ---
 
-# Short squeeze assessment
+# Short-squeeze assessment
 
-Use Fintel's authenticated MCP connector and inspect the live tool catalog and entitlement results. Resolve the listing with `fintel.search_securities` first, then reuse the returned country, symbol and company name. Ask for clarification if identity is ambiguous. This is public, read-only research; private account reads and mutations are unnecessary.
+1. Resolve the listing with `fintel_search_securities`. Ask if ambiguous and reuse the returned
+   country, symbol and company name. Check live schemas and entitlement results.
+2. Fetch bounded observations from `fintel_get_short_interest`, `fintel_get_borrow_rate` and
+   `fintel_get_price_bars`. Compare reported short shares and days to cover, borrow fee and
+   provider-specific inventory, and dated price and volume. Short float requires a sourced,
+   compatible float denominator. Keep settlement dates, lending timestamps and market sessions
+   distinct. Sampled intraday IEX volume and consolidated daily volume have different coverage.
+3. Use `fintel_get_short_volume` or `fintel_get_fails_to_deliver` only for relevant context.
+   Short-sale volume measures shares traded and marked short. FTDs do not establish illegal
+   activity or a forced-buy date. If using `fintel_get_last_price`, distinguish a dated EOD fallback from a
+   retained trade. Keep stale prices and newer daily bars on their own dates.
+4. Assess crowding, borrow pressure and price confirmation separately. Give counterevidence and
+   the next observation that could change the view. High short interest alone gives no squeeze
+   timing or probability. Label denied, stale or incomplete reads and keep missing inputs blank.
 
-Required evidence failures must remain explicit coverage gaps. Empty data does not establish a positive or negative signal. Preserve source dates, units, currencies, missing values and truncation metadata. Cite material observations, distinguish facts from interpretation and assumptions, and write in the user's language. End with a concise coverage note and a relevant next verification step. Do not replace missing Fintel observations with model memory.
+## Deliver the scorecard
 
-Contract: `short_squeeze_assessment` / `short-squeeze-assessment-v1`.
+Create a Markdown file or Claude artifact with a dated scorecard and source links. For each signal
+show its observation date, value, interpretation and coverage. Add a dated price/volume chart if
+enough comparable daily bars are available and the host supports charting. Respect the user's
+format or chat-only preference. If file and artifact tools are unavailable, show the report in
+chat and say where it is. Link the deliverable in a short chat summary. Use
+`fintel-research-actions` only if the user separately requests account actions.
 
-Call `fintel.get_short_interest`, `fintel.get_borrow_rate` and `fintel.get_price_bars` using their advertised bounded-history arguments. Compare reported short shares, days to cover, borrow cost and available inventory against dated price and volume observations. Short float requires a compatible sourced float denominator. Optional `fintel.get_short_volume` and `fintel.get_fails_to_deliver` provide distinct evidence, not substitutes for short interest.
+**Sample (fictional)**
 
-For intraday context, follow the technical-analysis skill for Fintel MCP data such as sampled IEX bars. Keep IEX volume separate from consolidated daily volume, preserve adjustment differences and report lending measurements separately. Report the observed conditions and leave historical signal performance unassessed.
+> **Example Industries (US:EXM) · Short-squeeze scorecard · 4 Dec 2026**
+>
+> Crowding is elevated. Borrow and trading evidence give mixed support.
+>
+> | Signal | Observation | Read |
+> | --- | --- | --- |
+> | Crowding | 12.4M short shares and 5.1 days to cover, 30 Nov settlement | Elevated versus the prior settlement |
+> | Borrow | Fee fell from 9% to 6% at the same provider, 3 Dec | Pressure eased |
+> | Trading | Price rose 4% on 0.8× its prior 20-session average volume, 3 Dec | Limited volume confirmation |
+>
+> **Recheck** if borrow costs rise and the stock breaks its recent high on stronger volume.
 
-Lead with a provisional assessment, then positioning, counterevidence, catalysts, invalidation conditions and coverage. Keep settlement dates separate from quote timestamps. Borrow inventory is provider-specific, not total lending supply. Short-sale volume is not outstanding short interest; FTDs do not establish illegal activity or a forced-buy date. High short interest alone does not establish squeeze probability or timing.
-
-Example: “Can ABC sustain a short squeeze?”
-
-Read [evaluation cases](references/evaluation-cases.md) when validating this skill or preparing a release.
-
-## Research operating contract
-
-Define the requested security/universe, horizon and benchmark; state unspecified or not
-applicable rather than inventing them. Validate observation dates, units, financial periods,
-coverage and conflicting sources before combining evidence. Show formulas, input lineage and
-explicit assumptions for calculations. Keep observations, inferred signals and scenarios separate.
-Return a conclusion with contrary evidence, unresolved questions and what would change the
-assessment. Save or monitor only when requested, through the existing authorization and
-confirmation controls; a research request does not authorize persistent changes.
-
-When using `fintel.get_last_price`, distinguish retained trades from `is_eod_fallback`. EOD
-fallback has a closing date, not a trade timestamp; neither category proves live feed freshness.
-Use `last_eod_close_date` for daily-close comparisons and `previous_close_date` for the daily-change
-baseline. Preserve unknown session/freshness and missing range/volume; never combine a retained
-older trade with newer daily bars as if they were one observation.
-
-## Recurring research
-
-When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `short-squeeze-radar`, `securities-lending-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+For ongoing research, use `fintel_get_recurring_research_workflows` where available for the
+short-squeeze radar or securities lending cadence.

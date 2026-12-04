@@ -3,12 +3,12 @@
 Use the general source/series interface. The live catalog is authoritative; initially `source=fred`
 covers 120 collected series. Discovery is independent of whether observations are retained or fresh.
 
-- `fintel.list_macro_series`: search `query` over native IDs, titles, descriptions and aliases;
+- `fintel_list_macro_series`: search `query` over native IDs, titles, descriptions and aliases;
   optional source, page and limit. Filters apply before stable ID pagination. Search `risk free rate`
   or `WACC` to find DGS10, `consumer price` for price indexes, or the exact native ID.
-- `fintel.get_macro_series` with `source` and `series_id`: inspect units, seasonal adjustment,
+- `fintel_get_macro_series` with `source` and `series_id`: inspect units, seasonal adjustment,
   frequency, original source, citation, terms, available dates and import health.
-- `fintel.get_macro_observations` with the same identity: default `limit=1`, `order=desc`, end UTC
+- `fintel_get_macro_observations` with the same identity: default `limit=1`, `order=desc`, end UTC
   today. Optional inclusive `start_date` / `end_date` use YYYY-MM-DD. For history, increase limit
   (normally up to 250) and use returned `meta.next_args` unchanged for subsequent pages.
 

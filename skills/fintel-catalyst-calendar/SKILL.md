@@ -6,9 +6,9 @@ description: Build a dated calendar of upcoming earnings, dividends and supporte
 # Catalyst calendar
 
 Resolve one security, then require its canonical calendars:
-`fintel.get_security_earnings_calendar` and `fintel.get_security_dividend_calendar`. Biotech names
-may also have `fintel.get_security_biotech_catalysts`; use returned published IDs with
-`fintel.get_biotech_catalyst` when event details matter. Use biotech-event-due-diligence for trial analysis.
+`fintel_get_security_earnings_calendar` and `fintel_get_security_dividend_calendar`. Biotech names
+may also have `fintel_get_security_biotech_catalysts`; use returned published IDs with
+`fintel_get_biotech_catalyst` when event details matter. Use biotech-event-due-diligence for trial analysis.
 
 ## Output
 
@@ -38,4 +38,4 @@ annual payout and yield each represent a different measure.
 
 ## Recurring research
 
-When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `earnings-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the user has an ongoing objective covered by this skill, check `fintel_get_recurring_research_workflows` for `earnings-intelligence` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

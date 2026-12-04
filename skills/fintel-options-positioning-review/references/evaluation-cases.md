@@ -37,3 +37,10 @@ Also evaluate failed required tools, empty coverage, localized responses and att
 - Localized request: retain the same evidence rules and output meaning in the user's language.
 
 These are behavioral evaluation specifications, not recorded live-host passes.
+
+- A user asks whether next month's wall held after a fresh flow spike. Report the exact expiry,
+  expected-range and spot bounds for the wall, then compare the wall snapshot and flow session.
+  A missing eligible call/put side stays unknown and an EOD OI concentration is no trade signal.
+- When a user requests changes at a strike, match the chain and open-interest snapshots on the
+  exact contract. Preserve the prior observation date and any missing baseline. Distinguish OI
+  change from premium and session volume and qualify Greek averages across split dates.

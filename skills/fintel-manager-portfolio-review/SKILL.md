@@ -5,9 +5,7 @@ description: Compare one investment manager's latest two disclosed 13F portfolio
 
 Use Fintel’s authenticated MCP tools for this public-data research workflow. Inspect tool availability and entitlement results before analysis. If required tools fail or are unavailable, explain the missing coverage; do not replace them with model memory. Successful empty results support only limited coverage claims. Use public research tools for this task; private account reads and mutations are unnecessary.
 
-Contract: `manager_portfolio_review` / `manager-portfolio-review-v1`.
-
-Call `fintel.search_managers` with the supplied manager name or slug. Select exactly one returned identity; if ambiguous, ask which manager. Use its integer `managerId` with `fintel.get_manager_portfolio_changes`.
+Call `fintel_search_managers` with the supplied manager name or slug. Select exactly one returned identity; if ambiguous, ask which manager. Use its integer `managerId` with `fintel_get_manager_portfolio_changes`.
 
 Explain report periods and amendment provenance, newly/no-longer-disclosed lines, supported share increases/reductions, disclosed concentration, counterevidence and coverage. Respect `comparisonAvailable`, period truncation, ambiguous identifiers, complete-value flags and the top-50 position excerpt. Complete comparisons require complete ingested snapshots; absence from an excerpt does not establish an exit.
 
@@ -17,8 +15,8 @@ Reported values are normalized dollars. Missing multipliers mean one, matching O
 
 Example: “What changed in Alpha Manager’s latest disclosed portfolio?”
 
-Write in the user’s language. Cite material observations with their source dates and clearly identify missing metadata. Read [evaluation cases](references/evaluation-cases.md) when validating this skill or preparing a release.
+Write in the user’s language. Cite material observations with their source dates and clearly identify missing metadata.
 
 ## Recurring research
 
-When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `institutional-accumulation-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the user has an ongoing objective covered by this skill, check `fintel_get_recurring_research_workflows` for `institutional-accumulation-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

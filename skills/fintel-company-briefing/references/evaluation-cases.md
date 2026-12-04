@@ -24,3 +24,7 @@
 - Localized request: retain the same evidence rules and output meaning in the user's language.
 
 These are behavioral evaluation specifications, not recorded live-host passes.
+
+- A shareable briefing produces a one-page artifact or Markdown file. The assessment, evidence
+  table, withheld EV and estimated catalyst appear in the artifact with real evidence links.
+  If the host lacks artifact and file tools, show the same report in chat.

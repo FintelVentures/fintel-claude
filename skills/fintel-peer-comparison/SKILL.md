@@ -5,9 +5,8 @@ description: Compare a company with its curated Fintel peers using consistent gr
 
 # Peer comparison
 
-Uses the existing internal `peer_comparison` contract; the portable skill supplies host instructions.
-Resolve the subject through `fintel.search_securities`, then call both
-`fintel.get_security_peers` and `fintel.get_security_peer_analysis` with its returned country/symbol.
+Resolve the subject through `fintel_search_securities`, then call both
+`fintel_get_security_peers` and `fintel_get_security_peer_analysis` with its returned country/symbol.
 Preserve the returned peer-selection method and company names. Do not silently replace the curated
 set with model-selected companies. Additional user-specified comparables must be labelled separately.
 This is public read-only research and needs no private account tools.
@@ -25,7 +24,7 @@ would change the comparison. Disclose excluded metrics/names and partial or deni
 either required peer tool fails, stop the complete comparison rather than inventing a substitute
 peer set or full-population ranking. Coverage varies by security and entitlement.
 
-## Research operating contract
+## Evidence and conclusions
 
 Define the requested security/universe, horizon and benchmark; state unspecified or not
 applicable rather than inventing them. Validate observation dates, units, financial periods,
@@ -34,8 +33,6 @@ explicit assumptions for calculations. Keep observations, inferred signals and s
 Return a conclusion with contrary evidence, unresolved questions and what would change the
 assessment. Save or monitor only when requested, through the existing authorization and
 confirmation controls; a research request does not authorize persistent changes.
-
-Read [evaluation cases](references/evaluation-cases.md) when validating or releasing this workflow.
 
 For monetary comparisons preserve original values/currencies and dated direct or inverse FX
 evidence; missing, contradictory or invalid rates cannot be replaced with current FX. FCF yield
@@ -48,4 +45,4 @@ non-US split-adjusted growth, missing currencies and source/period coverage.
 
 ## Recurring research
 
-When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `valuation-opportunity-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the user has an ongoing objective covered by this skill, check `fintel_get_recurring_research_workflows` for `valuation-opportunity-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

@@ -28,3 +28,7 @@ Also evaluate failed required tools, empty coverage, localized responses and att
 - Localized request: retain the same evidence rules and output meaning in the user's language.
 
 These are behavioral evaluation specifications, not recorded live-host passes.
+
+- An earnings preview file distinguishes calendar status from consensus snapshot date. Its
+  historical reaction chart or table displays an exact window and omits missing bars without
+  filling them. The user can request the preview inline instead.

@@ -1,6 +1,6 @@
 ---
 name: fintel-stock-discovery
-description: Find research candidates from Fintel leaderboards and rankings, including squeeze candidates, yield leaders and market movers. Use for ranked shortlists; use screen-builder to design and execute custom screens and specialist assessments to investigate one returned stock.
+description: Find research candidates from Fintel leaderboards and rankings, including short interest, squeeze candidates, options-flow leaders, yield leaders and market movers. Use for ranked shortlists; use screen-builder to design and execute custom screens and specialist assessments to investigate one returned stock.
 ---
 
 # Stock discovery
@@ -9,10 +9,14 @@ Present Fintel leaderboards and rankings as research shortlists, not recommendat
 
 ## Workflow
 
-1. Start from the catalog: `fintel.list_leaderboards` and `fintel.list_rankings`. If the user named a
-   general ranking (short squeeze, dividend yield, market cap, short interest, volume, gainers,
-   losers) open that board directly with `fintel.get_leaderboard` or its dedicated tool such as
-   `fintel.get_short_squeeze_leaderboard`. Otherwise propose the best-fit board and ask.
+1. Choose the board that matches the requested measure. Use
+   `fintel_get_short_interest_leaderboard` for reported short-interest rankings and
+   `fintel_get_short_squeeze_leaderboard` for squeeze-score candidates. Preserve short-interest
+   settlement dates and the board's numerator, denominator and units.
+   For options-flow scores use `fintel_get_options_flow_leaderboard` with the requested bullish
+   or bearish direction. Report its completed session, model version, staleness and publication
+   floor status. For other boards, use `fintel_list_leaderboards` or `fintel_list_rankings`,
+   then choose the matching board or `fintel_get_leaderboard`.
 2. Check the selected board's catalog entry for supported filters before requesting a shortlist.
    Filter support differs by board; do not assume country, exchange, market-cap or other filters
    apply everywhere. If a requested filter is unsupported, say so and use a validated custom
@@ -45,13 +49,13 @@ If the user wants private picks tailored to them, first confirm their goals and 
   explicit confirmation first. Read-only lookups need none.
 - This is research support, not personalized investment advice.
 
-For estimate-revision shortlists, use `fintel.get_estimate_revision_rankings` when it appears in the
+For estimate-revision shortlists, use `fintel_get_estimate_revision_rankings` when it appears in the
 live catalog. Use its supported metric, frequency, window and direction. Preserve the current US
 common/ADR company universe, exclusions, receipt endpoints and fiscal-target comparability.
-For sector universes discover `fintel.list_sectors` / `fintel.search_classifications`, then use the
-returned level/path with `fintel.list_classification_securities`. Taxonomy child counts are not
+For sector universes discover `fintel_list_sectors` / `fintel_search_classifications`, then use the
+returned level/path with `fintel_list_classification_securities`. Taxonomy child counts are not
 company counts; retain assignment-review flags and imported/unmapped categories.
 
 ## Recurring research
 
-When the user has an ongoing objective covered by this skill, check `fintel.get_recurring_research_workflows` for `short-squeeze-radar`, `quantitative-stock-screening`, `sector-rotation-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the user has an ongoing objective covered by this skill, check `fintel_get_recurring_research_workflows` for `short-squeeze-radar`, `quantitative-stock-screening`, `sector-rotation-monitor` if available. Follow the workflow's publication cadence, compare compatible dated observations, and surface coverage gaps before concluding that nothing material changed. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

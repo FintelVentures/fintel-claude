@@ -1,7 +1,7 @@
 # Market breadth and classifications
 
-Discover supported countries with `fintel.list_market_breadth`, then call
-`fintel.get_market_breadth` with a returned country. Default reads return the latest accepted
+Discover supported countries with `fintel_list_market_breadth`, then call
+`fintel_get_market_breadth` with a returned country. Default reads return the latest accepted
 observation. Use inclusive `start_date`/`end_date` and returned `meta.next_args` for bounded history.
 For an exact date set both bounds; end-only reads may return an earlier accepted date.
 Set `include_breakdowns=false` for country totals and technicals without group rows.
@@ -25,11 +25,11 @@ supported standard codes, but assignments use the current retained master rather
 point-in-time sectors. Index breakdowns are explicitly country subsets of stored public baskets,
 not guaranteed complete official indices; configured and comparable member counts differ.
 
-For taxonomy browsing start with `fintel.list_sectors` or `fintel.search_classifications`.
-Pass the returned `level` and use the returned `path` as the `slug` argument with `fintel.get_classification`,
-`fintel.list_classification_children` and `fintel.list_classification_securities`.
+For taxonomy browsing start with `fintel_list_sectors` or `fintel_search_classifications`.
+Pass the returned `level` and use the returned `path` as the `slug` argument with `fintel_get_classification`,
+`fintel_list_classification_children` and `fintel_list_classification_securities`.
 Membership pages order issuers by recent USD-normalized market cap, with unavailable caps last.
-`fintel.get_security_classification` reads a resolved listing's assignment. Discover supported
+`fintel_get_security_classification` reads a resolved listing's assignment. Discover supported
 arguments from the live schema. Canonical sectors are separate from imported/unmapped roots in
 `meta.other_categories`. `child_count` counts active immediate taxonomy children, not companies
 or securities. Preserve assignment review flags: canonical taxonomy identity does not certify

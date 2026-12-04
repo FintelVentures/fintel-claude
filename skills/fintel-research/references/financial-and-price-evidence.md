@@ -1,6 +1,6 @@
 # Financial statements, valuation and price evidence
 
-Use `fintel.get_security_financial_statement` for a resolved listing, selecting `kind=income`,
+Use `fintel_get_security_financial_statement` for a resolved listing, selecting `kind=income`,
 `balance` or `cash_flow` and an explicit period. Default source is `capital_iq`; request
 `source=sec` for retained US filing evidence. Do not silently combine sources or fill withheld
 SEC metrics from another filing/provider. The tool defaults to four period summaries. Set
@@ -32,14 +32,14 @@ can be used without subtracting adjacent quarters. Unverified duration values in
 are withheld from standardized values and cannot support quarter comparisons or runway.
 Balance-sheet instants remain distinct from cash-flow durations. Retrieval time is not publication.
 
-`fintel.get_sec_financial_facts` takes an issuer CIK and optional exact taxonomy/concept/unit,
+`fintel_get_sec_financial_facts` takes an issuer CIK and optional exact taxonomy/concept/unit,
 accession and period filters. Obtain the CIK from returned identity evidence, never guess it.
 These are unmapped reported observations, not canonical statements. Follow `meta.next_args` to
 retain the capture and source ordinal. `known_at` requires both collection and index publication
 by cutoff; latest indexed capture may precede a newer unindexed collection. Preserve that warning.
 Explicit capture IDs stay pinned. Retention cutoffs are not historical public-availability claims.
 
-For market cap/EV use `fintel.get_security_data_point` with exact dictionary keys. Preserve exact
+For market cap/EV use `fintel_get_security_data_point` with exact dictionary keys. Preserve exact
 values, financial/quote dates and `filing_provenance`, including share/ADR/FX evidence and
 `availability_fallback`. A retained baseline awaiting evidence retains its original effective
 date; it is not a newly verified quote or a current market cap. Null values and failed valuation
@@ -49,7 +49,7 @@ and `meta.calculation_provenance_status` when returned. Preserve exact decimal v
 selected source references. If replay is restricted, explain `meta.restriction_message` and
 any disclosed `restricted_inputs`; leave restricted operands unknown.
 
-`fintel.get_last_price` returns a retained trade or EOD fallback, not a feed heartbeat. Preserve
+`fintel_get_last_price` returns a retained trade or EOD fallback, not a feed heartbeat. Preserve
 `is_eod_fallback`, `as_of`, `as_of_date`, `freshness_class` and `freshness_status`. A retained trade
 is stale after seven UTC calendar days or when its market date precedes a newer traded close.
 An EOD close is stale after four UTC calendar days. Missing or future-dated observations are
@@ -60,7 +60,7 @@ is strictly before the retained trade's market date (or fallback date), not nece
 EOD bar. Range and volume can be unavailable when the retained trade predates newer bars; never
 combine dates silently. A requested session does not establish an observed session.
 
-For DCF, `fintel.calculate_research_scenario` supports `kind=discounted_cash_flow` with explicit
+For DCF, `fintel_calculate_research_scenario` supports `kind=discounted_cash_flow` with explicit
 `currency`, `forecastCashFlows`, `discountRate`, `terminalGrowthRate`, `netDebt`, `otherClaims`
 and `sharesOutstanding`. Follow live constraints: annual year-end unlevered FCFF, matching scales,
 positive terminal cash flow and discount rate above terminal growth. CFO minus capex is not
