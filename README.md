@@ -14,14 +14,17 @@ notebook, manage watchlist entries, set up supported alerts or share research wi
 /plugin install fintel@fintel
 ```
 
-**Claude Cowork on desktop** — Open **Cowork → Customize → Plugins**. Select
-**Add → Add marketplace**, choose **Add from a repository**, and enter
-`FintelVentures/fintel-claude`. Then add **Fintel** from **Discover** to install all 32 skills
-and the connector. [Claude plugin installation guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+**Claude web and desktop** — Open [Plugins](https://claude.ai/plugins) from the sidebar.
+If your sidebar shows **Customize**, open it and select **Plugins**. Choose **Add marketplace**
+from the **Add** menu, select **Add from a repository**, and enter `FintelVentures/fintel-claude`.
+Find **Fintel** in the plugin directory and select **Add** to install all 32 skills and the
+connector. [Claude plugin installation guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) · [Plugins rollout](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page)
 
-**Connector-only setup** — For direct access to Fintel tools, search for Fintel in the connector
-directory if available, or add `https://mcp.fintel.io/mcp` under **Settings → Connectors →
-Add custom connector**.
+**Connector-only setup** — Search for **Fintel** under **Plugins** using the connector filter
+(**Customize → Connectors** on accounts with the earlier layout). If it is unavailable in the
+directory, add `https://mcp.fintel.io/mcp` as a custom connector. If prompted, select **OAuth**
+and **Automatic registration (DCR)**. Team and Enterprise accounts may need an organization
+owner to add it first. [Custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
 ## Sign in
 

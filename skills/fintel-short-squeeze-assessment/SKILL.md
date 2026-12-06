@@ -5,6 +5,8 @@ description: Create a short-squeeze scorecard for one stock using short interest
 
 # Short-squeeze assessment
 
+Provide research support only. Do not provide personalized investment advice.
+
 1. Resolve the listing with `fintel_search_securities`. Ask if ambiguous and reuse the returned
    country, symbol and company name. Check live schemas and entitlement results.
 2. Fetch bounded observations from `fintel_get_short_interest`, `fintel_get_borrow_rate` and

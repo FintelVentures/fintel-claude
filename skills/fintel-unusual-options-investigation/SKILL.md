@@ -5,6 +5,8 @@ description: Scan the US market for unusual options events or investigate flagge
 
 # Unusual-options investigation
 
+Provide research support only. Do not provide personalized investment advice.
+
 Resolve the listing with `fintel_search_securities`, then reuse the returned identifiers and name.
 Inspect the live schemas and entitlement results. Public read-only research needs no private tools.
 

@@ -3,6 +3,8 @@ name: fintel-analyst-expectations-review
 description: Reconcile analyst price targets, rating distributions, fiscal-period forecasts and estimate dispersion for one stock. Use for consensus and disagreement analysis; compare retained consensus receipts for a specified fiscal target.
 ---
 
+Provide research support only. Do not provide personalized investment advice.
+
 Use Fintel’s authenticated MCP tools for this public-data research workflow. Inspect tool availability and entitlement results before analysis. If required tools fail or are unavailable, explain the missing coverage; do not replace them with model memory. Successful empty results support only limited coverage claims. Use public research tools for this task; private account reads and mutations are unnecessary.
 
 Resolve the listing with `fintel_search_securities`, then retrieve `fintel_get_security_price_targets`, `fintel_get_security_analyst_ratings`, `fintel_get_security_forecast` and `fintel_get_security_analyst_estimates`.

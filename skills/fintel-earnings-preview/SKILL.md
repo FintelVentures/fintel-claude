@@ -5,6 +5,8 @@ description: Create an earnings preview with the announcement status, period-spe
 
 # Earnings preview
 
+Provide research support only. Do not provide personalized investment advice.
+
 1. Resolve the listing with `fintel_search_securities`. Ask if ambiguous. Reuse the returned
    country, symbol and company name and check each tool's live schema and entitlements.
 2. Use `fintel_get_security_earnings_calendar` with an explicit forward window of up to 90 days for

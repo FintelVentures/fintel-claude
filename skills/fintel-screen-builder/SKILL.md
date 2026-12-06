@@ -5,6 +5,8 @@ description: Design, validate and execute custom stock screens with Fintel Workb
 
 # Screen builder
 
+Provide research support only. Do not provide personalized investment advice.
+
 Use Fintel's authenticated MCP connector and inspect the live tool catalog and entitlement results. Start with `fintel_get_screening_capabilities` for the implemented language, function signatures, examples, workflow, limits and warnings. Universe screening does not require resolving an individual listing. If execution tools are absent from the connected host, explain the missing capability and label any proposed program as unexecuted; never invent matches.
 
 Required evidence failures must remain explicit coverage gaps. Preserve returned units, currencies, missing values, dates and warnings. Cite material observations, distinguish facts from interpretation and assumptions, and write in the user's language. Do not replace missing Fintel observations with model memory.

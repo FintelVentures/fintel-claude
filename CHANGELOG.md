@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3
+
+- Added investment-research guidance to the remaining skills.
+- Updated installation instructions for Claude’s Plugins page.
+
 ## 0.5.2
 
 - Continue briefings and earnings previews when the calendar lacks a date.

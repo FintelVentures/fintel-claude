@@ -3,6 +3,8 @@ name: fintel-fund-holdings-review
 description: Review a resolved ETF or supported fund's disclosed NPORT holdings, concentrations, asset/country/currency allocations and reported flows. Use for public fund composition; bounded delayed holdings cannot establish full overlap or live exposure.
 ---
 
+Provide research support only. Do not provide personalized investment advice.
+
 Use Fintel’s authenticated MCP tools for this public-data research workflow. Inspect tool availability and entitlement results before analysis. If required tools fail or are unavailable, explain the missing coverage; do not replace them with model memory. Successful empty results support only limited coverage claims. Use public research tools for this task; private account reads and mutations are unnecessary.
 
 Resolve the fund listing with `fintel_search_securities`, then call `fintel_get_fund_holdings_snapshot` with its returned country/symbol and optional `limit` (1..100, default 20).

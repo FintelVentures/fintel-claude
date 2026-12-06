@@ -5,6 +5,8 @@ description: Describe one US stock's intraday price-volume conditions, session V
 
 # Intraday technical analysis
 
+Provide research support only. Do not provide personalized investment advice.
+
 Use the Fintel MCP connector for market data. Resolve the stock and any benchmark with `fintel_search_securities`. Reuse each returned country/symbol. Intraday bars currently support US listings only. If a dependency is absent, denied or empty, identify that gap; do not invent bars or present the workflow as completed. This is read-only public research.
 
 Call `fintel_get_intraday_bars` with ISO `startDate`/`endDate` spanning at most seven inclusive New York calendar dates, `intervalMinutes` of 1, 5, 15, 30 or 60, and an explicit `session` (`regular`, `premarket`, `afterhours`, `extended`, `all`). Prefer regular sessions unless the question concerns extended trading. Read the adjustment, session, missing-bar and completion metadata. Empty intervals are omitted, not filled. IEX volume is sampled single-venue volume: it cannot establish consolidated unusual volume and must not be divided by consolidated daily average volume. A partial-session volume comparison needs matching elapsed-session history from the same feed; otherwise report it unavailable.

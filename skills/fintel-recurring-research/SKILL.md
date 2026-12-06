@@ -5,6 +5,8 @@ description: Set up or run ongoing Fintel investment research. Use when a user a
 
 # Recurring investment research
 
+Provide research support only. Do not provide personalized investment advice.
+
 ## Select the workflow
 
 Use `fintel_get_recurring_research_workflows` to find the relevant workflow ID. Request that ID for its required inputs, source access, comparison, expected cadence and caveats. If the user already identified the workflow, request its details directly. Resolve only the missing inputs that materially affect comparison. For a one-off financial question, answer it with the relevant research skill.

@@ -5,6 +5,8 @@ description: Build a dated briefing on inflation, employment, growth, Treasury y
 
 # Macro and rates briefing
 
+Provide research support only. Do not provide personalized investment advice.
+
 1. Establish the requested geography, indicators, date or lookback, and comparisons. For a curve, identify the tenor and nominal or real basis. For an FX question, identify the currencies and requested orientation. Use only the series needed for the question.
 2. Discover matching series with `fintel_list_macro_series`. Use `source=fred` for economic data or `source=damodaran` for country risk estimates. Reuse returned case-sensitive series IDs. Inspect each selected series with `fintel_get_macro_series` for units, frequency, seasonal adjustment, provider, citations, retained dates and collection health. Explain unavailable requested series.
 3. Call `fintel_get_macro_observations` with the selected `source` and `series_id`. Use the latest retained row for a current snapshot, or inclusive `start_date` and `end_date` for bounded history. An end-only cutoff may return an earlier economic date. Follow `meta.next_args` as returned for more rows when needed. Preserve explicit missing cells and the dates of the underlying observations.

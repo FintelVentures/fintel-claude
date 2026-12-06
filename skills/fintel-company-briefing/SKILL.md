@@ -5,6 +5,8 @@ description: Create a dated company tear sheet covering business, valuation, gro
 
 # Company briefing
 
+Provide research support only. Do not provide personalized investment advice.
+
 1. Resolve the listing with `fintel_search_securities`. Ask if ambiguous. Reuse the returned
    country, symbol and company name. Check live schemas and entitlement results.
 2. Start with `fintel_get_security_brief` for the overview. Retrieve the company profile with

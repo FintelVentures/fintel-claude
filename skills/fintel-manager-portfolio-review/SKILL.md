@@ -3,6 +3,8 @@ name: fintel-manager-portfolio-review
 description: Compare one investment manager's latest two disclosed 13F portfolios using amendment-aware changes and concentration evidence. Use for a public manager portfolio; this does not read the user's private portfolio or establish current trades or performance.
 ---
 
+Provide research support only. Do not provide personalized investment advice.
+
 Use Fintel’s authenticated MCP tools for this public-data research workflow. Inspect tool availability and entitlement results before analysis. If required tools fail or are unavailable, explain the missing coverage; do not replace them with model memory. Successful empty results support only limited coverage claims. Use public research tools for this task; private account reads and mutations are unnecessary.
 
 Call `fintel_search_managers` with the supplied manager name or slug. Select exactly one returned identity; if ambiguous, ask which manager. Use its integer `managerId` with `fintel_get_manager_portfolio_changes`.

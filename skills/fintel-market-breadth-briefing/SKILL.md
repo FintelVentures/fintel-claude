@@ -5,6 +5,8 @@ description: Assess how broadly a country market advanced or declined, compare p
 
 # Market breadth briefing
 
+Provide research support only. Do not provide personalized investment advice.
+
 1. Identify the requested markets, dates and breakdowns. Use the latest retained observation for an undated single-market request and the latest common retained date for an undated comparison. Ask which market only if the request is ambiguous.
 2. Discover country baskets with `fintel_list_market_breadth`. Use its returned country codes and follow `meta.next_page` as needed. Call `fintel_get_market_breadth` for each selected country. Set both date bounds to the same YYYY-MM-DD date for an exact observation. For history, request a bounded range, set a suitable limit and follow `meta.next_args` as returned. Use `include_breakdowns=false` when country totals and market technicals answer the question.
 3. For a latest-common-date comparison, start with each basket's latest published date. If the dates differ, use the earliest of those dates as the upper bound, then match actual returned observation dates within a bounded lookback. If there is no overlap, report the available dates and leave the comparison unresolved.

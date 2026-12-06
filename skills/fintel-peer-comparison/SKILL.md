@@ -5,6 +5,8 @@ description: Compare a company with its curated Fintel peers using consistent gr
 
 # Peer comparison
 
+Provide research support only. Do not provide personalized investment advice.
+
 Resolve the subject through `fintel_search_securities`, then call both
 `fintel_get_security_peers` and `fintel_get_security_peer_analysis` with its returned country/symbol.
 Preserve the returned peer-selection method and company names. Do not silently replace the curated

@@ -5,6 +5,8 @@ description: Create a dated digest of meaningful developments for a requested Fi
 
 # Watchlist briefing
 
+Provide research support only. Do not provide personalized investment advice.
+
 1. Establish the list or securities and lookback. For a personal list, use
    `fintel_list_stock_lists`, `fintel_get_stock_list` and `fintel_list_stock_list_items`
    with the returned list ID. Clarify ambiguous names and verify membership coverage. Keep

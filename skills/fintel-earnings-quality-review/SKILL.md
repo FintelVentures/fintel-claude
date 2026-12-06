@@ -3,6 +3,8 @@ name: fintel-earnings-quality-review
 description: Assess whether a company's reported profits translate into operating cash and free cash flow using comparable financial statements and deterministic ratios. Use for earnings quality rather than a beat/miss recap or unsupported accounting allegations.
 ---
 
+Provide research support only. Do not provide personalized investment advice.
+
 Use Fintel’s authenticated MCP tools for this public-data research workflow. Inspect tool availability and entitlement results before analysis. If required tools fail or are unavailable, explain the missing coverage; do not replace them with model memory. Successful empty results support only limited coverage claims. Use public research tools for this task; private account reads and mutations are unnecessary.
 
 Resolve the listing with `fintel_search_securities`. Call `fintel_get_security_financial_statement` separately with `kind=income`, `kind=cash_flow` and `kind=balance`. Choose matching annual, quarterly or TTM periods.

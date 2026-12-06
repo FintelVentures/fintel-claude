@@ -1,5 +1,6 @@
 {
   "name": "fintel",
+  "description": "Fintel’s financial research connector and skills for Claude.",
   "owner": {
     "name": "Fintel",
     "url": "https://fintel.io"
