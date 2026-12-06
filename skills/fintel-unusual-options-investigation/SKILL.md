@@ -19,6 +19,12 @@ The leaderboard ranks securities, while the scanner returns matching events. If 
 unavailable or denied, report that gap. A separately requested score ranking or single-listing
 investigation can proceed using its own tools.
 
+For an explicit Options Viewer request in Claude, start with the matching scanner or ranking
+tool. Use `limit=25` for market scans or single-ticker prints and `limit=10` for score rankings
+unless the user asks for a different size. For the individual print view pass `group_by=trade` to
+`fintel_get_security_unusual_option_flow`. If the view is unavailable, use the structured tool
+result for a dated summary.
+
 Choose a bounded US trade session. Use `fintel_get_security_unusual_option_flow` with the supported
 `date` argument when the request names a session. The default `group_by=event` can include
 recorded events, inferred clusters and standalone flagged prints. Choose `group_by=trade` to

@@ -64,7 +64,22 @@ ask you to allow the message.
 | Borrow and short volume | “Show TSLA borrow rates and short volume for the last month.” Load the companion series in the view. |
 | Analyst target history | “Show the last twelve reported AAPL analyst price-target snapshots.” Inspect the target ranges and median where available. |
 | Stock Screening Workbench | “Show the five largest US common stocks above $100 billion by market cap in the interactive Workbench.” Edit and rerun the screen, then compare returned listings. |
+| Fintel Options Viewer | “Open the AAPL options chain in the Fintel Options Viewer.” Select an expiry, inspect calls and puts by strike, or hand two contracts to Claude for comparison. |
 | Fintel Market Radar | “Open Fintel Market Radar and show the leaderboard catalog.” Open a board, change its filters, and explore a listing. |
+
+The Options Viewer opens on the result you request. Try these in Claude:
+
+- “Show individual flagged AAPL options prints.” The view can filter the loaded prints and open
+  a contract when the latest chain confirms a unique match.
+- “Open the latest bearish Fintel Options Flow Score rankings.” Switch between bullish and bearish
+  and open a ticker's prints for the ranked US session.
+- “Show AAPL 0DTE options activity in the viewer.” Open the observed session summary, then request
+  five-minute flow and top strikes if your Fintel plan includes Options Flow.
+
+Positioning walls and gamma are under **Positioning and exposure**. Comparison and the
+confirmed tracking plan can open in chat. If Claude declines the handoff, copy the prompt shown in
+the viewer. Tracking uses Claude's scheduling features only when the host supports running the
+plan with the Fintel connector.
 
 The inline apps use the same OAuth connection and Fintel plan as the chat tools. Client
 support and permissions can affect whether the inline app appears. Use a bounded date range

@@ -16,6 +16,12 @@ For a full briefing, use `fintel_get_security_options_flow_sentiment`,
 and `fintel_get_security_gamma_exposure`. If coverage is uncertain, start with
 `fintel_get_security_options_availability`. For a narrower question, choose the relevant tools.
 
+For an explicit request to open the Options Viewer in Claude, call the tool for the requested
+view first. Use `fintel_get_security_option_chain` with `limit=24` per side for the chain,
+`fintel_get_security_options_expiration_analysis` for 0DTE, and the positioning-walls or gamma
+tool for those views. Let the user load further pages, expiries, or 0DTE detail in the viewer.
+If Claude only displays the tool result, summarize that structured evidence.
+
 | Question | Evidence to add |
 | --- | --- |
 | Where is open interest concentrated? | If the live walls schema exposes `expiration`, use `fintel_get_security_options_positioning_walls` with the exact listed expiry. Omission uses the nearest usable expiry. On older servers, use the filtered chain for other expiries and label those rows as chain open interest. Report the returned expiry, expected-range basis and selection bounds for walls. Use `fintel_get_security_max_pain` for a requested payout-minimizing strike by expiry. Date it to the OI snapshot. |
