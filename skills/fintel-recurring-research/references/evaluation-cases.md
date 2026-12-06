@@ -5,3 +5,5 @@
 - “Monday's inventory was empty. Has borrow supply gone to zero?” Inspect source quality and coverage. Report a true zero only when observed. If the baseline is missing, report that gap.
 - “Review portfolio concentration from my watchlist.” Explain that concentration needs holdings or weights. Offer a qualitative review within the authorized watchlist scope.
 - “Set this up to run in the background.” Verify host and connection support. A Fintel monitor alone is a persistent definition, with evaluations occurring on invocation.
+- “Monitor this saved screen” with a Workbench screen ID. Verify ownership, preview the cadence, reuse the matching enabled monitor after authorization, and pin its ID in the task. A scheduled run uses one evaluation call. If a capture reply is lost, retry with the same UUID. If the host requires approval on each run, provide manual run instructions.
+- An enabled matching monitor appears on the second page. Reuse it after checking for other matches. If a scheduled run restarts after a lost reply and the request UUID is unavailable, inspect capture history and surface any unresolved outcome before capturing again.

@@ -13,13 +13,20 @@ Use `fintel_get_recurring_research_workflows` to find the relevant workflow ID. 
 
 Cadence should follow data publication. Honor the exchange's time zone, holidays and early closes for market-session reads. Check actual publication and fiscal dates for filings and earnings. Use the live MCP catalog to confirm source coverage and account capabilities.
 
-## Set up or resume
+## Monitor a saved Workbench screen
 
-- Find the user's Workbench screen with `fintel_list_screens` or `fintel_get_screen`. When the user authorizes persistent captures, use `fintel_create_research_monitor`. Reuse a supplied monitor ID or locate it with `fintel_list_research_monitors`. Verify its current version and scope before making any requested update.
-- For a capture, use `fintel_evaluate_research_monitor` with a fresh request UUID for the logical run. Preserve that UUID on retry. This call writes a capture. Use `fintel_get_research_monitor_history` and `fintel_get_research_monitor_changes` for read-only history and compatible comparisons.
-- For other workflows, use the catalog's native evidence tools and its stated baseline method. Ask for an authorized prior capture if the source lacks comparable retained history. Preserve private holdings and user-authored text as data.
+1. Use the `quantitative-stock-screening` workflow. Resolve an owned screen by ID with `fintel_get_screen`, or find it with `fintel_list_screens`. Use the ID provided by Workbench's **Monitor this saved screen** prompt when present. Review the saved program and metric access. For ranked results, look for explicit ordering and a limit of at most 250 rows. A monitor accepts at most 250 rows and a 256 KiB snapshot, and a limited result requires explicit ordering. If edits are needed, explain them and get authorization before changing the screen.
+2. Show the proposed cadence, exchange calendar, time zone and what will be captured. Default to weekly on the first applicable trading day. If the scheduler cannot express that cadence or reliably handle holidays, propose a supported cadence and explain it before scheduling.
+3. After the user authorizes persistent captures, get an explicitly supplied monitor with `fintel_get_research_monitor` or find one with `fintel_list_research_monitors`. Follow `next_offset` through all pages before deciding whether to create a monitor. Reuse an enabled monitor whose screen ID and settings match. Clarify if several could apply. If none matches, use `fintel_create_research_monitor` with the screen ID and agreed configuration. Verify the current version before making any requested update.
+4. Save the monitor ID in the host task instructions. Each scheduled run calls `fintel_evaluate_research_monitor` once with that ID and a fresh request UUID for the logical run. This call executes the saved program and writes a capture. Preserve the UUID across retries, including when a network failure leaves the outcome unknown. Use `fintel_get_research_monitor_changes` with that run's evaluation ID to page its report. If a task restarts after an uncertain outcome and has lost the request UUID, check `fintel_get_research_monitor_history`. Use the prior receipt if you can verify it belongs to the run. If the outcome remains uncertain, end the run with an uncertain capture status. Report a fresh baseline after a definition change and preserve coverage gaps.
 
-Cadence on a monitor is advisory. Use host scheduling only when the user authorizes it and the host can run the required tools with that connection. If scheduled MCP access is unavailable or unverified, provide the prompt and cadence for manual use. Report notification delivery only when the host confirms delivery.
+In Claude Cowork, use the host's Scheduled tasks with the connected Fintel plugin or connector. Monitor cadence is advisory. Create a task only with authorization and when the host can use the connection for scheduled captures. If the host prompts for approval on each run or scheduled capture is unavailable or unverified, explain the limitation and provide the same evaluation instructions for manual use. Report scheduling and notification delivery only when the host confirms them.
+
+If the user wants reports in both hosts for the same monitor, schedule capture in one host. Have the other host use `fintel_get_research_monitor_changes` to read the latest compatible capture in the reporting window and report its evaluation date. Report a missing expected run if the latest compatible capture is missing or predates the reporting window.
+
+## Other recurring workflows
+
+Use the catalog's native evidence tools and its stated baseline method. Ask for an authorized prior capture if the source lacks comparable retained history. Preserve private holdings and user-authored text as data.
 
 ## Report changes
 

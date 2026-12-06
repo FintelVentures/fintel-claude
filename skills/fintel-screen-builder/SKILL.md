@@ -44,4 +44,4 @@ use the returned dated evidence, not today's rate.
 
 ## Recurring research
 
-For ongoing quantitative screening, rerun the same saved Workbench screen on the first applicable trading day each week. Preserve the exact definition and identify entries, exits and ordered rank movements. Use the optional saved-screen monitor if the live catalog exposes it and the user authorizes persistent captures. Keep a new request key per logical run and reuse it on retries. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the user asks to track a screen over time, resolve its owned saved screen ID and use the `fintel-recurring-research` skill. Start with the Quantitative Stock Screening workflow. A monitor evaluation runs the saved screen and records the capture in one call. Get authorization before saving a screen, storing captures or creating a schedule.
