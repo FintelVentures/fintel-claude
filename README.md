@@ -48,6 +48,29 @@ and usage follow your Fintel plan and API credits. You can revoke access from
 Report workflows create a downloadable Markdown file or a Claude artifact when the client
 supports it. You can ask for a different format or a quick chat answer.
 
+## Interactive apps
+
+Enable the Fintel connector in a Claude web or desktop conversation and try one of the prompts
+below. The MCP server must have inline apps enabled. If Claude asks to display the app, allow
+it. Choosing **Research in chat** or selecting a listing may place a draft in the composer or
+ask you to allow the message.
+
+| App | Try in Claude |
+| --- | --- |
+| Security picker | “Let me pick between the US and UK listings for Vodafone.” Choose a listing when the search is ambiguous and check the listing in the chat prompt. |
+| Price and volume chart | “Show daily AAPL price and volume for the past three months.” Change the range and inspect a trading day. |
+| Ownership and filings | “Show recent AAPL ownership activity and filings.” Load reported holders from the view. |
+| Financial statements | “Show quarterly AAPL cash flow for the last four reported quarters.” Compare the filed dates and line items. |
+| Borrow and short volume | “Show TSLA borrow rates and short volume for the last month.” Load the companion series in the view. |
+| Analyst target history | “Show the last twelve reported AAPL analyst price-target snapshots.” Inspect the target ranges and median where available. |
+| Stock Screening Workbench | “Show the five largest US common stocks above $100 billion by market cap in the interactive Workbench.” Edit and rerun the screen, then compare returned listings. |
+| Fintel Market Radar | “Open Fintel Market Radar and show the leaderboard catalog.” Open a board, change its filters, and explore a listing. |
+
+The inline apps use the same OAuth connection and Fintel plan as the chat tools. Client
+support and permissions can affect whether the inline app appears. Use a bounded date range
+or a smaller screen if Claude returns a large result without displaying the app.
+[Claude MCP Apps guide](https://claude.com/docs/connectors/building/mcp-apps/getting-started)
+
 ## Support
 
 Email [help@fintel.io](mailto:help@fintel.io) for installation, account or data questions.
