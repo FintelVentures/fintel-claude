@@ -1,19 +1,25 @@
 ---
 name: fintel-screen-builder
-description: Design, validate and execute custom stock screens with Fintel Workbench. Use for compound filters, formulas, rankings, historical screening and user-requested saved screens; use stock-discovery for existing leaderboard shortlists.
+description: Design, validate and execute custom stock screens with Fintel Workbench. Use for conversational stock searches, compound filters, formulas, rankings, historical screening and saved-screen follow-ups; use stock-discovery for existing leaderboard shortlists.
 ---
 
 # Screen builder
 
 Provide research support only. Do not provide personalized investment advice.
 
-Use Fintel's authenticated MCP connector and inspect the live tool catalog and entitlement results. Start with `fintel_get_screening_capabilities` for the implemented language, function signatures, examples, workflow, limits and warnings. Universe screening does not require resolving an individual listing. If execution tools are absent from the connected host, explain the missing capability and label any proposed program as unexecuted; never invent matches.
+Use Fintel's authenticated MCP connector and inspect the live tool catalog and entitlement results. Start with `fintel_get_screening_capabilities` for the implemented language, function signatures, examples, workflow, limits and warnings. Use the returned `saved_screen_lifecycle` to hand off previews, saved IDs and monitoring through MCP. Universe screening does not require resolving an individual listing. If execution tools are absent from the connected host, explain the missing capability and label any proposed program as unexecuted; never invent matches.
 
 Required evidence failures must remain explicit coverage gaps. Preserve returned units, currencies, missing values, dates and warnings. Cite material observations, distinguish facts from interpretation and assumptions, and write in the user's language. Do not replace missing Fintel observations with model memory.
 
+## Start with the requested outcome
+
+- **Find matches.** Run the screen now. Use the live Workbench defaults for unspecified choices that can safely be assumed and disclose choices that affect results. Ask one focused question only when a missing choice would materially change the answer.
+- **Refine these results.** Revise the last completed program using only the requested changes. Run it as a transient draft. Keep the saved definition intact until the user asks to update it.
+- **Reopen a saved screen.** Use a known owned screen ID directly. Otherwise find it by name and check for ambiguous matches. Run its current saved definition by ID when the user asks for current results.
+
 ## Design and validation
 
-1. Call `fintel_list_data_definitions`, respecting dictionary pagination, then `fintel_get_data_definition` for relevant returned keys. Never guess metric aliases or substitute unsupported historical or clustering conditions. A leaderboard shortlist is a different workflow.
+1. Use targeted `fintel_list_data_definitions` searches with `query` for the criteria that need metric lookup. Use `fintel_get_data_definition` for returned keys whose units, scale, period or meaning needs more detail. Reuse exact definitions already established in the conversation. Never guess metric aliases or substitute unsupported historical or clustering conditions. A leaderboard shortlist is a different workflow.
 2. Translate the objective into a complete semicolon-terminated Workbench program. Explain the universe, criteria, sorting, exclusions and missing-data policy. For each criterion preserve its exact key, operator, threshold and units; distinguish user-supplied thresholds from proposed assumptions. Ask a bounded clarification when an unresolved choice materially changes the criteria.
 3. Follow the live capabilities for syntax and supported functions. Numeric scales vary by metric: the literal `5%` evaluates to `5`, not `0.05`. Named subqueries and dated aggregate sets are unsupported. Do not invent features.
 4. Call `fintel_validate_screen` with `program`. Correct line/column diagnostics until `data.valid=true`; a validation success establishes syntax/access, not matched securities or data coverage. If the user asked only for a design, present the validated program as unexecuted.
@@ -26,13 +32,16 @@ Read `structuredContent.data` (also serialized in the MCP text content). The fin
 
 `total_rows` counts output after the program's DSL `limit`; a top-25 result cannot establish an unrestricted population count. For a full count, execute a program without that DSL limit, subject to server bounds.
 
-Report returned country/symbol/name identities, selected values, program, evaluation anchor and execution time, with units and coverage. `retrieved_at` is execution time; per-value observation/publication dates remain unknown. Missing comparisons are false and null is unavailable, never zero. Historical screening uses the current listing universe and does not guarantee historical constituents or publication-time availability. An unordered limit does not establish a ranked top-N.
+Lead with the matches or count, then show the criteria and material assumptions. Include identities, selected values, units, the evaluation anchor, execution time and relevant coverage. Keep the exact executed program available for refinement or saving. Include the DSL in the answer when the user asks for it or needs it for Workbench. `retrieved_at` is execution time; per-value observation/publication dates remain unknown. Missing comparisons are false and null is unavailable, never zero. Historical screening uses the current listing universe and does not guarantee historical constituents or publication-time availability. An unordered limit does not establish a ranked top-N.
 
 A failed, cancelled or disconnected call invalidates earlier partial rows as a completed answer. Inspect returned execution errors: refine filters or add a disclosed DSL limit for `result_limit_exceeded`; explain provider/evaluation failures as unavailable evidence. The host can close the active stream to stop a live screen. There is no reconnect/resume receipt; a fresh call starts a new evaluation.
 
-## Saved screens
+## Save or update from the conversation
 
-For user-requested account work, use `fintel_list_screens` then `fintel_get_screen` to obtain owned IDs and inspect definitions. `fintel_create_screen`, `fintel_update_screen` and `fintel_delete_screen` persist changes visible in Workbench; explain the concrete change and require explicit user intent. A request to find stocks does not authorize saving, replacing or deleting a definition. Updates replace the name and program. Omit the summary to preserve it or send null to clear it. Deletion also removes related stored results/history/backtests.
+- **“Save this as [name].”** Use the exact program from the result or validated draft the user refers to. Supply it directly to `fintel_create_screen` with the requested name. Use a concise name based on the criteria if the user requests a save without naming it. If several drafts could be intended, clarify which one. An authorized save needs no extra run or account-wide list lookup. Return the saved name, `screen_id`, and Workbench link from the tool response. Saving stores the rules. The matching rows and any historical evaluation date remain properties of the run.
+- **“Update my saved screen.”** Read its current definition with `fintel_get_screen` by the known ID. If only a name is known, use `fintel_list_screens` and increase `offset` by the page size while pages are full. Disambiguate duplicate names. Apply only the requested changes to the current definition, preserving the name and existing summary unless asked to change them. `fintel_update_screen` requires the name and full program. Omit the summary to preserve it or send null to clear it. Return the updated link and explain that a linked monitor will start a fresh baseline after a rules change.
+- **“Delete this screen.”** Use the owned ID and `fintel_delete_screen` preview to explain the cascade to stored results, history, backtests and linked monitors before the user confirms deletion.
+- If a create reply is lost, check the owned screens for a newly saved definition with the intended name and program before retrying. Ask the user to resolve an ambiguous outcome.
 
 Historical replay and backtest results are available through Workbench outside this MCP connection. If asked for a replay, explain the availability and label any proposed screening program as unexecuted.
 
@@ -44,4 +53,4 @@ use the returned dated evidence, not today's rate.
 
 ## Recurring research
 
-When the user asks to track a screen over time, resolve its owned saved screen ID and use the `fintel-recurring-research` skill. Start with the Quantitative Stock Screening workflow. A monitor evaluation runs the saved screen and records the capture in one call. Get authorization before saving a screen, storing captures or creating a schedule.
+When the user asks to track a screen over time, use the `fintel-recurring-research` skill. Carry forward the saved screen ID or the exact program from the conversation. For an unsaved draft, explain that monitoring requires a saved screen, and include the proposed save, private captures and schedule in one confirmation. For a one-off query, return the requested results and suggest saving only when reuse would be useful.
