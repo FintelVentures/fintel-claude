@@ -12,7 +12,14 @@ or sharing research with a team, use `fintel-research-actions`.
 ## Workflow
 
 1. For macroeconomic series, start with `fintel_list_macro_series`; no security lookup is needed. Inspect metadata and coverage with `fintel_get_macro_series`, then use `fintel_get_macro_observations` for latest or historical values. Read [macro interpretation](references/macro-series.md) for rate selection, units and economic-date limitations. For a universe screen, use `fintel-screen-builder` starting with `fintel_get_screening_capabilities`; no individual listing lookup is needed. For company/fund research, resolve the security with `fintel_search_securities` (or `fintel_get_security` /
-   `fintel_lookup_identifier` for an exact identifier). Ask if the match is ambiguous.
+   `fintel_lookup_identifier` for an exact identifier). Pass the country when the user provides it.
+   When `meta.resolution.status` is `resolved` and the listing matches the request, continue with
+   `meta.resolution.listing`. Apply any country, exchange, or quote currency the user supplied to
+   ambiguous candidates and continue directly if those details identify one listing. Narrow an
+   incomplete or truncated search if it prevents a confident match. If a material choice remains,
+   use the picker named in `meta.resolution.picker_tool` with `meta.resolution.picker_arguments`
+   when the host supports it. Otherwise ask for the choice in chat. Continue independent lookups
+   while a listing choice is pending.
 2. Start with `fintel_get_security_brief` when a company overview is requested. For a specific metric
    or history, use the relevant dedicated tool and page only as far as the question requires.
    Use independent sources when the question requires evidence outside Fintel's coverage.
