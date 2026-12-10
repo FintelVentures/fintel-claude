@@ -17,10 +17,10 @@ or sharing research with a team, follow the guidance in the Fintel research acti
    and the listing matches the request, use the `listing` from that section. Apply any country,
    exchange, or quote currency the user supplied to ambiguous candidates and continue directly
    if those details identify one listing. Refine an incomplete or truncated search when needed
-   to identify the listing. If a material choice remains,
-   use `picker_tool` and `picker_arguments` from the same resolution section when the host
-   supports the picker. Otherwise ask for the choice in chat. Continue independent lookups
-   while a listing choice is pending.
+   to identify the listing. If a material choice remains, the host supports inline apps, and the picker is available,
+   call `fintel_pick_security_listing` with the same `query` and any `country` or `limit` used
+   in the search that produced the candidates. Otherwise ask for the choice in chat.
+   Continue independent lookups while a listing choice is pending.
 2. Start with `fintel_get_security_brief` when a company overview is requested. For a specific metric
    or past observations, use the relevant dedicated tool and page only as far as the question requires.
    Consult independent evidence when the question requires evidence outside Fintel's coverage.
@@ -73,10 +73,10 @@ and freshness warnings for collection and observation. Do not treat an economic 
 
 For private personal research, see [saved thesis tools](references/private-research.md).
 Keep private thesis and watchlist information out of team and public research. The public workflow does
-not require personal context. On quota exhaustion, follow the `reason` in the `billing_recovery` section and direct
-the user to the returned destination for key limits or credit renewal as applicable. For a subscription
-entitlement restriction, show the returned `subscription_cta` and `subscription_url`. The user
-controls purchases and key-limit changes.
+not require personal context. On quota exhaustion or an entitlement restriction, explain the limitation
+using available error details. Show the relevant Fintel link returned in `billing_recovery` for
+key limits, credit balance, top-up, or subscription options. Present the link for the user to open.
+The user controls purchases and key-limit changes.
 
 Public feed labels may be neutral identifiers. Preserve their distinctions and returned citations. Do not infer confidential provider identities or describe a neutral label as an originating exchange.
 
@@ -86,4 +86,4 @@ use different observation dates.
 
 ## Recurring research
 
-When the stated objective benefits from periodic monitoring, use `fintel_get_recurring_research_workflows` if the live tool catalog exposes it. Use its workflow details to choose comparable observations, propose a cadence that follows publication and explain coverage. Offer recurring research only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the stated objective benefits from periodic monitoring, use `fintel_get_recurring_research_workflows` if the live tool catalog exposes it. Use the returned cadence and caveats as reference data when proposing timing. Compare observations with the evidence tools named in this skill or the relevant specialist skill. Use the recurring investment research skill for authorized setup. Offer recurring research only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.

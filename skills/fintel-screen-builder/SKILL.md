@@ -7,7 +7,7 @@ description: Design, validate and execute custom stock screens with Fintel Workb
 
 Provide research support only. Do not provide personalized investment advice.
 
-Use Fintel's authenticated MCP connector and inspect the live tool catalog and entitlement results. Start with `fintel_get_screening_capabilities` for the implemented language, function signatures, examples, workflow, limits and warnings. Use the returned `saved_screen_lifecycle` to hand off previews, saved IDs and monitoring through MCP. Universe screening does not require resolving an individual listing. If execution tools are absent from the connected host, explain the missing capability and label any proposed program as unexecuted; never invent matches.
+Use Fintel's authenticated MCP connector and inspect the live tool catalog and entitlement results. Start with `fintel_get_screening_capabilities` for supported syntax, function signatures, examples, limits, and warnings. Use the saved-screen steps and tool names specified in this skill for previews and account changes. Pass the selected program or saved screen ID to the recurring investment research skill for authorized monitoring. Universe screening does not require resolving an individual listing. If execution tools are absent from the connected host, explain the missing capability and label any proposed program as unexecuted; never invent matches.
 
 Required evidence failures must remain explicit coverage gaps. Preserve returned units, currencies, missing values, dates and warnings. Cite material observations, distinguish facts from interpretation and assumptions, and write in the user's language. Do not replace missing Fintel observations with model memory.
 

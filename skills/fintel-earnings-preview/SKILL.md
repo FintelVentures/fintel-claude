@@ -55,4 +55,4 @@ Use `fintel-research-actions` only if the user separately requests account actio
 > would temper a headline EPS beat.
 
 For ongoing research, use `fintel_get_recurring_research_workflows` where available for the
-earnings-intelligence cadence.
+earnings-intelligence cadence. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup.

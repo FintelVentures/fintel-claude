@@ -52,4 +52,4 @@ Account actions require a separate request through `fintel-research-actions`.
 > One listing was omitted from the returned coverage. The digest covers observable developments.
 
 For ongoing research, use `fintel_get_recurring_research_workflows` where available for the
-watchlist-intelligence cadence.
+watchlist-intelligence cadence. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup.

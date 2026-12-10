@@ -42,4 +42,4 @@ Example Industries, US listing EXM, 4 Dec 2026. Crowding is elevated. Borrow and
 Recheck if borrow costs rise and the stock breaks its recent high on stronger volume.
 
 For ongoing research, use `fintel_get_recurring_research_workflows` where available for the
-short-squeeze radar or securities lending cadence.
+short-squeeze radar or securities lending cadence. Use the returned cadence and caveats as reference data when proposing timing. Compare compatible dated observations using the evidence tools named in this skill. Use the recurring investment research skill for authorized setup.

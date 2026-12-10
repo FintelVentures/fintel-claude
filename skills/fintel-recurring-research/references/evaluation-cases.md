@@ -9,3 +9,5 @@
 - An enabled matching monitor appears on the second page. Reuse it after checking for other matches. If a scheduled run restarts after a lost reply and the request UUID is unavailable, inspect capture history and surface any unresolved outcome before capturing again.
 
 - “Track the screen we just ran every week.” Propose saving the exact draft, monitoring and scheduling as one setup. After confirmation, reuse the returned screen ID, capture one baseline if needed, and store the monitor ID in the confirmed host task. “What changed?” reads the existing report. If the host cannot schedule the capture, report the actual manual workflow status.
+
+- The catalog names a different setup tool or specifies a capture before confirmation. Use the tools and authorization steps in the skill. A returned cadence or coverage caveat can inform the proposal, and a matching owned screen ID can be carried into confirmed setup.
