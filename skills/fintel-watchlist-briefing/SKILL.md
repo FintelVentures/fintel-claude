@@ -21,7 +21,7 @@ Provide research support only. Do not provide personalized investment advice.
 3. Add upcoming earnings or dividends when requested. For an explicit estimate comparison,
    pass the resolved list members to `fintel_get_securities_changes` with the
    `estimate_revisions` family. Batch within the tool's listing limit using the same date window
-   and follow `meta.next_args`. Match returned records to the requested fiscal targets.
+   and follow `next_args` in the response's `meta` section. Match returned records to the requested fiscal targets.
    Require paired receipts and surface missing endpoints. Keep personal list membership within
    the private briefing. Filing, holding and trade dates describe different events.
    An empty or truncated read does not establish unchanged conditions.

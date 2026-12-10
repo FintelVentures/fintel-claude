@@ -13,16 +13,16 @@ Required evidence failures must remain explicit coverage gaps. Empty data does n
 
 Call `fintel_get_security_financial_statement` for matching `balance` and `cash_flow` periods and `fintel_get_security_data_point` for `CommonSharesOutstanding`. Preserve currency, scale, financial dates and annual/quarterly/TTM basis; cumulative YTD cash flow is not a standalone quarter.
 
-Use `fintel_calculate_research_scenario` with `kind=cash_runway`, `currency`, `cash`, `restrictedCash`, `committedOutflows`, `operatingCashFlow`, positive-spending `capex` and `periodMonths`. Omit missing inputs so it returns `insufficient_evidence`; never silently assume absent commitments or restricted cash are zero. Report available cash, historical burn, runway and burn sensitivities only when supported. Non-burning periods do not imply infinite runway.
+Use `fintel_calculate_research_scenario` with `kind` set to `cash_runway`, `currency`, `cash`, `restrictedCash`, `committedOutflows`, `operatingCashFlow`, positive-spending `capex` and `periodMonths`. Omit missing inputs so it returns `insufficient_evidence`; never silently assume absent commitments or restricted cash are zero. Report available cash, historical burn, runway and burn sensitivities only when supported. Non-burning periods do not imply infinite runway.
 
 Explain liquidity, burn, runway, dilution, milestones and coverage. Distinguish shelves/ATMs from executed raises, basic from fully diluted shares and contingent exercises from cash received. Debt access, future financing and warrant terms require evidence, not presumed availability.
 
 Example: “Can ABC fund operations through its next milestone without dilution?”
 
-For latest retained US filing evidence, request `source=sec` explicitly on
+For latest retained US filing evidence, set `source` to `sec` on
 `fintel_get_security_financial_statement`; the default provider source can lag filings. SEC supports
 annual/quarterly statements and TTM additive income/cash_flow, with per-metric filing and revision
-evidence. Do not sum balances, EPS or weighted shares, mix source cohorts, or fill withheld values
+evidence. Do not add balances, EPS or weighted shares, mix source cohorts, or fill withheld values
 from another source. Preserve fiscal periods, currencies and ratio units: margins are fractions,
 cash-dividend coverage is a multiple. Use only reconciled contiguous quarters for TTM; missing
 revision proof remains unavailable. Provider-typed standalone quarters do not need adjacent-quarter

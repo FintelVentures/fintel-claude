@@ -17,7 +17,7 @@ and `fintel_get_security_gamma_exposure`. If coverage is uncertain, start with
 `fintel_get_security_options_availability`. For a narrower question, choose the relevant tools.
 
 For an explicit request to open the Options Viewer in Claude, call the tool for the requested
-view first. Use `fintel_get_security_option_chain` with `limit=24` per side for the chain,
+view first. Use `fintel_get_security_option_chain` with `limit` set to `24` per side for the chain,
 `fintel_get_security_options_expiration_analysis` for 0DTE, and the positioning-walls or gamma
 tool for those views. Let the user load further pages, expiries, or 0DTE detail in the viewer.
 If Claude only displays the tool result, summarize that structured evidence.
@@ -27,9 +27,9 @@ If Claude only displays the tool result, summarize that structured evidence.
 | Where is open interest concentrated? | If the live walls schema exposes `expiration`, use `fintel_get_security_options_positioning_walls` with the exact listed expiry. Omission uses the nearest usable expiry. On older servers, use the filtered chain for other expiries and label those rows as chain open interest. Report the returned expiry, expected-range basis and selection bounds for walls. Use `fintel_get_security_max_pain` for a requested payout-minimizing strike by expiry. Date it to the OI snapshot. |
 | What is happening at a strike? | Use `fintel_get_security_option_chain` for dated contracts and root/delivery, then `fintel_get_security_options_strike_activity` for session premium and trades. Bound the chain by expiry and strike and inspect per-side pagination. Use `fintel_get_security_option_open_interest_changes` for observed OI changes between returned snapshots. Compare matched contracts and inspect missing baselines. Changes cannot identify opening or closing intent for individual trades. |
 | Has volatility or sensitivity shifted? | Use `fintel_get_security_implied_volatility_history` with a bounded `history_days` and inspect quote dates and per-field freshness. Use `fintel_get_security_options_greeks_history` for call/put/total EOD averages and preserve split-date warnings. These aggregates can shift when chain composition changes. |
-| Is flow concentrated by premium or expiry? | Use `fintel_get_security_options_premium_sentiment` for completed-session premium trends and `fintel_get_security_options_expiration_analysis` for expiry buckets. Request `include_detail=true` on expiration analysis when 0DTE intraday buckets, strikes or the heatmap are needed. |
+| Is flow concentrated by premium or expiry? | Use `fintel_get_security_options_premium_sentiment` for completed-session premium trends and `fintel_get_security_options_expiration_analysis` for expiry buckets. Request `include_detail` set to `true` on expiration analysis when 0DTE intraday buckets, strikes or the heatmap are needed. |
 
-When `meta.preview` is true, report the available sessions and any withheld fields. A single
+When `preview` in the response's `meta` section is true, report the available sessions and any withheld fields. A single
 session supports a snapshot, so leave multi-session trends unassessed. Compute an expiration
 put/call ratio only when both sides are present on the same basis.
 
@@ -46,7 +46,7 @@ and explain counterevidence and what would change the assessment. For optional r
 `fintel_get_security_current_range` or `fintel_get_security_range_forecast`. Retain the method,
 input and expiry dates and any errors. Premium/IV ranges have no calibrated probability.
 
-For volatility questions, the IV summary includes `research.expirationSummary` (ATM IV, 25-delta put-minus-call skew and straddle-implied moves) and `research.termStructureShape`. Distinguish an inverted front pair from a mixed or fully backwardated curve. Use `include_detail=true` for contract inputs. For earnings questions, opt into `include_earnings=true` and bound prior reports with `earnings_limit` (1–40, default 8). Preserve missing reactions, sample counts and snapshot-relative event inclusion. The full-expiry straddle premium and historical first-session earnings reaction have different horizons; their comparison is descriptive context, not earnings-isolated variance, a forecast or a historical implied-versus-realized backtest. If next earnings is missing from IV, use `fintel_get_security_earnings_calendar` with an explicit
+For volatility questions, the IV summary includes `expirationSummary` in the research section (ATM IV, 25-delta put-minus-call skew and straddle-implied moves) and `termStructureShape` in that section. Distinguish an inverted front pair from a mixed or fully backwardated curve. Use `include_detail` set to `true` for contract inputs. For earnings questions, set `include_earnings` to true and bound prior reports with `earnings_limit` (1–40, default 8). Preserve missing reactions, sample counts and snapshot-relative event inclusion. The full-expiry straddle premium and historical first-session earnings reaction have different horizons; their comparison is descriptive context, not earnings-isolated variance, a forecast or a historical implied-versus-realized backtest. If next earnings is missing from IV, use `fintel_get_security_earnings_calendar` with an explicit
 forward window, then check issuer investor relations if needed and available. For an independently sourced date,
 cite it and compare announcement timing with the quote and expiry dates. If timing is unresolved,
 report the observed IV step without attributing it to earnings.

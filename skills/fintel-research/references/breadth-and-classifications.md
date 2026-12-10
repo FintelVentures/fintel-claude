@@ -2,9 +2,9 @@
 
 Discover supported countries with `fintel_list_market_breadth`, then call
 `fintel_get_market_breadth` with a returned country. Default reads return the latest accepted
-observation. Use inclusive `start_date`/`end_date` and returned `meta.next_args` for bounded history.
+observation. Use inclusive `start_date`/`end_date` and returned `next_args` in the response metadata for bounded history.
 For an exact date set both bounds; end-only reads may return an earlier accepted date.
-Set `include_breakdowns=false` for country totals and technicals without group rows.
+Set `include_breakdowns` to false for country totals and technicals without group rows.
 
 Report the observation date, advance/decline/unchanged/comparable counts, resolved members,
 coverage and latest-attempt status. Advance percent uses comparable members, not every resolved
@@ -15,7 +15,7 @@ When `analytics` is present, preserve each metric's status and denominator. Movi
 percentages use eligible members for each 20/50/200-session measure. High/low counts use retained
 52-week raw OHLC evidence, with history and corporate-action limits. Volume is shares, not dollars;
 partial sums omit missing observations, and zero differs from null. Older observations may have
-`analytics=null`; do not manufacture technicals. Raw prices and incomplete exchange calendars
+`analytics` set to `null`; do not manufacture technicals. Raw prices and incomplete exchange calendars
 limit interpretation. Keep calculation/revision provenance and warnings with historical results.
 
 Exchange and Fintel GICS-equivalent sector groups partition the canonical country universe;
@@ -31,7 +31,7 @@ Pass the returned `level` and use the returned `path` as the `slug` argument wit
 Membership pages order issuers by recent USD-normalized market cap, with unavailable caps last.
 `fintel_get_security_classification` reads a resolved listing's assignment. Discover supported
 arguments from the live schema. Canonical sectors are separate from imported/unmapped roots in
-`meta.other_categories`. `child_count` counts active immediate taxonomy children, not companies
+`other_categories` in the response metadata. `child_count` counts active immediate taxonomy children, not companies
 or securities. Preserve assignment review flags: canonical taxonomy identity does not certify
 company assignments. Use full returned paths for ambiguous slugs; never guess vendor codes.
 

@@ -1,11 +1,10 @@
 # Financial statements, valuation and price evidence
 
-Use `fintel_get_security_financial_statement` for a resolved listing, selecting `kind=income`,
-`balance` or `cash_flow` and an explicit period. Default source is `capital_iq`; request
-`source=sec` for retained US filing evidence. Do not silently combine sources or fill withheld
-SEC metrics from another filing/provider. The tool defaults to four period summaries. Set
-`include_evidence=true` with a small `limit` when the question requires per-metric filing and
-derivation receipts.
+Use `fintel_get_security_financial_statement` for a resolved listing. Set `kind` to `income`,
+`balance` or `cash_flow` and specify the period. The default source is `capital_iq`. Set
+`source` to `sec` for retained US filing evidence. Keep sources and filing providers separate. Leave
+withheld SEC metrics unavailable. The tool defaults to four period summaries. Set `include_evidence` to true with a
+small `limit` when the question requires per-metric filing and derivation receipts.
 
 SEC supports annual/quarterly statements and TTM additive income/cash-flow projections. Inspect
 per-metric evidence, missing/conflicting lines, filing cohorts and revision reconciliation.
@@ -13,8 +12,8 @@ Quarters follow observed fiscal boundaries; compatible YTD subtraction needs the
 same-filing proof. When present, `asFiledDifferences` shows fiscal Q4 estimates calculated from
 the original annual 10-K and nine-month 10-Q. A Q4 estimate can also appear in `values` with
 the `as_filed_q4_estimate_revision_unverified` metric warning when both originals agree with the
-selected facts. `period=ytd` with `source=sec` and `kind=cash_flow` returns cumulative amounts
-as reported from the fiscal year start. Standalone cash-flow estimates can appear in `values`
+selected facts. For cumulative SEC cash flow from the fiscal year start, set `period` to
+`ytd`, `source` to `sec`, and `kind` to `cash_flow`. Standalone cash-flow estimates can appear in `values`
 with the `as_filed_cash_flow_estimate_revision_unverified` warning. Cite both filings and keep
 these estimates out of free cash flow, ratios and TTM.
 `revenue_reported_net_of_interest_expense` identifies revenue on that reported basis. Preserve
@@ -27,14 +26,14 @@ fractions and dividend coverage is a multiple; use positive denominators, compat
 and joint revision evidence. A withheld ratio remains unavailable. Company Facts lacks original
 XBRL contexts/dimensions and does not reconstruct historical public knowledge.
 
-For `capital_iq`, preserve `meta.audit`, typed periods and warnings. Provider standalone quarters
+For `capital_iq`, preserve `audit` in the response metadata, typed periods and warnings. Provider standalone quarters
 can be used without subtracting adjacent quarters. Unverified duration values in `reportedValues`
 are withheld from standardized values and cannot support quarter comparisons or runway.
 Balance-sheet instants remain distinct from cash-flow durations. Retrieval time is not publication.
 
 `fintel_get_sec_financial_facts` takes an issuer CIK and optional exact taxonomy/concept/unit,
 accession and period filters. Obtain the CIK from returned identity evidence, never guess it.
-These are unmapped reported observations, not canonical statements. Follow `meta.next_args` to
+These are unmapped reported observations, not canonical statements. Follow `next_args` in the response metadata to
 retain the capture and source ordinal. `known_at` requires both collection and index publication
 by cutoff; latest indexed capture may precede a newer unindexed collection. Preserve that warning.
 Explicit capture IDs stay pinned. Retention cutoffs are not historical public-availability claims.
@@ -44,9 +43,9 @@ values, financial/quote dates and `filing_provenance`, including share/ADR/FX ev
 `availability_fallback`. A retained baseline awaiting evidence retains its original effective
 date; it is not a newly verified quote or a current market cap. Null values and failed valuation
 validation must not be reconstructed from diagnostic components. These estimates are not certified
-for publication-time backtests. For a calculation audit, inspect `meta.calculation_provenance`
-and `meta.calculation_provenance_status` when returned. Preserve exact decimal values and the
-selected source references. If replay is restricted, explain `meta.restriction_message` and
+for publication-time backtests. For a calculation audit, inspect `calculation_provenance` in the response metadata
+and `calculation_provenance_status` in the response metadata when returned. Preserve exact decimal values and the
+selected source references. If replay is restricted, explain `restriction_message` in the response metadata and
 any disclosed `restricted_inputs`; leave restricted operands unknown.
 
 `fintel_get_last_price` returns a retained trade or EOD fallback, not a feed heartbeat. Preserve
@@ -54,13 +53,13 @@ any disclosed `restricted_inputs`; leave restricted operands unknown.
 is stale after seven UTC calendar days or when its market date precedes a newer traded close.
 An EOD close is stale after four UTC calendar days. Missing or future-dated observations are
 unavailable. For EOD fallback, report the closing date and leave the trade timestamp unknown.
-Use `meta.freshness_status` for freshness. For close
+Use `freshness_status` in the response metadata for freshness. For close
 comparisons use `last_eod_close` with `last_eod_close_date`, or date-matched bars. `previous_close`
 is strictly before the retained trade's market date (or fallback date), not necessarily the newest
 EOD bar. Range and volume can be unavailable when the retained trade predates newer bars; never
 combine dates silently. A requested session does not establish an observed session.
 
-For DCF, `fintel_calculate_research_scenario` supports `kind=discounted_cash_flow` with explicit
+For DCF, set `kind` to `discounted_cash_flow` in `fintel_calculate_research_scenario` and supply
 `currency`, `forecastCashFlows`, `discountRate`, `terminalGrowthRate`, `netDebt`, `otherClaims`
 and `sharesOutstanding`. Follow live constraints: annual year-end unlevered FCFF, matching scales,
 positive terminal cash flow and discount rate above terminal growth. CFO minus capex is not
@@ -68,7 +67,7 @@ automatically FCFF. Forecasts and discount rates are assumptions, not observed f
 claims differ from omitted claims. There is no automatic forecast construction or FX conversion.
 
 Evaluation cases:
-- SEC TTM has one unreconciled quarter: report missing evidence; do not sum mixed filings or EPS.
+- SEC TTM has one unreconciled quarter: report missing evidence; keep amounts from different filing cohorts separate and never add EPS across periods.
 - A market cap carries a retained baseline: retain its original date and pending-evidence status.
 - EOD fallback after a missing trade: show the closing date and returned freshness, with no trade timestamp.
 - Screen price differs from a retained trade: compare date-matched daily closes before alleging an error.

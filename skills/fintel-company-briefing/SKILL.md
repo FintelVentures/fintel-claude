@@ -18,8 +18,8 @@ Provide research support only. Do not provide personalized investment advice.
    announcement when web access is available. Cite the company source or mark the date unavailable.
    Add peers, prices or dividend dates when requested.
 3. Match statement periods, units and currency. Calculate growth as current/prior − 1 with
-   a positive prior denominator and cite both values. For latest retained US filings use
-   `source=sec`. Use reconciled contiguous quarters for additive TTM figures only. Keep YTD,
+   a positive prior denominator and cite both values. For the latest retained US filings, set
+   `source` to `sec`. Use reconciled contiguous quarters for additive TTM figures only. Keep YTD,
    standalone quarters and annual figures distinct. Use filing receipts for publication dates.
    Use related figures from compatible source cohorts. Exclude unreconciled EV, unverified
    duration values and withheld figures from calculations. If EV is withheld, report available

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.5
+
+- Rephrased skill examples and MCP field references for Claude directory review.
+
 ## 0.5.4
 
 - Updated plugin documentation and metadata for Claude directory review.

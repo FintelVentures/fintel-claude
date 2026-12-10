@@ -28,22 +28,18 @@ Create a Markdown file or Claude artifact with a dated scorecard and source link
 show its observation date, value, interpretation and coverage. Add a dated price/volume chart if
 enough comparable daily bars are available and the host supports charting. Respect the user's
 format or chat-only preference. If file and artifact tools are unavailable, show the report in
-chat and say where it is. Link the deliverable in a short chat summary. Use
-`fintel-research-actions` only if the user separately requests account actions.
+chat and say where it is. Link the deliverable in a short chat summary. Follow the Fintel
+research actions guidance only if the user separately requests account actions.
 
-**Sample (fictional)**
+## Fictional scorecard example
 
-> **Example Industries (US:EXM) · Short-squeeze scorecard · 4 Dec 2026**
->
-> Crowding is elevated. Borrow and trading evidence give mixed support.
->
-> | Signal | Observation | Read |
-> | --- | --- | --- |
-> | Crowding | 12.4M short shares and 5.1 days to cover, 30 Nov settlement | Elevated versus the prior settlement |
-> | Borrow | Fee fell from 9% to 6% at the same provider, 3 Dec | Pressure eased |
-> | Trading | Price rose 4% on 0.8× its prior 20-session average volume, 3 Dec | Limited volume confirmation |
->
-> **Recheck** if borrow costs rise and the stock breaks its recent high on stronger volume.
+Example Industries, US listing EXM, 4 Dec 2026. Crowding is elevated. Borrow and trading evidence give mixed support.
+
+- **Crowding.** On the 30 Nov settlement date, 12.4 million short shares and 5.1 days to cover indicated elevated crowding versus the prior settlement.
+- **Borrow.** On 3 Dec, the fee at the same provider fell from 9 percent to 6 percent, indicating less pressure.
+- **Trading.** On 3 Dec, the price rose 4 percent on 80 percent of its prior 20-session average volume, giving limited volume confirmation.
+
+Recheck if borrow costs rise and the stock breaks its recent high on stronger volume.
 
 For ongoing research, use `fintel_get_recurring_research_workflows` where available for the
 short-squeeze radar or securities lending cadence.

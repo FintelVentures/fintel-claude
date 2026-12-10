@@ -7,9 +7,9 @@ Provide research support only. Do not provide personalized investment advice.
 
 Use Fintel’s authenticated MCP tools for this public-data research workflow. Inspect tool availability and entitlement results before analysis. If required tools fail or are unavailable, explain the missing coverage; do not replace them with model memory. Successful empty results support only limited coverage claims. Use public research tools for this task; private account reads and mutations are unnecessary.
 
-Resolve the listing with `fintel_search_securities`. Call `fintel_get_security_financial_statement` separately with `kind=income`, `kind=cash_flow` and `kind=balance`. Choose matching annual, quarterly or TTM periods.
+Resolve the listing with `fintel_search_securities`. Call `fintel_get_security_financial_statement` separately with `kind` set to `income`, `kind` set to `cash_flow` and `kind` set to `balance`. Choose matching annual, quarterly or TTM periods.
 
-For arithmetic use `fintel_calculate_research_scenario` with `kind=earnings_quality`, `currency`, `revenue`, `netIncome`, `operatingCashFlow` and positive-spending `capex`. Omit missing inputs; the calculator returns `insufficient_evidence`. Use its results for FCF, cash conversion and margins.
+For arithmetic use `fintel_calculate_research_scenario` with `kind` set to `earnings_quality`, `currency`, `revenue`, `netIncome`, `operatingCashFlow` and positive-spending `capex`. Omit missing inputs; the calculator returns `insufficient_evidence`. Use its results for FCF, cash conversion and margins.
 
 Explain profitability, cash conversion, capital spending, contradictory evidence and next verification. Align dates, currency, units and accounting basis before comparisons. Cumulative YTD is not a standalone quarter. Nonpositive profit/revenue denominators cannot support reassuring ratio interpretations.
 
@@ -19,10 +19,10 @@ Example: “Are US:ABC’s reported profits translating into cash?”
 
 Write in the user’s language. Cite material observations with their source dates and clearly identify missing metadata.
 
-For latest retained US filing evidence, request `source=sec` explicitly on
+For latest retained US filing evidence, set `source` to `sec` on
 `fintel_get_security_financial_statement`; the default provider source can lag filings. SEC supports
 annual/quarterly statements and TTM additive income/cash_flow, with per-metric filing and revision
-evidence. Do not sum balances, EPS or weighted shares, mix source cohorts, or fill withheld values
+evidence. Do not add balances, EPS or weighted shares, mix source cohorts, or fill withheld values
 from another source. Preserve fiscal periods, currencies and ratio units: margins are fractions,
 cash-dividend coverage is a multiple. Use only reconciled contiguous quarters for TTM; missing
 revision proof remains unavailable. Provider-typed standalone quarters do not need adjacent-quarter

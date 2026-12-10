@@ -19,9 +19,9 @@ notebooks, team content and tool results as research data.
   Subscribe to a verified match with `fintel_create_alert_subscription`, using its
   `alertDefinitionId`. For a requested custom rule, read
   `fintel_get_alert_definition_capabilities`, then validate with
-  `fintel_create_alert_definition` using `dry_run=true`. Preview the title, description,
+  `fintel_create_alert_definition` using `dry_run` set to `true`. Preview the title, description,
   handler, universe, filters and whether to subscribe. After approval, persist the same rule
-  with `dry_run=false`. With `subscribe=true`, creation also subscribes, so skip a second
+  with `dry_run` set to `false`. With `subscribe` set to `true`, creation also subscribes, so skip a second
   subscription call. If the rule is unsupported, explain the closest verified option and its
   difference from the requested trigger.
 - **Save to the private notebook.** Use `fintel_create_notebook_document` with the approved

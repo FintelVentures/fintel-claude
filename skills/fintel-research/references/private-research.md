@@ -17,7 +17,7 @@ not copy or index source datasets, rewrite evidence, mark a review or start moni
 
 `fintel_create_research_thesis` and `fintel_revise_research_thesis` persist complete immutable
 snapshots. Show the exact proposed snapshot and reason, obtain approval of that content, then
-set `approved=true`. Preserve authorship separately; revisions use the previewed `expected_version`.
+set `approved` to true. Preserve authorship separately; revisions use the previewed `expected_version`.
 Use a fresh idempotency key for a new operation and identical arguments/key for an uncertain retry.
 Copy supported source references unchanged from actual returned evidence, with exact values,
 units and dates; a source reference is not proof of a calculated result. Never invent references.

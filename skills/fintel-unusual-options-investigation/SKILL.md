@@ -20,14 +20,14 @@ unavailable or denied, report that gap. A separately requested score ranking or 
 investigation can proceed using its own tools.
 
 For an explicit Options Viewer request in Claude, start with the matching scanner or ranking
-tool. Use `limit=25` for market scans or single-ticker prints and `limit=10` for score rankings
-unless the user asks for a different size. For the individual print view pass `group_by=trade` to
+tool. Use `limit` set to `25` for market scans or single-ticker prints and `limit` set to `10` for score rankings
+unless the user asks for a different size. For the individual print view set `group_by` to `trade` when calling
 `fintel_get_security_unusual_option_flow`. If the view is unavailable, use the structured tool
 result for a dated summary.
 
 Choose a bounded US trade session. Use `fintel_get_security_unusual_option_flow` with the supported
-`date` argument when the request names a session. The default `group_by=event` can include
-recorded events, inferred clusters and standalone flagged prints. Choose `group_by=trade` to
+`date` argument when the request names a session. The default `event` setting for `group_by` can include
+recorded events, inferred clusters and standalone flagged prints. Set `group_by` to `trade` to
 inspect individual flagged prints. Keep event and constituent totals separate. For supporting
 prints use `fintel_get_security_option_flow`. Its current schema accepts pagination but has no
 session-date filter, so verify the dates of returned prints. The aggregate from

@@ -19,7 +19,7 @@ and usage follow your Fintel plan and API credits. You can revoke access from
 | “Give me a short-interest shortlist, then make a squeeze scorecard for the top name.” | A ranked shortlist and a report on short interest, borrowing and price/volume evidence. [Stock discovery](skills/fintel-stock-discovery/SKILL.md) · [Short-squeeze assessment](skills/fintel-short-squeeze-assessment/SKILL.md) |
 | “Make an AAPL earnings preview I can share with my team.” | A report with calendar status, consensus, prior reactions and questions for the call. [Earnings preview](skills/fintel-earnings-preview/SKILL.md) |
 | “Give me a weekly digest of my Fintel Tech watchlist.” | A private report of dated changes and coverage by listing. [Watchlist briefing](skills/fintel-watchlist-briefing/SKILL.md) |
-| “Find the five largest US common stocks above $100 billion by market cap.” | Review and refine matches in chat. Say “Save this as Large US Companies” to keep the rules, or “Track this weekly” to set up a saved screen and monitor together. [Screen builder](skills/fintel-screen-builder/SKILL.md) |
+| “Find the five largest US common stocks above 100 billion US dollars by market cap.” | Review and refine matches in chat. Say “Save this as Large US Companies” to keep the rules, or “Track this weekly” to set up a saved screen and monitor together. [Screen builder](skills/fintel-screen-builder/SKILL.md) |
 | “Monitor my saved Workbench screen Weekly Liquidity each week.” | In Cowork, confirm the cadence and capture, then schedule a brief on entries, exits and material moves. Fintel resolves the saved screen and monitor through MCP. [Recurring research](skills/fintel-recurring-research/SKILL.md) |
 | “Show me the leading bullish options-flow names, then check the top name's positioning by expiry.” | A completed-session ranking and an expiry-level review. [Options positioning](skills/fintel-options-positioning-review/SKILL.md) |
 | “Save the finished thesis in my private notebook and show me which Fintel alert could track its next catalyst.” | A preview of the notebook entry and the matching alert, if available. [Research actions](skills/fintel-research-actions/SKILL.md) |
@@ -42,7 +42,7 @@ ask you to allow the message.
 | Financial statements | “Show quarterly AAPL cash flow for the last four reported quarters.” Compare the filed dates and line items. |
 | Borrow and short volume | “Show TSLA borrow rates and short volume for the last month.” Load the companion series in the view. |
 | Analyst target history | “Show the last twelve reported AAPL analyst price-target snapshots.” Inspect the target ranges and median where available. |
-| Stock Screening Workbench | “Show the five largest US common stocks above $100 billion by market cap in the interactive Workbench.” Edit and rerun the screen, then compare returned listings. |
+| Stock Screening Workbench | “Show the five largest US common stocks above 100 billion US dollars by market cap in the interactive Workbench.” Edit and rerun the screen, then compare returned listings. |
 | Fintel Options Viewer | “Open the AAPL options chain in the Fintel Options Viewer.” Select an expiry, inspect calls and puts by strike, or hand two contracts to Claude for comparison. |
 | Fintel Market Radar | “Open Fintel Market Radar and show the leaderboard catalog.” Open a board, change its filters, and explore a listing. |
 

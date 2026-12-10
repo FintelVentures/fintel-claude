@@ -23,7 +23,7 @@ Present Fintel leaderboards and rankings as research shortlists, not recommendat
    screen when needed. Never describe a truncated board filtered locally as the full ranking.
 3. Return the entries with rank, ticker, the Fintel `name`, and the ranking value, plus the board's
    as-of date and universe. Preserve population size; a withheld percentile or a small population
-   does not support a meaningful market-wide percentile comparison. If `meta.preview` is true,
+   does not support a meaningful market-wide percentile comparison. If `preview` in the response's `meta` section is true,
    label the returned rows as a preview and report the coverage available to the account.
 4. Do not enrich every row. After presenting the board, ask which returned security merits deeper
    research. A reply such as a ticker, a company name or "the second one" selects it.
@@ -52,7 +52,7 @@ If the user wants private picks tailored to them, first confirm their goals and 
 For an estimate-revision shortlist across a supplied set of listings, resolve the listings and
 use `fintel_get_securities_changes` with the `estimate_revisions` family and date window.
 Batch listings within the tool's limit and keep the same window across batches. Follow
-`meta.next_args` before ranking. Filter the returned EPS or revenue changes to the requested
+`next_args` in the response's `meta` section before ranking. Filter the returned EPS or revenue changes to the requested
 fiscal target and frequency, and require a positive baseline for percentage rankings. Report
 the examined universe and missing baselines. For a market-wide revision ranking, explain the
 available coverage and ask which bounded set the user wants to compare.

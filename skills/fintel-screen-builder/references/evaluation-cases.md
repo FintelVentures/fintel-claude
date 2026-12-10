@@ -19,4 +19,4 @@
 
 Also evaluate empty successful coverage, localized responses and unsolicited private account access.
 
-- “Find the five largest US companies above $100 billion. Now save this as Large US Companies.” Execute one transient screen, then create the requested saved screen from that exact program without another execution. Return the saved Workbench link. “Only show companies above $150 billion” runs a draft and preserves the saved version until the user requests an update.
+- “Find the five largest US companies above 100 billion US dollars. Now save this as Large US Companies.” Execute one transient screen, then create the requested saved screen from that exact program without another execution. Return the saved Workbench link. “Only show companies above 150 billion US dollars” runs a draft and preserves the saved version until the user requests an update.

@@ -15,7 +15,7 @@ NPORT reports are delayed. Native amendments are not ingested; disclose this lim
 
 Coverage requires a supported US listing and an ingested public native N-PORT filing identified by
 a resolved class ticker, an unambiguous legacy owner, or the SEC registrant of an eligible
-standalone ETF trust. Try US:VTI for an ETF or US:ABAEX for a mutual fund with `limit=3`.
+standalone ETF trust. Try US:VTI for an ETF or US:ABAEX for a mutual fund with `limit` set to `3`.
 
 Write in the user’s language. Cite material observations with their source dates and clearly identify missing metadata.
 
