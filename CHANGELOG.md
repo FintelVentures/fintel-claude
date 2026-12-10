@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.7
+
+- Defined listing picker and monitor setup calls in the packaged skills.
+- Used the workflow catalog for publication cadence, coverage, and caveats, and showed billing recovery links for users to open.
+- Required separate approvals for saving a screen, configuring a monitor, taking a baseline capture, and creating a schedule.
+
 ## 0.5.6
 
 - Simplified wording in the four files flagged by Claude directory review.

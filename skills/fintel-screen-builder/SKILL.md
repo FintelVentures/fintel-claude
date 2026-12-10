@@ -53,4 +53,4 @@ use the returned dated evidence, not today's rate.
 
 ## Recurring research
 
-When the user asks to track a screen over time, follow the Fintel recurring research skill guidance. Carry forward the saved screen ID or the exact program from the conversation. For an unsaved draft, explain that monitoring requires a saved screen, and include the proposed save, private captures and schedule in one confirmation. For a one-off query, return the requested results and suggest saving only when reuse would be useful.
+When the user asks to track a screen over time, follow the Fintel recurring research skill guidance. Carry forward the saved screen ID or the exact program from the conversation. For an unsaved draft, explain that monitoring requires a saved screen. Preview the setup and obtain approval for each action as described in the recurring investment research skill. For a one-off query, return the requested results and suggest saving only when reuse would be useful.
