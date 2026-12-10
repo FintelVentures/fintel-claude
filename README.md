@@ -5,27 +5,6 @@ companies, review earnings and ownership, assess short interest and options posi
 build custom stock screens. With your approval, Claude can also save research to your private
 notebook, manage watchlist entries, set up supported alerts or share research with a Fintel team.
 
-## Install
-
-**Claude Code** — Run these commands in Claude Code. [Plugin installation guide](https://code.claude.com/docs/en/plugins/install)
-
-```text
-/plugin marketplace add FintelVentures/fintel-claude
-/plugin install fintel@fintel
-```
-
-**Claude web and desktop** — Open [Plugins](https://claude.ai/plugins) from the sidebar.
-If your sidebar shows **Customize**, open it and select **Plugins**. Choose **Add marketplace**
-from the **Add** menu, select **Add from a repository**, and enter `FintelVentures/fintel-claude`.
-Find **Fintel** in the plugin directory and select **Add** to install all 32 skills and the
-connector. [Claude plugin installation guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) · [Plugins rollout](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page)
-
-**Connector-only setup** — Search for **Fintel** under **Plugins** using the connector filter
-(**Customize → Connectors** on accounts with the earlier layout). If it is unavailable in the
-directory, add `https://mcp.fintel.io/mcp` as a custom connector. If prompted, select **OAuth**
-and **Automatic registration (DCR)**. Team and Enterprise accounts may need an organization
-owner to add it first. [Custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
-
 ## Sign in
 
 When Claude prompts you to connect, sign in to Fintel and approve the OAuth request. Data access
@@ -45,7 +24,7 @@ and usage follow your Fintel plan and API credits. You can revoke access from
 | “Show me the leading bullish options-flow names, then check the top name's positioning by expiry.” | A completed-session ranking and an expiry-level review. [Options positioning](skills/fintel-options-positioning-review/SKILL.md) |
 | “Save the finished thesis in my private notebook and show me which Fintel alert could track its next catalyst.” | A preview of the notebook entry and the matching alert, if available. [Research actions](skills/fintel-research-actions/SKILL.md) |
 
-Report workflows create a downloadable Markdown file or a Claude artifact when the client
+Report workflows create a Markdown file or a Claude artifact when the client
 supports it. You can ask for a different format or a quick chat answer.
 
 ## Interactive apps
@@ -84,9 +63,8 @@ plan with the Fintel connector.
 The inline apps use the same OAuth connection and Fintel plan as the chat tools. Client
 support and permissions can affect whether the inline app appears. Use a bounded date range
 or a smaller screen if Claude returns a large result without displaying the app.
-[Claude MCP Apps guide](https://claude.com/docs/connectors/building/mcp-apps/getting-started)
 
 ## Support
 
-Email [help@fintel.io](mailto:help@fintel.io) for installation, account or data questions.
+Contact [Fintel support](mailto:help@fintel.io) for account or data questions.
 [Fintel](https://fintel.io) · [Terms](https://fintel.io/terms) · [Privacy](https://fintel.io/privacy)

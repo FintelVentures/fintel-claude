@@ -31,7 +31,7 @@ Provide research support only. Do not provide personalized investment advice.
 
 ## Deliver the preview
 
-Create a one-page Markdown note as a downloadable file or Claude artifact. Include announcement
+Create a one-page Markdown note as a file or Claude artifact. Include announcement
 status, a consensus table, comparable historical surprises and reactions, key business questions,
 and conditional scenarios. Cite dates and evidence beside each material observation. If enough
 comparable reactions are available, show them in a small chart or table with the exact window.

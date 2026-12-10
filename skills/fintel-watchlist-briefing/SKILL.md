@@ -31,7 +31,7 @@ Provide research support only. Do not provide personalized investment advice.
 
 ## Deliver the digest
 
-Create a downloadable Markdown report or Claude artifact. For a personal list, use an output
+Create a Markdown report or Claude artifact. For a personal list, use an output
 whose visibility remains private to the current session. If that visibility cannot be established,
 render the digest in the private chat. Show the lookback, requested and examined counts, the most
 important developments, a dated table by listing and the next events or checks. Cite material

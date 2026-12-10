@@ -13,7 +13,7 @@ the same concept/unit/period; superseded means a newer filing for that same peri
 references have a user-supplied unverified baseline; an exact date differs from latest mode, and
 a new effective date can be changed even when the value is equal. Distinguish unchanged, changed,
 superseded, now_unavailable and not_checkable. Unchanged does not establish freshness. Checks do
-not download/index data, rewrite evidence, mark a review or start monitoring.
+not copy or index source datasets, rewrite evidence, mark a review or start monitoring.
 
 `fintel_create_research_thesis` and `fintel_revise_research_thesis` persist complete immutable
 snapshots. Show the exact proposed snapshot and reason, obtain approval of that content, then

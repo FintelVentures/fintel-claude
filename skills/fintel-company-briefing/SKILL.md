@@ -31,7 +31,7 @@ Provide research support only. Do not provide personalized investment advice.
 
 ## Deliver the tear sheet
 
-Create a one-page Markdown report as a downloadable file or Claude artifact using the host's
+Create a one-page Markdown report as a file or Claude artifact using the host's
 available file or artifact tools. Follow the user's format or chat-only preference. Lead with a
 two-sentence assessment. Follow with a table for business, valuation, growth, financial strength
 and ownership, then upcoming events and what would change the assessment. Put period, units and

@@ -1,9 +1,13 @@
 # Changelog
 
+## 0.5.4
+
+- Updated plugin documentation and metadata for Claude directory review.
+
 ## 0.5.3
 
 - Added investment-research guidance to the remaining skills.
-- Updated installation instructions for Claude’s Plugins page.
+- Updated guidance for adding Fintel from Claude’s Plugins page.
 
 ## 0.5.2
 
@@ -12,7 +16,7 @@
 
 ## 0.5.1
 
-- Documented how to install all 32 skills in Claude Cowork.
+- Documented how to add all 32 skills in Claude Cowork.
 - Updated estimate-revision workflows to use available Fintel tools.
 
 ## 0.5.0
