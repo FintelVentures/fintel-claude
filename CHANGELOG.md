@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.6
+
+- Simplified wording in the four files flagged by Claude directory review.
+
 ## 0.5.5
 
 - Rephrased skill examples and MCP field references for Claude directory review.

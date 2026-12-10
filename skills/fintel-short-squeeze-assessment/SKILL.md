@@ -24,11 +24,11 @@ Provide research support only. Do not provide personalized investment advice.
 
 ## Deliver the scorecard
 
-Create a Markdown file or Claude artifact with a dated scorecard and source links. For each signal
-show its observation date, value, interpretation and coverage. Add a dated price/volume chart if
+Create a Markdown file or Claude artifact with a dated scorecard and citation links. For each signal
+show its observation date, value, interpretation and coverage. Add a dated chart of price and volume if
 enough comparable daily bars are available and the host supports charting. Respect the user's
 format or chat-only preference. If file and artifact tools are unavailable, show the report in
-chat and say where it is. Link the deliverable in a short chat summary. Follow the Fintel
+chat. When a file or artifact is available, include it with a brief summary. Follow the Fintel
 research actions guidance only if the user separately requests account actions.
 
 ## Fictional scorecard example
@@ -36,7 +36,7 @@ research actions guidance only if the user separately requests account actions.
 Example Industries, US listing EXM, 4 Dec 2026. Crowding is elevated. Borrow and trading evidence give mixed support.
 
 - **Crowding.** On the 30 Nov settlement date, 12.4 million short shares and 5.1 days to cover indicated elevated crowding versus the prior settlement.
-- **Borrow.** On 3 Dec, the fee at the same provider fell from 9 percent to 6 percent, indicating less pressure.
+- **Borrow.** On 3 Dec, the fee at the same provider fell from 9 percent to 6 percent, indicating easing pressure.
 - **Trading.** On 3 Dec, the price rose 4 percent on 80 percent of its prior 20-session average volume, giving limited volume confirmation.
 
 Recheck if borrow costs rise and the stock breaks its recent high on stronger volume.

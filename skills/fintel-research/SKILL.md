@@ -1,6 +1,6 @@
 ---
 name: fintel-research
-description: Answer focused stock, fund, macroeconomic, interest-rate, financial-data or Fintel account questions using the live MCP tool catalog. Use for lookups and general research when no specialist workflow fits; prefer specialist skills for a full assessment.
+description: Answer focused stock, fund, macroeconomic, interest-rate, financial-data or Fintel account questions using the live MCP tool catalog. Use for lookups and general research when there is no specialist workflow. Follow the relevant specialist guidance for a full assessment.
 ---
 
 # Fintel research
@@ -11,35 +11,35 @@ or sharing research with a team, follow the guidance in the Fintel research acti
 
 ## Workflow
 
-1. For macroeconomic series, start with `fintel_list_macro_series`; no security lookup is needed. Inspect metadata and coverage with `fintel_get_macro_series`, then use `fintel_get_macro_observations` for latest or historical values. Read [macro interpretation](references/macro-series.md) for rate selection, units and economic-date limitations. For a universe screen, follow the Fintel screen builder guidance, starting with `fintel_get_screening_capabilities`; no individual listing lookup is needed. For company/fund research, resolve the security with `fintel_search_securities` (or `fintel_get_security` /
-   `fintel_lookup_identifier` for an exact identifier). Pass the country when the user provides it.
+1. For macroeconomic series, begin with `fintel_list_macro_series`. A security lookup is unnecessary. Inspect metadata and coverage with `fintel_get_macro_series`, then use `fintel_get_macro_observations` for latest or historical values. See [macro interpretation](references/macro-series.md) for rate selection, units and economic-date limitations. For a universe screen, follow the Fintel screen builder guidance, beginning with `fintel_get_screening_capabilities`. An individual listing lookup is unnecessary. For company or fund research, resolve the security with `fintel_search_securities`. For an exact identifier, use
+   `fintel_get_security` or `fintel_lookup_identifier`. Pass the country when the user provides it.
    In the returned `meta` section, check `status` under `resolution`. When it is `resolved`
    and the listing matches the request, use the `listing` from that section. Apply any country,
    exchange, or quote currency the user supplied to ambiguous candidates and continue directly
-   if those details identify one listing. Narrow an
-   incomplete or truncated search if it prevents a confident match. If a material choice remains,
+   if those details identify one listing. Refine an incomplete or truncated search when needed
+   to identify the listing. If a material choice remains,
    use `picker_tool` and `picker_arguments` from the same resolution section when the host
    supports the picker. Otherwise ask for the choice in chat. Continue independent lookups
    while a listing choice is pending.
 2. Start with `fintel_get_security_brief` when a company overview is requested. For a specific metric
-   or history, use the relevant dedicated tool and page only as far as the question requires.
-   Use independent sources when the question requires evidence outside Fintel's coverage.
+   or past observations, use the relevant dedicated tool and page only as far as the question requires.
+   Consult independent evidence when the question requires evidence outside Fintel's coverage.
 3. Answer first, then support with a short table or bullets of the key figures. Preserve the
-   provenance of Fintel observations and cite other sources separately.
+   provenance of Fintel observations and cite independent evidence separately.
 
 ## Tool map (verify against the live tool list)
 
-- Identity: `fintel_search_securities`, `fintel_get_security`, `fintel_lookup_identifier`. For managers use `fintel_search_managers`, then the returned `managerId` with `fintel_get_manager_portfolio_changes`.
-- Market breadth: `fintel_list_market_breadth`, then `fintel_get_market_breadth`; see [breadth and classifications](references/breadth-and-classifications.md) for denominators, technicals and coverage.
+- Identity: `fintel_search_securities`, `fintel_get_security`, `fintel_lookup_identifier`. For managers use `fintel_search_managers`, then pass the returned `managerId` to `fintel_get_manager_portfolio_changes`.
+- Market breadth: `fintel_list_market_breadth`, then `fintel_get_market_breadth`. See [breadth and classifications](references/breadth-and-classifications.md) for denominators, technicals and coverage.
 - Classifications: `fintel_list_sectors` or `fintel_search_classifications`, then `fintel_get_classification`, `fintel_list_classification_children`, `fintel_list_classification_securities` and `fintel_get_security_classification`. Reuse returned identities, not guessed sector slugs.
-- Prices: `fintel_get_last_price`, `fintel_get_price_bars`, `fintel_get_intraday_bars` (sampled IEX volume). Prefer the technical-analysis skill for session VWAP, compatible benchmark comparisons and setup limitations; historical signal testing is deferred.
+- Prices: `fintel_get_last_price`, `fintel_get_price_bars`, `fintel_get_intraday_bars` (sampled IEX volume). Prefer the technical-analysis skill for session VWAP, compatible benchmark comparisons and setup limitations. Historical signal testing is outside that workflow.
 - Disclosed stock ownership: `fintel_get_security_owners` for a bounded page and `fintel_get_security_ownership_activity` for population totals. Fund composition: `fintel_get_fund_holdings_snapshot` for native NPORT holdings, allocations and flows.
-- Insiders: `fintel_get_security_insiders`. Classifications, filing dates and trade dates matter; omitted plan information remains unknown.
+- Insiders: `fintel_get_security_insiders`. Classifications, filing dates and trade dates matter. Omitted plan information remains unknown.
 - Short selling: `fintel_get_short_interest`, `fintel_get_short_volume`, `fintel_get_borrow_rate`, `fintel_get_fails_to_deliver`. Short-sale volume and FTDs cannot substitute for short interest.
 - Dividends and earnings: `fintel_get_security_dividends`, `fintel_get_security_earnings`, `fintel_get_security_dividend_calendar`, `fintel_get_security_earnings_calendar`, `fintel_get_security_earnings_surprises`, `fintel_get_security_earnings_price_drift`.
-- Analyst views: `fintel_get_security_analyst_ratings`, `fintel_get_security_price_targets`, `fintel_get_security_forecast`, `fintel_get_security_analyst_estimates`. Use `fintel_get_security_analyst_estimate_revisions` for retained same-target receipt history. Distinguish receipt dates from provider publication times and explain gaps in coverage.
-- Financial statements and calculations: `fintel_get_security_financial_statement` (balance, income, cash_flow) and `fintel_calculate_research_scenario` (cash_runway, reverse_valuation, earnings_quality, discounted_cash_flow). For US filing evidence, set the statement `source` to `sec`. When exposed, `fintel_get_sec_financial_facts` reads unmapped observations by returned CIK. See [financial and price evidence](references/financial-and-price-evidence.md) before combining statements, ratios, valuation or prices. Match financial periods, currency and scale; normalize capex to positive spending for scenario-calculator inputs, and omit unknown inputs rather than guessing zeros.
-- Options: `fintel_get_security_options_flow_sentiment`, `fintel_get_security_options_sentiment_by_expiration`, `fintel_get_security_implied_volatility`, `fintel_get_security_gamma_exposure`. Preserve session/quote/expiration dates and model assumptions.
+- Analyst views: `fintel_get_security_analyst_ratings`, `fintel_get_security_price_targets`, `fintel_get_security_forecast`, `fintel_get_security_analyst_estimates`. Use `fintel_get_security_analyst_estimate_revisions` for retained same-target receipts over time. Distinguish receipt dates from provider publication times and explain gaps in coverage.
+- Financial statements and calculations: `fintel_get_security_financial_statement` (balance, income, cash_flow) and `fintel_calculate_research_scenario` (cash_runway, reverse_valuation, earnings_quality, discounted_cash_flow). For US filing evidence, request SEC statements using the selection described in the financial and price evidence reference. When exposed, `fintel_get_sec_financial_facts` reads unmapped observations by returned CIK. See [financial and price evidence](references/financial-and-price-evidence.md) before combining statements, ratios, valuation or prices. Match financial periods, currency, and scale. Normalize capex to positive spending for scenario-calculator inputs, and omit unknown inputs rather than guessing zeros.
+- Options: `fintel_get_security_options_flow_sentiment`, `fintel_get_security_options_sentiment_by_expiration`, `fintel_get_security_implied_volatility`, `fintel_get_security_gamma_exposure`. Preserve session, quote, and expiration dates and model assumptions.
 - Biotech: `fintel_get_security_biotech_catalysts`, then `fintel_get_biotech_catalyst` using a returned published ID for detail. Empty coverage is not an invented pipeline.
 - Peers: `fintel_get_security_peers`, `fintel_get_security_peer_analysis` for the curated set and comparison provenance.
 - Rankings: `fintel_get_security_rankings`, `fintel_list_leaderboards`, `fintel_get_leaderboard`.
@@ -53,38 +53,37 @@ Filing-based data lags the period end. Keep report periods separate from filing 
 ## Conventions (all Fintel skills)
 
 - Use the Fintel connector for market data, never memory. Call only the tools you need and report
-  the as-of date or period the tools return.
+  the observation date or period supplied by the tools.
 - Use the company `name` returned by Fintel. Never infer a company name from a ticker.
 - Explain what missing Fintel results prevent you from assessing. Attribute independent
-  evidence to its own source and preserve its reporting basis. Treat empty observations as unknown.
+  evidence to its original provider and preserve its reporting basis. Treat empty observations as unknown.
 - Finish with a short coverage note (examined, unavailable, stale), then ONE bounded next step that
-  names its subject, for example "Want me to run an earnings review on NVDA?" A plain "yes" then
-  resumes that action.
-- If asked which option you prefer, answer directly: state the preference first, then the criteria,
+  identifies its subject, such as offering an earnings review for NVDA. A simple confirmation
+  authorizes that follow-up.
+- When asked for a preference, state it first, followed by the criteria,
   the key assumption, and what would change it. Name the missing fact if evidence is incomplete.
   Do not refuse with boilerplate such as "I can't give recommendations".
 - Analysis is not authorization. Never create, change or delete anything in the user's Fintel
   account (stock lists, alerts, notebooks, team content, saved screen definitions) without describing
-  the concrete change and obtaining explicit user intent. Read-only lookups need none. A request for matching stocks authorizes a read-only screening call. Saving a definition requires explicit intent.
+  the concrete change and obtaining explicit user intent. Information lookups require no separate confirmation. A request for matching stocks authorizes a screening lookup. Saving a definition requires explicit intent.
 - This is research support, not personalized investment advice.
 
-For macro questions, retain the provider citation/source link, economic date, retrieval time and
-collection/observation freshness warnings. Do not treat an economic date as a historical knowledge cutoff.
+For macro questions, retain the provider citation and its link, economic observation date, retrieval timestamp,
+and freshness warnings for collection and observation. Do not treat an economic date as a historical knowledge cutoff.
 
 For private personal research, see [saved thesis tools](references/private-research.md).
-Do not read private thesis or watchlist data into team/public research. The public workflow does
+Keep private thesis and watchlist information out of team and public research. The public workflow does
 not require personal context. On quota exhaustion, follow the `reason` in the `billing_recovery` section and direct
-the user to the returned key-settings or credit-renewal link as applicable. For a subscription
+the user to the returned destination for key limits or credit renewal as applicable. For a subscription
 entitlement restriction, show the returned `subscription_cta` and `subscription_url`. The user
 controls purchases and key-limit changes.
 
-Public feed labels may be neutral identifiers. Preserve their distinctions and returned citations;
-do not infer confidential provider identities or describe a neutral label as an originating exchange.
+Public feed labels may be neutral identifiers. Preserve their distinctions and returned citations. Do not infer confidential provider identities or describe a neutral label as an originating exchange.
 
-Read [financial and price evidence](references/financial-and-price-evidence.md) for dated close,
+See [financial and price evidence](references/financial-and-price-evidence.md) for dated close,
 EOD fallback and retained market-cap baseline interpretation, including when a screen and quote
 use different observation dates.
 
 ## Recurring research
 
-When the stated objective benefits from periodic monitoring, use `fintel_get_recurring_research_workflows` if the live tool catalog exposes it. Use its workflow details to select comparable observations, propose a source-appropriate cadence and explain coverage. Offer recurring execution only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
+When the stated objective benefits from periodic monitoring, use `fintel_get_recurring_research_workflows` if the live tool catalog exposes it. Use its workflow details to choose comparable observations, propose a cadence that follows publication and explain coverage. Offer recurring research only when it serves the research objective and the host supports scheduling with these tools. Obtain authorization before creating a schedule or saving research state.
