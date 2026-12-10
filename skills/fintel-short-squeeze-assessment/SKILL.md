@@ -13,7 +13,7 @@ Provide research support only. Do not provide personalized investment advice.
    `fintel_get_price_bars`. Compare reported short shares and days to cover, borrow fee and
    provider-specific inventory, and dated price and volume. Short float requires a sourced,
    compatible float denominator. Keep settlement dates, lending timestamps and market sessions
-   distinct. Sampled intraday IEX volume and consolidated daily volume have different coverage.
+   distinct. Sampled intraday Investors Exchange volume and consolidated daily volume have different coverage.
 3. Use `fintel_get_short_volume` or `fintel_get_fails_to_deliver` only for relevant context.
    Short-sale volume measures shares traded and marked short. FTDs do not establish illegal
    activity or a forced-buy date. If using `fintel_get_last_price`, distinguish a dated EOD fallback from a

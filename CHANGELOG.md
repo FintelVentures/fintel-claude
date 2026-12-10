@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.8
+
+- Spelled out Investors Exchange in research guidance and evaluation examples to avoid ambiguity during directory review.
+
 ## 0.5.7
 
 - Defined listing picker and monitor setup calls in the packaged skills.
