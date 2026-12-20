@@ -7,14 +7,16 @@ notebook, manage watchlist entries, set up supported alerts or share research wi
 
 ## Sign in
 
-When Claude prompts you to connect, sign in to Fintel and approve the OAuth request. Data access
-and usage follow your Fintel plan and API credits. You can revoke access from
+When Claude prompts you to connect, sign in to Fintel or create a free Fintel account, then
+approve the OAuth request. Data access and usage follow your Fintel plan and API credits.
+You can revoke access from
 [Fintel Connected applications](https://fintel.io/oauth/connections).
 
 ## Try it
 
 | Ask Claude | What you get |
 | --- | --- |
+| “I’m new to Fintel. Help me find US dividend stocks to research over the next year.” | A dated shortlist, an explanation of the ranking or screen, and a follow-up based on the results. [Investment research onboarding](skills/investment-research-onboarding/SKILL.md) |
 | “Make a one-page company briefing for MSFT with valuation, growth and the next catalyst.” | A dated tear sheet with sources and coverage notes. [Company briefing](skills/fintel-company-briefing/SKILL.md) |
 | “Give me a short-interest shortlist, then make a squeeze scorecard for the top name.” | A ranked shortlist and a report on short interest, borrowing and price/volume evidence. [Stock discovery](skills/fintel-stock-discovery/SKILL.md) · [Short-squeeze assessment](skills/fintel-short-squeeze-assessment/SKILL.md) |
 | “Make an AAPL earnings preview I can share with my team.” | A report with calendar status, consensus, prior reactions and questions for the call. [Earnings preview](skills/fintel-earnings-preview/SKILL.md) |

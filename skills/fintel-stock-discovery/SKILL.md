@@ -18,6 +18,10 @@ Present Fintel leaderboards and rankings as research shortlists, not recommendat
    floor status. For other boards, use `fintel_list_leaderboards` or `fintel_list_rankings`,
    then choose the matching board or `fintel_get_leaderboard`.
 2. Check the selected board's catalog entry for supported filters before requesting a shortlist.
+   For factor rankings with `country_filter_supported`, pass the requested ISO country code
+   to `fintel_get_ranking`. Use `country_rank` for market position and `rank` for the
+   published position when both are returned. Use `OwnershipScore` for institutional
+   ownership accumulation.
    Filter support differs by board; do not assume country, exchange, market-cap or other filters
    apply everywhere. If a requested filter is unsupported, say so and use a validated custom
    screen when needed. Never describe a truncated board filtered locally as the full ranking.

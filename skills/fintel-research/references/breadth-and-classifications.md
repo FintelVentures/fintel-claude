@@ -8,8 +8,10 @@ Set `include_breakdowns` to false for country totals and technicals without grou
 
 Report the observation date, advance/decline/unchanged/comparable counts, resolved members,
 coverage and latest-attempt status. Advance percent uses comparable members, not every resolved
-member or the whole country's stock market. An insufficient latest attempt can coexist with an
-older accepted observation. Empty history is missing coverage, never zero breadth.
+member or the whole country's stock market. A public observation requires comparable closes for
+at least 25 percent of resolved members and must pass the configured publication checks.
+A latest attempt with insufficient coverage can coexist with an older accepted observation.
+Treat empty history as missing coverage.
 
 When `analytics` is present, preserve each metric's status and denominator. Moving-average
 percentages use eligible members for each 20/50/200-session measure. High/low counts use retained

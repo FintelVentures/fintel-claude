@@ -11,9 +11,17 @@ or sharing research with a team, follow the guidance in the Fintel research acti
 
 ## Workflow
 
-1. For macroeconomic series, begin with `fintel_list_macro_series`. A security lookup is unnecessary. Inspect metadata and coverage with `fintel_get_macro_series`, then use `fintel_get_macro_observations` for latest or historical values. See [macro interpretation](references/macro-series.md) for rate selection, units and economic-date limitations. For a universe screen, follow the Fintel screen builder guidance, beginning with `fintel_get_screening_capabilities`. An individual listing lookup is unnecessary. For company or fund research, resolve the security with `fintel_search_securities`. For an exact identifier, use
-   `fintel_get_security` or `fintel_lookup_identifier`. Pass the country when the user provides it.
-   In the returned `meta` section, check `status` under `resolution`. When it is `resolved`
+1. For macroeconomic series, begin with `fintel_list_macro_series`, inspect metadata and coverage
+   with `fintel_get_macro_series`, then use `fintel_get_macro_observations` for latest or historical
+   values. See [macro interpretation](references/macro-series.md) for rate selection, units, and
+   economic dates. For a universe screen, follow the Fintel screen builder guidance, beginning with
+   `fintel_get_screening_capabilities`.
+2. For company or fund research, pass a known country and ticker directly to the relevant tool.
+   Use `fintel_get_security` when the user needs that listing's profile. Use
+   `fintel_lookup_identifier` for an exact CUSIP, ISIN, or numeric Fintel security ID and read
+   the returned profile. An ISIN lookup prefers the primary listing when known. For company
+   names or ambiguous tickers, use `fintel_search_securities` and pass any stated country.
+   In the search result's `meta`, check `status` under `resolution`. When it is `resolved`
    and the listing matches the request, use the `listing` from that section. Apply any country,
    exchange, or quote currency the user supplied to ambiguous candidates and continue directly
    if those details identify one listing. Refine an incomplete or truncated search when needed
@@ -21,10 +29,10 @@ or sharing research with a team, follow the guidance in the Fintel research acti
    call `fintel_pick_security_listing` with the same `query` and any `country` or `limit` used
    in the search that produced the candidates. Otherwise ask for the choice in chat.
    Continue independent lookups while a listing choice is pending.
-2. Start with `fintel_get_security_brief` when a company overview is requested. For a specific metric
+3. When access permits, start with `fintel_get_security_brief` for a company overview. For a specific metric
    or past observations, use the relevant dedicated tool and page only as far as the question requires.
    Consult independent evidence when the question requires evidence outside Fintel's coverage.
-3. Answer first, then support with a short table or bullets of the key figures. Preserve the
+4. Answer first, then support with a short table or bullets of the key figures. Preserve the
    provenance of Fintel observations and cite independent evidence separately.
 
 ## Tool map (verify against the live tool list)
@@ -70,17 +78,33 @@ For macro questions, retain the provider citation and its link, economic observa
 and freshness warnings for collection and observation. Do not treat an economic date as a historical knowledge cutoff.
 
 For private personal research, see [saved thesis tools](references/private-research.md).
-Keep private thesis and watchlist information out of team and public research. The public workflow does
-not require personal context. On quota exhaustion or an entitlement restriction, explain the limitation
-using available error details. Show the relevant Fintel link returned in `billing_recovery` for
-key limits, credit balance, top-up, or subscription options. Present the link for the user to open.
-The user controls purchases and key-limit changes.
+Keep private thesis and watchlist information out of team and public research. Use account
+access metadata for limits when relevant. Public research can proceed without private
+research data.
 
 Public feed labels may be neutral identifiers. Preserve their distinctions and returned citations. Do not infer confidential provider identities or describe a neutral label as an originating exchange.
 
 See [financial and price evidence](references/financial-and-price-evidence.md) for dated close,
 EOD fallback and retained market-cap baseline interpretation, including when a screen and quote
 use different observation dates.
+
+## Credits and access
+
+Reuse recent `creditBalance` metadata from research results and `researchAccess` from
+`fintel_get_account_context` when available. Before several metered calls, use the free
+`fintel_get_credit_balance` once and wait if no recent balance is available and the tool is
+exposed. If `account_quota_exhausted` is true or `researchAvailability` is `credits_exhausted`,
+skip metered calls for the affected account or API key. While availability is unknown,
+send metered calls one at a time and check each result before continuing. When credits are low,
+prioritize essential evidence and prefer a supported batch call when it answers the question.
+
+On `quota_exceeded`, stop affected metered calls, including retries and equivalent tools, until
+the limit is resolved. On `not_entitled`, skip equivalent calls for the restricted data and
+continue with other accessible evidence. Explain the limit once, using the returned scope and
+reset time when available. Use evidence already retrieved or relevant credit-free tools. Show
+the applicable balance or limit link when the tool returns one, or use `billing_recovery` to
+identify the relevant plan or limit. Present links for the user to open. The user controls
+purchases and key-limit changes.
 
 ## Recurring research
 

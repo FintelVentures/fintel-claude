@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.9
+
+- Added a first-research workflow for new users and documented free account creation during setup.
+- Added credit checks before multi-call research, screening, and short-squeeze assessments. These workflows stop affected metered calls at quota and retain the evidence already retrieved.
+- Aligned identifier lookup, country-filtered factor rankings, and market-breadth coverage guidance with the shared MCP service.
+
 ## 0.5.8
 
 - Spelled out Investors Exchange in research guidance and evaluation examples to avoid ambiguity during directory review.

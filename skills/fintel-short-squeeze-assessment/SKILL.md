@@ -7,14 +7,23 @@ description: Create a short-squeeze scorecard for one stock using short interest
 
 Provide research support only. Do not provide personalized investment advice.
 
+Before requesting the evidence set, reuse recent credit information or call the free
+`fintel_get_credit_balance` once and wait if available. If `account_quota_exhausted` is true
+or `researchAvailability` is `credits_exhausted`, skip affected metered calls. Listing
+search is credit-free and can help interpret existing evidence. While availability is
+unknown, fetch metered evidence one call at a time and check each result before continuing.
+On `quota_exceeded`, stop affected metered calls. On `not_entitled`,
+skip equivalent calls for the restricted data. Explain the limit once, share any applicable
+balance or limit link returned, and use evidence already retrieved.
+
 1. Resolve the listing with `fintel_search_securities`. Ask if ambiguous and reuse the returned
    country, symbol and company name. Check live schemas and entitlement results.
-2. Fetch bounded observations from `fintel_get_short_interest`, `fintel_get_borrow_rate` and
+2. When access permits, fetch bounded observations from `fintel_get_short_interest`, `fintel_get_borrow_rate` and
    `fintel_get_price_bars`. Compare reported short shares and days to cover, borrow fee and
    provider-specific inventory, and dated price and volume. Short float requires a sourced,
    compatible float denominator. Keep settlement dates, lending timestamps and market sessions
    distinct. Sampled intraday Investors Exchange volume and consolidated daily volume have different coverage.
-3. Use `fintel_get_short_volume` or `fintel_get_fails_to_deliver` only for relevant context.
+3. Use `fintel_get_short_volume` or `fintel_get_fails_to_deliver` only for relevant, accessible context.
    Short-sale volume measures shares traded and marked short. FTDs do not establish illegal
    activity or a forced-buy date. If using `fintel_get_last_price`, distinguish a dated EOD fallback from a
    retained trade. Keep stale prices and newer daily bars on their own dates.

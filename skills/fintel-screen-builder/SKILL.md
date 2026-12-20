@@ -26,7 +26,19 @@ Required evidence failures must remain explicit coverage gaps. Preserve returned
 
 ## Execute and retrieve
 
-When the user asks for matching stocks or a count, execute the screen. Call `fintel_run_screen` with exactly one of `program` or an owned `screenId`, plus optional `asOfDate`. The screen runs immediately in the serving JVM. This is one live call with no stored receipt, job queue or polling; omit `requestKey`. It does not create a saved screen.
+Before running several screens, reuse recent credit information or call the free
+`fintel_get_credit_balance` once and wait if available. If `account_quota_exhausted` is true
+or `researchAvailability` is `credits_exhausted`, skip metered screens. A credit-free
+validation can still produce a checked program to share as unexecuted. While availability
+is unknown, run metered screens one at a time and check each result before continuing.
+After `quota_exceeded`, stop affected metered calls. After `not_entitled`, skip equivalent
+calls for the restricted data. Explain the limit once, share any applicable balance or limit
+link returned, and use completed results when relevant.
+
+When the user asks for matching stocks or a count and access permits it, execute the screen.
+Call `fintel_run_screen` with exactly one of `program` or an owned `screenId`, plus optional
+`asOfDate`. The screen runs immediately in the serving JVM. This is one live call with no
+stored receipt, job queue or polling; omit `requestKey`. It does not create a saved screen.
 
 Read the `data` field under `structuredContent`. The MCP text response also contains the data. The final successful result contains all rows and `total_rows` and sets `partial` to false. Hosts that request progress updates may show partial rows during a live call. Do not promise universal early result visibility. A preview is incomplete until the final call succeeds. The final rows replace any accumulated preview; do not append them twice.
 
