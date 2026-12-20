@@ -26,6 +26,14 @@ would change the comparison. Disclose excluded metrics/names and partial or deni
 either required peer tool fails, stop the complete comparison rather than inventing a substitute
 peer set or full-population ranking. Coverage varies by security and entitlement.
 
+## Factor comparison
+
+When the question calls for comparing factor profiles, use `fintel_get_security_factor_profile` for
+the subject and one or two relevant peers from the returned set or the user's list. Keep the same
+ten axes and 0–100 scale. Show charts side by side where the host supports it and use a shared
+table otherwise. Mark unavailable scores and call out differing effective dates. Follow the
+existing peer evidence workflow for the financial metrics and peer-selection provenance.
+
 ## Evidence and conclusions
 
 Define the requested security/universe, horizon and benchmark; state unspecified or not

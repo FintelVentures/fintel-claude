@@ -29,6 +29,16 @@ Provide research support only. Do not provide personalized investment advice.
    holder page supports reported examples only. Explain missing sources and which conclusions
    depend on them. Produce a partial briefing when a required feed fails.
 
+## Factor Analysis
+
+Include the factor profile near the top of a full briefing when the catalog and access allow it.
+Call `fintel_get_security_factor_profile` directly when an inline chart is useful. If the host will use
+structured results only, select `factor_profile` explicitly in the brief when already using it
+for other sections. Use one read per listing. Include the returned stock-page chart link and a
+compact table in text or exported reports. Keep missing scores marked unavailable and preserve
+each axis's effective date. Use material strengths and weaknesses to guide checks against dated
+company evidence.
+
 ## Deliver the tear sheet
 
 Create a one-page Markdown report as a file or Claude artifact using the host's

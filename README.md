@@ -40,6 +40,7 @@ ask you to allow the message.
 | --- | --- |
 | Security picker | “Let me pick between the US and UK listings for Vodafone.” Choose a listing when the search is ambiguous and check the listing in the chat prompt. |
 | Price and volume chart | “Show daily AAPL price and volume for the past three months.” Change the range and inspect a trading day. |
+| Fintel Factor Analysis | “Show the AAPL spider chart.” Open the score table to check coverage and effective dates. |
 | Ownership and filings | “Show recent AAPL ownership activity and filings.” Load reported holders from the view. |
 | Financial statements | “Show quarterly AAPL cash flow for the last four reported quarters.” Compare the filed dates and line items. |
 | Borrow and short volume | “Show TSLA borrow rates and short volume for the last month.” Load the companion series in the view. |
