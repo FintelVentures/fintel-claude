@@ -5,6 +5,29 @@ companies, review earnings and ownership, assess short interest and options posi
 build custom stock screens. With your approval, Claude can also save research to your private
 notebook, manage watchlist entries, set up supported alerts or share research with a Fintel team.
 
+## What the connector can do in your Fintel account
+
+Before installing, review the actions Claude can take through the connected Fintel account.
+Access follows your account and team permissions. Ask Claude to show you a proposed change
+before approving it.
+
+- **Post and share.** Claude can start a Fintel team discussion, post a reply under your
+  account, share a document with a team, and create a watchlist visible to that team.
+  Team members with access can see what you post or share.
+- **Change team membership.** Claude can join or leave a Fintel team on your behalf.
+  Joining or leaving changes your access to that team's shared content.
+- **Save, update, and delete.** Claude can create, edit, and delete personal watchlists,
+  saved screens, private notebook entries, investment theses, and research monitors.
+  It can also add or remove stocks from a watchlist. Deleting a thesis removes its saved
+  versions. Deleting a monitor removes its stored captures and comparison history.
+  Claude can also run a saved monitor and store a new capture.
+- **Manage alerts.** Claude can create or delete a supported alert rule and subscribe
+  or unsubscribe your account from supported alerts. Fintel delivers notifications
+  according to your alert settings when rules trigger.
+- **Usage and billing.** Some research requests use Fintel API credits. Claude can check
+  your balance and show links to Fintel account settings. Purchases, payments, and plan
+  changes are completed on Fintel's website.
+
 ## Sign in
 
 When Claude prompts you to connect, sign in to Fintel or create a free Fintel account, then
@@ -29,42 +52,12 @@ You can revoke access from
 Report workflows create a Markdown file or a Claude artifact when the client
 supports it. You can ask for a different format or a quick chat answer.
 
-## Interactive apps
+## Results in Claude
 
-Enable the Fintel connector in a Claude web or desktop conversation and try one of the prompts
-below. The MCP server must have inline apps enabled. If Claude asks to display the app, allow
-it. Choosing **Research in chat** or selecting a listing may place a draft in the composer or
-ask you to allow the message.
-
-| App | Try in Claude |
-| --- | --- |
-| Security picker | “Let me pick between the US and UK listings for Vodafone.” Choose a listing when the search is ambiguous and check the listing in the chat prompt. |
-| Price and volume chart | “Show daily AAPL price and volume for the past three months.” Change the range and inspect a trading day. |
-| Fintel Factor Analysis | “Show the AAPL spider chart.” Open the score table to check coverage and effective dates. |
-| Ownership and filings | “Show recent AAPL ownership activity and filings.” Load reported holders from the view. |
-| Financial statements | “Show quarterly AAPL cash flow for the last four reported quarters.” Compare the filed dates and line items. |
-| Borrow and short volume | “Show TSLA borrow rates and short volume for the last month.” Load the companion series in the view. |
-| Analyst target history | “Show the last twelve reported AAPL analyst price-target snapshots.” Inspect the target ranges and median where available. |
-| Stock Screening Workbench | “Show the five largest US common stocks above 100 billion US dollars by market cap in the interactive Workbench.” Edit and rerun the screen, then compare returned listings. |
-| Fintel Options Viewer | “Open the AAPL options chain in the Fintel Options Viewer.” Select an expiry, inspect calls and puts by strike, or hand two contracts to Claude for comparison. |
-| Fintel Market Radar | “Open Fintel Market Radar and show the leaderboard catalog.” Open a board, change its filters, and explore a listing. |
-
-The Options Viewer opens on the result you request. Try these in Claude:
-
-- “Show individual flagged AAPL options prints.” The view can filter the loaded prints and open
-  a contract when the latest chain confirms a unique match.
-- “Open the latest bearish Fintel Options Flow Score rankings.” Switch between bullish and bearish
-  and open a ticker's prints for the ranked US session.
-- “Show AAPL 0DTE options activity in the viewer.” Open the observed session summary, then request
-  five-minute flow and top strikes if your Fintel plan includes Options Flow.
-
-Positioning walls and gamma are under **Positioning and exposure**. Comparison and the
-approved tracking plan can open in chat on supported clients. Scheduled tracking requires a Claude client
-that supports scheduled tasks with the Fintel connector.
-
-The inline apps use the same OAuth connection and Fintel plan as the chat tools. Client
-support and permissions can affect whether the inline app appears. Use a bounded date range
-or a smaller screen if Claude returns a large result without displaying the app.
+Fintel returns text and structured financial data. Ask Claude to present the results
+as a table, summary, chart, or report. For example, ask for recent price and volume,
+a company’s Factor Analysis scores, a dated options chain, or the matches from a
+saved screen. Use a bounded date range or a smaller screen when the result is large.
 
 ## Support
 

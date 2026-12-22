@@ -32,9 +32,8 @@ Return a dated result with citations when available, its scope, material data ga
 one reason to investigate further. Use plain language for a first-time researcher and
 preserve the requested methodology for an experienced user. Treat results as research
 candidates and distinguish observations from assumptions. Label preview results and explain
-how much of the ranking is visible. Use Market Radar or Workbench
-when the returned interactive view helps the user explore the results. Continue with the
-structured results when Claude cannot display the view. If the connector needs
+how much of the ranking is visible. Use the structured leaderboard or Workbench results
+to explain the rankings or screen matches in chat. If the connector needs
 authorization, ask the user to connect Fintel and keep the research question for the next turn.
 
 ## Handle access and follow-up

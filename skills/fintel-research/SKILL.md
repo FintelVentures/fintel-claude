@@ -38,8 +38,8 @@ or sharing research with a team, follow the guidance in the Fintel research acti
 ## Factor Analysis
 
 For the stock-page radar chart, spider chart or factor profile, call `fintel_get_security_factor_profile`
-directly with the resolved country and local ticker. Use the inline chart when available.
-Otherwise show the ordered score table and the returned stock-page chart link. Preserve the
+directly with the resolved country and local ticker. Show the ordered score table and the
+returned stock-page chart link. Preserve the
 0–100 scale, unavailable axes and each factor's effective date. A missing Dividend score
 does not establish that the company pays no dividend. If the live catalog lacks the tool,
 report the coverage gap and link to the resolved stock-page chart when possible.

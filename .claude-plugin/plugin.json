@@ -1,7 +1,7 @@
 {
   "name": "fintel",
-  "version": "0.5.9",
-  "description": "Research global equities, funds, options, and macroeconomic data with Fintel. Explore prices, company financials, earnings, ownership, short interest, and market breadth. Build stock screens, create research reports, and use watchlists, alerts, notebooks, and team tools with 33 guided workflows.",
+  "version": "0.5.10",
+  "description": "Research markets with Fintel. Claude can also post or share with Fintel teams, join or leave teams, and edit or delete saved research and alerts.",
   "author": {
     "name": "Fintel",
     "url": "https://fintel.io"

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.10
+
+- Documented team posting and sharing, membership changes, saved-item deletion, and alert actions before installation.
+- Updated the plugin documentation to describe text and structured tool results in Claude.
+
 ## 0.5.9
 
 - Added a first-research workflow for new users and documented free account creation during setup.
