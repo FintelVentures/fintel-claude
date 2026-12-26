@@ -1,7 +1,7 @@
 # Financial statements, valuation and price evidence
 
 Use `fintel_get_security_financial_statement` for a resolved listing. Set `kind` to `income`,
-`balance` or `cash_flow` and specify the period. The default source is `capital_iq`. Set
+`balance` or `cash_flow` and specify the period. US statements prefer usable SEC filings. Check `meta.source` for normalized fallback data. Set
 `source` to `sec` for retained US filing evidence. Keep sources and filing providers separate. Leave
 withheld SEC metrics unavailable. The tool defaults to four period summaries. Set `include_evidence` to true with a
 small `limit` when the question requires per-metric filing and derivation receipts.

@@ -20,7 +20,7 @@ Example: “Are US:ABC’s reported profits translating into cash?”
 Write in the user’s language. Cite material observations with their source dates and clearly identify missing metadata.
 
 For latest retained US filing evidence, set `source` to `sec` on
-`fintel_get_security_financial_statement`; the default provider source can lag filings. SEC supports
+`fintel_get_security_financial_statement`. US defaults prefer SEC filings and may fall back to normalized data. SEC supports
 annual/quarterly statements and TTM additive income/cash_flow, with per-metric filing and revision
 evidence. Do not add balances, EPS or weighted shares, mix source cohorts, or fill withheld values
 from another source. Preserve fiscal periods, currencies and ratio units: margins are fractions,
