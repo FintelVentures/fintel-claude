@@ -1,5 +1,7 @@
 # Fintel plugin for Claude
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fintelventures-fintel-claude-99d3b297/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fintelventures-fintel-claude-99d3b297)
+
 Connect Claude to Fintel to research equities, funds, options and economic data. Compare
 companies, review earnings and ownership, assess short interest and options positioning, and
 build custom stock screens. With your approval, Claude can also save research to your private
