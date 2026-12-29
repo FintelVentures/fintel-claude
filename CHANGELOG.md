@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.14
+
+- Changed the display name to “Fintel Stock Research & Investing” while keeping the plugin ID `fintel`.
+
 ## 0.5.13
 
 - Updated directory descriptions and search keywords and added beginner questions to research skill descriptions.
