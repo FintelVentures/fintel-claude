@@ -5,6 +5,8 @@ companies, review earnings and ownership, assess short interest and options posi
 build custom stock screens. With your approval, Claude can also save research to your private
 notebook, manage watchlist entries, set up supported alerts or share research with a Fintel team.
 
+Search indexed SEC filings and exhibits across companies, compare disclosures and cite original SEC documents. Coverage is partial. Try “Compare the risk factors in Apple’s two latest available 10-Ks and cite both reports.”
+
 ## What the connector can do in your Fintel account
 
 Access follows your account and team permissions. Review proposed changes before approving them.

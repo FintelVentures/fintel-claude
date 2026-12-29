@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.12
+
+- Added cross-company SEC filing search, exhibit discovery and cited disclosure comparisons.
+
 ## 0.5.11
 
 - Disclosed each connector action that changes data, sends notifications, publishes to a team or changes access.
