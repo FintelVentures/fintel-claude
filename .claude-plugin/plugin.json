@@ -1,7 +1,7 @@
 {
   "name": "fintel",
-  "version": "0.5.11",
-  "description": "Research markets with Fintel. Manage saved research, alerts and team access, publish and notify teams, and contribute sourced figures to shared research.",
+  "version": "0.5.12",
+  "description": "Research markets and search indexed SEC filings across companies. Coverage is partial. Manage saved research, alerts and team access, publish and notify teams, and contribute sourced figures to shared research.",
   "author": {
     "name": "Fintel",
     "url": "https://fintel.io"

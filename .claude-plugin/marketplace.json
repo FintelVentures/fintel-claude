@@ -8,7 +8,7 @@
     {
       "name": "fintel",
       "source": "./",
-      "description": "Research global markets with 33 Fintel workflows. Create, edit, or delete saved research, watchlists, and alerts. Publish to teams, send notifications, change team membership, and contribute sourced figures to shared research."
+      "description": "Research global markets with 34 Fintel workflows, including SEC filing research with partial coverage. Create, edit, or delete saved research, watchlists, and alerts. Publish to teams, send notifications, change team membership, and contribute sourced figures to shared research."
     }
   ]
 }
