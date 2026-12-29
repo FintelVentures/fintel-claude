@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.11
+
+- Disclosed each connector action that changes data, sends notifications, publishes to a team or changes access.
+- Documented shared short-position contributions and the records permanently removed with a saved screen.
+
 ## 0.5.10
 
 - Documented team posting and sharing, membership changes, saved-item deletion, and alert actions before installation.

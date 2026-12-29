@@ -1,7 +1,7 @@
 {
   "name": "fintel",
-  "version": "0.5.10",
-  "description": "Research markets with Fintel. Claude can also post or share with Fintel teams, join or leave teams, and edit or delete saved research and alerts.",
+  "version": "0.5.11",
+  "description": "Research markets with Fintel. Manage saved research, alerts and team access, publish and notify teams, and contribute sourced figures to shared research.",
   "author": {
     "name": "Fintel",
     "url": "https://fintel.io"

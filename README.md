@@ -7,26 +7,60 @@ notebook, manage watchlist entries, set up supported alerts or share research wi
 
 ## What the connector can do in your Fintel account
 
-Before installing, review the actions Claude can take through the connected Fintel account.
-Access follows your account and team permissions. Ask Claude to show you a proposed change
-before approving it.
+Access follows your account and team permissions. Review proposed changes before approving them.
 
-- **Post and share.** Claude can start a Fintel team discussion, post a reply under your
-  account, share a document with a team, and create a watchlist visible to that team.
-  Team members with access can see what you post or share.
-- **Change team membership.** Claude can join or leave a Fintel team on your behalf.
-  Joining or leaving changes your access to that team's shared content.
-- **Save, update, and delete.** Claude can create, edit, and delete personal watchlists,
-  saved screens, private notebook entries, investment theses, and research monitors.
-  It can also add or remove stocks from a watchlist. Deleting a thesis removes its saved
-  versions. Deleting a monitor removes its stored captures and comparison history.
-  Claude can also run a saved monitor and store a new capture.
-- **Manage alerts.** Claude can create or delete a supported alert rule and subscribe
-  or unsubscribe your account from supported alerts. Fintel delivers notifications
-  according to your alert settings when rules trigger.
-- **Usage and billing.** Some research requests use Fintel API credits. Claude can check
-  your balance and show links to Fintel account settings. Purchases, payments, and plan
-  changes are completed on Fintel's website.
+Claude can create, rename or edit watchlists, add or remove stocks, and permanently delete lists and their items. Edits to shared lists can appear in team activity. Listing watchlists or loading account context can initialize a missing Follow List from existing follows.
+
+Claude can save, replace or delete private notebook entries and create, revise or permanently delete private investment theses and their versions and evidence. It can save, update or permanently delete a screen, including its strategy results, performance history, backtests, linked monitors and captures. It can create or update private monitors, run them to store captures and comparisons, or delete them and their history.
+
+Claude can create private alert rules, subscribe or unsubscribe, and delete rules. Deleting a custom alert definition also deletes its subscription and delivered messages. Fintel sends notifications according to alert settings.
+
+Claude can join public teams or leave teams, changing your access and posting membership activity. It can publish team watchlists, documents, topics and replies. Documents, topics and replies can send notifications to eligible members.
+
+Claude can save public short-interest or float figures, dates, source URLs and excerpts to Fintel's shared research database. Authorized Fintel researchers can retrieve these unverified observations. When enabled, the Market Radar widget sends interaction events to Fintel's usage log.
+
+Some requests consume API credits. The connector makes no purchases, moves no money, places no trades and changes no plans.
+
+### Tools that change data, send information or change access
+
+Ordinary request logging and API credit accounting apply across the catalog. The Market Radar event is listed because logging the interaction is its explicit action.
+
+| Tool | What it changes or sends | Who can see the result | Can it be reversed? |
+| --- | --- | --- | --- |
+| `fintel.get_account_context` | Reads account context and may create a missing Follow List and populate it from existing follows. | Account owner. | Items can be edited. The default list cannot be deleted through the connector. |
+| `fintel.list_stock_lists` | Lists personal watchlists and may initialize the same Follow List. | Account owner. | Items can be edited. The default list cannot be deleted through the connector. |
+| `fintel.record_short_position_observations` | Saves sourced short-interest or float figures, dates, source URLs and excerpts as unverified evidence in Fintel's shared research database. | Fintel users with access to the observations tool. | The connector offers no withdrawal. |
+| `fintel.create_stock_list` | Creates a personal watchlist and optional initial items. | Account owner. | The owner can delete it. |
+| `fintel.update_stock_list` | Replaces a watchlist name and updates the description if provided. Activity is recorded for shared lists. | Account owner or authorized team members. | Prior values can be entered again. Activity remains. |
+| `fintel.patch_stock_list` | Updates supplied watchlist fields (name or description). Activity is recorded for shared lists. | Account owner or authorized team members. | Prior values can be entered again. Activity remains. |
+| `fintel.delete_stock_list` | Permanently deletes a watchlist and its items. Records team activity for shared lists. | Account owner or authorized team members. | No. A recreated list has a new identity. |
+| `fintel.add_stock_list_item` | Adds a listing to an authorized watchlist and records team activity when shared. | Account owner or authorized team members. | The item can be removed. Activity remains. |
+| `fintel.delete_stock_list_item` | Deletes a watchlist item and its saved details, can unfollow a security, and records team activity when shared. | Account owner or authorized team members. | The listing can be added again. Its old item and activity are not restored. |
+| `fintel.create_notebook_document` | Saves a private notebook entry. | Account owner. | The owner can delete it. |
+| `fintel.update_notebook_document` | Replaces a private entry's title and content. | Account owner. | Prior content can be restored from a separate copy. |
+| `fintel.delete_notebook_document` | Permanently deletes a private notebook entry. | Account owner. | No. |
+| `fintel.create_alert_definition` | Creates a private custom alert and optionally enables a subscription that can deliver notifications. Dry run previews only. | Account owner and their configured notification destinations. | The owner can unsubscribe or delete it. Delivered notifications cannot be recalled. |
+| `fintel.delete_alert_definition` | Permanently deletes an owned custom alert definition, its subscription and its delivered message records. | Account owner. | No. |
+| `fintel.create_alert_subscription` | Creates or reactivates a subscription to an available alert, allowing Fintel to deliver notifications. | Account owner and their configured notification destinations. | The owner can unsubscribe. Delivered notifications cannot be recalled. |
+| `fintel.update_alert_subscription` | Enables or disables an existing subscription and future notifications. | Account owner and their configured notification destinations. | The owner can change the status back. Delivered notifications cannot be recalled. |
+| `fintel.delete_alert` | Permanently deletes an owned alert rule. | Account owner. | No. A rule can be recreated separately. |
+| `fintel.join_team` | Joins a public team, grants member access and posts a join entry in team activity. | Account owner and people who can see team membership or activity. | The member can leave. The activity remains. |
+| `fintel.leave_team` | Deletes membership, removes membership-based access and posts a departure in team activity. | Account owner and people who can see team membership or activity. | Eligible public teams can be rejoined. Restricted access requires team approval. The activity remains. |
+| `fintel.add_team_stock_list` | Publishes a team-owned watchlist and optional initial items. | People with access to the team's watchlists. | A user with write access can delete the list. |
+| `fintel.add_team_document` | Publishes a document to the team notebook and sends notifications to eligible recipients. | People with notebook access and eligible notification recipients. | The connector offers no team document undo. Sent notifications cannot be recalled. |
+| `fintel.add_team_topic` | Posts a discussion under the user's name and can notify mentioned users and eligible team recipients. | People with discussion access, subject to moderation, and eligible notification recipients. | The connector offers no topic undo. Sent notifications cannot be recalled. |
+| `fintel.create_team_topic_comment` | Posts a reply under the user's name and can notify mentioned users and eligible team recipients. | People with discussion access, subject to moderation, and eligible notification recipients. | The connector offers no reply undo. Sent notifications cannot be recalled. |
+| `fintel.create_screen` | Saves a private Workbench screen definition. | Account owner. | The owner can delete it. |
+| `fintel.update_screen` | Replaces the name and rules of a private screen and optionally changes its summary. | Account owner. | Prior values can be entered again. |
+| `fintel.delete_screen` | Permanently deletes an owned screen, strategy results, performance history, backtests, linked monitors and captures. Dry run previews only. | Account owner. | No. |
+| `fintel.create_research_thesis` | Saves a private thesis and its first immutable version. | Account owner. | The owner can delete the thesis and all versions. |
+| `fintel.revise_research_thesis` | Appends an immutable snapshot and makes it current. Prior snapshots are preserved. | Account owner. | Prior content can be saved as a new version. Existing versions remain. |
+| `fintel.delete_research_thesis` | Permanently deletes the thesis, all versions and evidence. Minimal retry fingerprints remain. | Account owner. | No. |
+| `fintel.create_research_monitor` | Saves a private monitor tied to an owned screen. | Account owner. | The owner can delete it. |
+| `fintel.update_research_monitor` | Saves revised monitor settings, changes the current version and starts a new comparison baseline. | Account owner. | Prior settings can be saved as a new version. |
+| `fintel.delete_research_monitor` | Permanently deletes a private monitor, versions, captures and comparison history. Dry run previews only. | Account owner. | No. |
+| `fintel.evaluate_research_monitor` | Runs a saved screen and stores a private capture and comparison. | Account owner. | The connector offers no individual capture deletion. Deleting the monitor removes its history. |
+| `fintel.market_radar_event` | Sends a fixed widget interaction event to Fintel's usage log when the widget is enabled. | Fintel operators with access to usage logs. | The connector offers no deletion. |
 
 ## Sign in
 
