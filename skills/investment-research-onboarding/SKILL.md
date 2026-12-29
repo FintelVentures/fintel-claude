@@ -1,6 +1,6 @@
 ---
 name: investment-research-onboarding
-description: Help users get started with Fintel, demonstrate what it can do with a live research example, or explore investment ideas when the user has yet to choose an approach. Route defined tasks and existing research directly to the relevant Fintel skill.
+description: Answer “How do I start researching a stock?” or “What can Fintel do?” with a live example in plain language. Help beginners explore investment ideas without giving personal financial advice. Route specific tasks and existing research to the relevant Fintel skill.
 ---
 
 # Investment research onboarding

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.13
+
+- Updated directory descriptions and search keywords and added beginner questions to research skill descriptions.
+
 ## 0.5.12
 
 - Added cross-company SEC filing search, exhibit discovery and cited disclosure comparisons.

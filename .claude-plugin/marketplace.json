@@ -8,7 +8,7 @@
     {
       "name": "fintel",
       "source": "./",
-      "description": "Research global markets with 34 Fintel workflows, including SEC filing research with partial coverage. Create, edit, or delete saved research, watchlists, and alerts. Publish to teams, send notifications, change team membership, and contribute sourced figures to shared research."
+      "description": "Stock research and investing help for beginners and experienced investors. Look up a stock's earnings, valuation, dividends, short interest and short squeeze risk, insider trades, institutional ownership and options activity, see what big investors reported buying, and track your watchlist."
     }
   ]
 }

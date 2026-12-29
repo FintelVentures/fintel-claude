@@ -1,6 +1,6 @@
 ---
 name: fintel-company-briefing
-description: Create a dated company tear sheet covering business, valuation, growth, financial strength, ownership and upcoming events. Use for a company overview with research context.
+description: For questions like “Should I buy this stock?” or “What should I know about this company?”, provide a dated overview of the business, valuation, growth, financial strength, ownership and upcoming events. Help the user weigh the evidence without making a personal buy or sell recommendation.
 ---
 
 # Company briefing

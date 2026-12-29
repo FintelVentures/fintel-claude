@@ -1,6 +1,6 @@
 ---
 name: fintel-stock-discovery
-description: Find research candidates from Fintel leaderboards and rankings, including short interest, squeeze candidates, options-flow leaders, yield leaders and market movers. Use for ranked shortlists; use screen-builder to design and execute custom screens and specialist assessments to investigate one returned stock.
+description: Answer “Which stocks should I research?” or “Which stocks have high short interest?” with ranked Fintel shortlists for short interest, squeeze candidates, options flow, dividend yield or market movers. Offer research ideas without buy recommendations. Use screen-builder for custom screens and specialist assessments for individual stocks.
 ---
 
 # Stock discovery

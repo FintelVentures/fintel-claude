@@ -1,7 +1,7 @@
 {
   "name": "fintel",
-  "version": "0.5.12",
-  "description": "Research markets and search indexed SEC filings across companies. Coverage is partial. Manage saved research, alerts and team access, publish and notify teams, and contribute sourced figures to shared research.",
+  "version": "0.5.13",
+  "description": "Stock research and investing help for beginners and experienced investors. Look up a stock's earnings, valuation, dividends, short interest and short squeeze risk, insider trades, institutional ownership and options activity, see what big investors reported buying, and track your watchlist.",
   "author": {
     "name": "Fintel",
     "url": "https://fintel.io"
@@ -14,7 +14,17 @@
     "stocks",
     "investing",
     "market-data",
-    "fintel"
+    "fintel",
+    "beginner investing",
+    "stock research",
+    "short interest",
+    "short squeeze",
+    "insider trading",
+    "institutional ownership",
+    "options flow",
+    "earnings",
+    "dividends",
+    "SEC filings"
   ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/FintelVentures/fintel-claude#readme",
