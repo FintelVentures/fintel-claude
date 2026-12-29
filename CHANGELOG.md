@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.15
+
+- Shortened the plugin display name to “Fintel Stock Research”.
+
 ## 0.5.14
 
 - Changed the display name to “Fintel Stock Research & Investing” while keeping the plugin ID `fintel`.

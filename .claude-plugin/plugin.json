@@ -1,7 +1,7 @@
 {
   "name": "fintel",
-  "displayName": "Fintel Stock Research & Investing",
-  "version": "0.5.14",
+  "displayName": "Fintel Stock Research",
+  "version": "0.5.15",
   "description": "Stock research and investing help for beginners and experienced investors. Look up a stock's earnings, valuation, dividends, short interest and short squeeze risk, insider trades, institutional ownership and options activity, see what big investors reported buying, and track your watchlist.",
   "author": {
     "name": "Fintel",
