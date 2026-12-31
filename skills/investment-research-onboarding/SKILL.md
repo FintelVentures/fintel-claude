@@ -52,3 +52,9 @@ Report a new schedule only after confirmation from Claude.
 
 Use the [evaluation cases](references/evaluation-cases.md) to check routing, access, and
 persistence in Claude.
+
+## Optional US options activity
+
+When the user wants to explore US options, use `fintel_get_market_options_activity` for a market screen of volume above open interest or `fintel_get_security_options_activity` for a specific listing’s historical volume percentile. Use the options positioning workflow for deeper analysis. Skip these calls for unrelated onboarding.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction.

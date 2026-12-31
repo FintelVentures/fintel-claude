@@ -13,7 +13,6 @@ Present Fintel leaderboards and rankings as research shortlists, not recommendat
    `fintel_get_short_interest_leaderboard` for reported short-interest rankings and
    `fintel_get_short_squeeze_leaderboard` for squeeze-score candidates. Preserve short-interest
    settlement dates and the board's numerator, denominator and units.
-   For options-flow scores use `fintel_get_options_flow_leaderboard` with the requested bullish
    or bearish direction. Report its completed session, model version, staleness and publication
    floor status. For other boards, use `fintel_list_leaderboards` or `fintel_list_rankings`,
    then choose the matching board or `fintel_get_leaderboard`.
@@ -34,6 +33,12 @@ Present Fintel leaderboards and rankings as research shortlists, not recommendat
 
 If the user wants private picks tailored to them, first confirm their goals and constraints
 (horizon, risk tolerance, sectors to avoid) before narrowing the list.
+
+## Optional US options activity
+
+For an options activity search, use `fintel_get_market_options_activity` to screen US listings for daily volume above reported open interest. Follow up on shortlisted names with `fintel_get_security_options_activity` for the same session. Keep the screen ratio separate from historical volume percentiles. Disclose truncation and avoid extrapolating to the full market.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
 
 ## Conventions (all Fintel skills)
 

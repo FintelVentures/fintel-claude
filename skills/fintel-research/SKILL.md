@@ -9,6 +9,8 @@ Use this workflow for focused lookups. For a full assessment, use the closest sp
 skill. For account writes such as saving a report, setting an alert, editing watchlist membership
 or sharing research with a team, follow the guidance in the Fintel research actions skill.
 
+For Cboe end-of-day options positioning, use `fintel-options-positioning-review`.
+
 ## Workflow
 
 1. For macroeconomic series, begin with `fintel_list_macro_series`, inspect metadata and coverage
@@ -56,7 +58,6 @@ report the coverage gap and link to the resolved stock-page chart when possible.
 - Dividends and earnings: `fintel_get_security_dividends`, `fintel_get_security_earnings`, `fintel_get_security_dividend_calendar`, `fintel_get_security_earnings_calendar`, `fintel_get_security_earnings_surprises`, `fintel_get_security_earnings_price_drift`.
 - Analyst views: `fintel_get_security_analyst_ratings`, `fintel_get_security_price_targets`, `fintel_get_security_forecast`, `fintel_get_security_analyst_estimates`. Use `fintel_get_security_analyst_estimate_revisions` for retained same-target receipts over time. Distinguish receipt dates from provider publication times and explain gaps in coverage.
 - Financial statements and calculations: `fintel_get_security_financial_statement` (balance, income, cash_flow) and `fintel_calculate_research_scenario` (cash_runway, reverse_valuation, earnings_quality, discounted_cash_flow). For US filing evidence, request SEC statements using the selection described in the financial and price evidence reference. When exposed, `fintel_get_sec_financial_facts` reads unmapped observations by returned CIK. See [financial and price evidence](references/financial-and-price-evidence.md) before combining statements, ratios, valuation or prices. Match financial periods, currency, and scale. Normalize capex to positive spending for scenario-calculator inputs, and omit unknown inputs rather than guessing zeros.
-- Options: `fintel_get_security_options_flow_sentiment`, `fintel_get_security_options_sentiment_by_expiration`, `fintel_get_security_implied_volatility`, `fintel_get_security_gamma_exposure`. Preserve session, quote, and expiration dates and model assumptions.
 - Biotech: `fintel_get_security_biotech_catalysts`, then `fintel_get_biotech_catalyst` using a returned published ID for detail. Empty coverage is not an invented pipeline.
 - Peers: `fintel_get_security_peers`, `fintel_get_security_peer_analysis` for the curated set and comparison provenance.
 - Rankings: `fintel_get_security_rankings`, `fintel_list_leaderboards`, `fintel_get_leaderboard`.
@@ -66,6 +67,12 @@ report the coverage gap and link to the resolved stock-page chart when possible.
 - The user's account and lists: `fintel_get_account`, `fintel_list_stock_lists`, `fintel_get_stock_list`, `fintel_list_stock_list_items`. Restrict private reads to account-related requests.
 
 Filing-based data lags the period end. Keep report periods separate from filing and retrieval dates. Top-N excerpts cannot establish absent holdings or whole-portfolio overlap. Numeric values returned as normalized dollars do not need an additional historical thousands conversion.
+
+## Optional US options activity
+
+For a US security brief that covers positioning, supplement the selected brief sections with `fintel_get_security_options_activity`. Reuse that result in the full company briefing. For a market scan use `fintel_get_market_options_activity` to find volume above reported open interest, then check only relevant names against their own histories with `fintel_get_security_options_activity`.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
 
 ## Conventions (all Fintel skills)
 

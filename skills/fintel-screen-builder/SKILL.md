@@ -63,6 +63,12 @@ Preserve validation currency/unit diagnostics, not just syntax success. Do not c
 monetary metrics or interpret fraction/whole-percent units from a name alone. Historical FX must
 use the returned dated evidence, not today's rate.
 
+## Optional US options activity
+
+For a US daily volume-above-open-interest request, offer `fintel_get_market_options_activity` as a standalone activity screen. Check shortlisted listings with `fintel_get_security_options_activity` for historical percentiles. Do not invent screener fields or promise a saved screen for these outputs.
+
+Use available tools only. Cite the actual Cboe session. Daily volume cannot establish trade direction. Only cite subsequent open interest for matched contracts within the research cutoff. Flag partial coverage and preserve missing values.
+
 ## Recurring research
 
 When the user asks to track a screen over time, follow the Fintel recurring research skill guidance. Carry forward the saved screen ID or the exact program from the conversation. For an unsaved draft, explain that monitoring requires a saved screen. Preview the setup and obtain approval for each action as described in the recurring investment research skill. For a one-off query, return the requested results and suggest saving only when reuse would be useful.

@@ -1,7 +1,7 @@
 # Fintel plugin for Claude
 
-Connect Claude to Fintel to research equities, funds, options and economic data. Compare
-companies, review earnings and ownership, assess short interest and options positioning, and
+Connect Claude to Fintel to research equities, funds and economic data. Compare
+companies, review earnings and ownership, assess short interest, and
 build custom stock screens. With your approval, Claude can also save research to your private
 notebook, manage watchlist entries, set up supported alerts or share research with a Fintel team.
 
@@ -82,7 +82,6 @@ You can revoke access from
 | “Give me a weekly digest of my Fintel Tech watchlist.” | A private report of dated changes and coverage by listing. [Watchlist briefing](skills/fintel-watchlist-briefing/SKILL.md) |
 | “Find the five largest US common stocks above 100 billion US dollars by market cap.” | Review and refine matches in chat. Say “Save this as Large US Companies” to keep the rules, or “Track this weekly” to preview a recurring monitor setup. [Screen builder](skills/fintel-screen-builder/SKILL.md) |
 | “Monitor my saved Workbench screen Weekly Liquidity each week.” | In Cowork, review the monitor setup and approve each action before scheduling a brief on entries, exits and material moves. Fintel resolves the saved screen and monitor through MCP. [Recurring research](skills/fintel-recurring-research/SKILL.md) |
-| “Show me the leading bullish options-flow names, then check the top name's positioning by expiry.” | A completed-session ranking and an expiry-level review. [Options positioning](skills/fintel-options-positioning-review/SKILL.md) |
 | “Save the finished thesis in my private notebook and show me which Fintel alert could track its next catalyst.” | A preview of the notebook entry and the matching alert, if available. [Research actions](skills/fintel-research-actions/SKILL.md) |
 
 Report workflows create a Markdown file or a Claude artifact when the client
@@ -92,7 +91,7 @@ supports it. You can ask for a different format or a quick chat answer.
 
 Fintel returns text and structured financial data. Ask Claude to present the results
 as a table, summary, chart, or report. For example, ask for recent price and volume,
-a company’s Factor Analysis scores, a dated options chain, or the matches from a
+a company’s Factor Analysis scores or the matches from a
 saved screen. Use a bounded date range or a smaller screen when the result is large.
 
 ## Support
