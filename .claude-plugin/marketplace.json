@@ -8,7 +8,7 @@
     {
       "name": "fintel",
       "source": "./",
-      "description": "Stock research and investing help in plain English, for beginners and experienced investors. Screen stocks, compare companies, and review earnings, dividends, valuation, analyst ratings, price targets and estimate revisions. Search SEC filings, track insider trades and institutional ownership (13F), and review ETF holdings and end-of-day options data. Follow watchlists, market trends, short interest and short squeeze risk."
+      "description": "Stock research and investing help in plain English, for beginners and experienced investors. Screen stocks, compare companies, and review earnings, dividends, valuation, analyst ratings, price targets and estimate revisions. Search SEC filings, track insider trades and institutional ownership (13F), and review ETF holdings and end-of-day options data. Follow watchlists, market trends, short interest and short squeeze risk. Research published biotech catalysts, including trial readout timing, endpoints and what would count as a successful result."
     }
   ]
 }
