@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.17
+
+- Added analyst estimate-revision tools to stock discovery, analyst expectations, watchlist briefings and watchlist triage.
+- Updated the directory and skill descriptions and clarified the README introduction for beginners and experienced investors.
+
 ## 0.5.16
 
 - Updated the Claude directory listing to highlight stock screening, company comparisons, analyst ratings and price targets, 13F ownership, ETF holdings, and end-of-day options analysis.

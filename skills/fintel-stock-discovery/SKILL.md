@@ -1,6 +1,6 @@
 ---
 name: fintel-stock-discovery
-description: Answer “Which stocks should I research?” or “Which stocks have high short interest?” with ranked Fintel shortlists for short interest, squeeze candidates, options activity, dividend yield or market movers. Offer research ideas without buy recommendations. Use screen-builder for custom screens and specialist assessments for individual stocks.
+description: Answer “Which stocks should I research?” or “What are good dividend stocks to look at?” with ranked Fintel shortlists for dividends, market movers, estimate revisions, options activity, short interest or squeeze candidates. Offer research ideas without buy recommendations. Use screen-builder for custom screens and specialist assessments for individual stocks.
 ---
 
 # Stock discovery
@@ -13,7 +13,7 @@ Present Fintel leaderboards and rankings as research shortlists, not recommendat
    `fintel_get_short_interest_leaderboard` for reported short-interest rankings and
    `fintel_get_short_squeeze_leaderboard` for squeeze-score candidates. Preserve short-interest
    settlement dates and the board's numerator, denominator and units.
-   For options activity, follow the US options activity workflow below.
+   For options activity or estimate revisions, follow the dedicated workflows below.
    For other boards, use `fintel_list_leaderboards` or `fintel_list_rankings`,
    then choose the matching board or `fintel_get_leaderboard`.
 2. Check the selected board's catalog entry for supported filters before requesting a shortlist.
@@ -57,13 +57,22 @@ Use available tools only. Cite the actual Cboe session. Daily volume cannot esta
   explicit confirmation first. Read-only lookups need none.
 - This is research support, not personalized investment advice.
 
+## Estimate revisions
+
+For a market-wide estimate-revision shortlist, use `fintel_get_estimate_revision_rankings` for
+the covered universe of current US common stocks and ADRs. Set `metric` to `eps` or `revenue`,
+`frequency` to `annual` or `quarterly`, `window_days` to 7, 30 or 90, and `direction` to
+`up` or `down`. Report the selected window, fiscal targets, receipt dates and coverage
+exclusions. Changes compare two retained consensus observations for the same fiscal target.
+
 For an estimate-revision shortlist across a supplied set of listings, resolve the listings and
 use `fintel_get_securities_changes` with the `estimate_revisions` family and date window.
 Batch listings within the tool's limit and keep the same window across batches. Follow
 `next_args` in the response's `meta` section before ranking. Filter the returned EPS or revenue changes to the requested
 fiscal target and frequency, and require a positive baseline for percentage rankings. Report
-the examined universe and missing baselines. For a market-wide revision ranking, explain the
-available coverage and ask which bounded set the user wants to compare.
+the examined universe and missing baselines.
+
+## Sector universes
 
 For sector universes discover `fintel_list_sectors` / `fintel_search_classifications`, then use the
 returned level/path with `fintel_list_classification_securities`. Taxonomy child counts are not

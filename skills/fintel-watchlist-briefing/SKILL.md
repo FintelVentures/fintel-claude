@@ -18,8 +18,13 @@ Provide research support only. Do not provide personalized investment advice.
    resolve each with `fintel_search_securities` and use `fintel_get_securities_changes`
    or `fintel_get_security_changes` for retained events. Use compatible per-security ownership
    and insider reads as needed. Current membership is not a historical snapshot.
-3. Add upcoming earnings or dividends when requested. For an explicit estimate comparison,
-   pass the resolved list members to `fintel_get_securities_changes` with the
+3. Add upcoming earnings or dividends when requested. To rank recent estimate revisions across
+   an owned watchlist, use `fintel_get_watchlist_estimate_revision_rankings` with its
+   `watchlist_id`, one `metric` (`eps` or `revenue`), one `frequency` (`annual` or
+   `quarterly`), `window_days` (7, 30 or 90) and `direction` (`up` or `down`).
+   Report the fiscal targets, receipt dates and coverage exclusions for current US members.
+   For supplied or team tickers, or a custom fiscal target or date window, pass the resolved
+   listings to `fintel_get_securities_changes` with the
    `estimate_revisions` family. Batch within the tool's listing limit using the same date window
    and follow `next_args` in the response's `meta` section. Match returned records to the requested fiscal targets.
    Require paired receipts and surface missing endpoints. Keep personal list membership within

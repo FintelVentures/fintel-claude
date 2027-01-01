@@ -1,6 +1,6 @@
 ---
 name: fintel-options-positioning-review
-description: Review Cboe end-of-day option chains, volume, open interest, implied volatility, and modeled exposure for a US listing or the retained market population.
+description: Answer “What is the options market showing for this stock?” using end-of-day volume, open interest, put/call ratios, implied volatility and modeled gamma exposure. Use for US stocks and market-wide options context. It cannot show live trades or who is trading.
 ---
 
 # Options positioning review

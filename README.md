@@ -1,5 +1,7 @@
 # Fintel plugin for Claude
 
+The Fintel plugin for Claude is for beginners and experienced investors.
+
 Use Fintel in Claude to screen stocks, compare companies and review financial statements,
 earnings, dividends and valuation. See how analysts rate a stock, compare their price
 targets and check how their earnings and revenue estimates have changed.
@@ -19,7 +21,7 @@ Search indexed SEC filings and exhibits across companies, compare disclosures an
 
 | Ask Claude | What you get |
 | --- | --- |
-| “I’m new to Fintel. Help me find US dividend stocks to research over the next year.” | A dated shortlist, an explanation of the ranking or screen, and a follow-up based on the results. [Investment research onboarding](skills/investment-research-onboarding/SKILL.md) |
+| “I'm new to investing. Help me find US dividend stocks to research over the next year.” | A dated shortlist, an explanation of the ranking or screen, and a follow-up based on the results. [Investment research onboarding](skills/investment-research-onboarding/SKILL.md) |
 | “Make a one-page company briefing for MSFT with valuation, growth and the next catalyst.” | A dated tear sheet with sources and coverage notes. [Company briefing](skills/fintel-company-briefing/SKILL.md) |
 | “What do analysts expect for MSFT? Compare ratings, price targets and changes to next fiscal year’s earnings estimates.” | A dated view of consensus, where analysts disagree, and any gaps in the estimate history. [Analyst expectations](skills/fintel-analyst-expectations-review/SKILL.md) |
 | “Review options positioning for NVDA: put/call volume, open interest changes and implied volatility by expiry.” | A dated, end-of-day review with coverage notes. [Options positioning](skills/fintel-options-positioning-review/SKILL.md) |

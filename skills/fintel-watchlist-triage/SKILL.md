@@ -12,6 +12,12 @@ Requires the user's signed-in Fintel account.
 2. Apply the same evidence funnel to every security using the account's live tool catalog.
    When exposed, use `fintel_get_stock_list_filings`, `fintel_get_stock_list_insiders` and
    `fintel_get_stock_list_owners`. Report any unavailable evidence before assigning priorities.
+   When estimate revisions matter, use `fintel_get_watchlist_estimate_revision_rankings`
+   with the owned `watchlist_id` and a single `metric` (`eps` or `revenue`),
+   `frequency` (`annual` or `quarterly`), `window_days` (7, 30 or 90) and
+   `direction` (`up` or `down`). Include the fiscal target and receipt dates when citing
+   a ranked change. The ranking covers current US members with comparable receipts.
+   Keep excluded names and missing baselines unassessed for estimate revisions.
 3. Classify each item as **investigate now**, **monitor** or **no material change**, with the
    reason and the evidence date. Reserve **no material change** for examined evidence. Mark
    items with insufficient evidence as unassessed.

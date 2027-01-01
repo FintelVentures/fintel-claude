@@ -12,6 +12,13 @@ Resolve the listing with `fintel_search_securities`, then retrieve `fintel_get_s
 Explain consensus, target dispersion, rating distributions, forecast growth, analyst coverage, contradictory evidence and limitations. Preserve the source listing when secondary listings resolve to a primary listing. Distinguish forecast fiscal period, rating period, target record/update date and retained estimate receipt date; missing snapshot evidence remains unknown. Preserve fiscal/calendar reconciliation and quarantine statuses rather than inferring issuer period ends from provider dates.
 
 Treat targets as analyst opinions. Preserve unknown target horizons, currency and counts.
+For recent revision signals on a resolved US common stock or ADR, call
+`fintel_get_security_estimate_revision_signals` with `country` set to `US`, the exact
+`symbol`, and the requested `metric` (`eps` or `revenue`) and `frequency`
+(`annual` or `quarterly`). The tool returns 7-, 30- and 90-day comparisons for the
+selected forward fiscal target. Keep missing baselines visible and label the fiscal target
+and receipt dates. For another target or a custom date window, use retained receipt history.
+
 Use `fintel_get_security_analyst_estimate_revisions` to compare retained consensus receipts for
 the same metric, fiscal target, frequency, currency and accounting basis. For a requested date
 window, verify and date both usable endpoints or report the missing baseline. Receipt dates mark
