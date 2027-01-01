@@ -4,8 +4,8 @@ Use Fintel in Claude to screen stocks, compare companies and review financial st
 earnings, dividends and valuation. See how analysts rate a stock, compare their price
 targets and check how their earnings and revenue estimates have changed.
 
-Track insider disclosures and institutional ownership reported on Form 13F, or look
-inside an ETF using its disclosed holdings. Review U.S. end-of-day options volume, open
+See insider trade disclosures, institutional holdings reported on Form 13F, and
+ETF holdings from regulatory filings. Review U.S. end-of-day options volume, open
 interest, implied volatility, put/call ratios and modeled gamma exposure. Follow watchlist
 changes, upcoming company events, market breadth and economic data, or check short interest
 and squeeze risk.

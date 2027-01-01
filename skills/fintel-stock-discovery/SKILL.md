@@ -13,6 +13,7 @@ Present Fintel leaderboards and rankings as research shortlists, not recommendat
    `fintel_get_short_interest_leaderboard` for reported short-interest rankings and
    `fintel_get_short_squeeze_leaderboard` for squeeze-score candidates. Preserve short-interest
    settlement dates and the board's numerator, denominator and units.
+   For options activity, follow the US options activity workflow below.
    For other boards, use `fintel_list_leaderboards` or `fintel_list_rankings`,
    then choose the matching board or `fintel_get_leaderboard`.
 2. Check the selected board's catalog entry for supported filters before requesting a shortlist.
