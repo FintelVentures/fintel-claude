@@ -34,7 +34,12 @@
     "price targets",
     "analyst estimates",
     "ETF holdings",
-    "stock valuation"
+    "stock valuation",
+    "earnings estimates",
+    "financial statements",
+    "earnings calendar",
+    "stock comparison",
+    "watchlist"
   ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/FintelVentures/fintel-claude#readme",
