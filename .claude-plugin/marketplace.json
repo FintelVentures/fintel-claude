@@ -7,7 +7,6 @@
   "plugins": [
     {
       "name": "fintel",
-      "displayName": "Fintel",
       "source": "./",
       "description": "Stock research in plain English. Screen stocks, compare companies, and review earnings, dividends, valuation, analyst ratings, price targets and estimate revisions. Search SEC filings, track insider trades and 13F ownership, and review disclosed ETF holdings and end-of-day options data. Follow watchlists, market trends, short interest and squeeze risk."
     }
