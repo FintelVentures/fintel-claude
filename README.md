@@ -1,11 +1,45 @@
 # Fintel plugin for Claude
 
-Connect Claude to Fintel to research equities, funds and economic data. Compare
-companies, review earnings and ownership, assess short interest, and
-build custom stock screens. With your approval, Claude can also save research to your private
+Use Fintel in Claude to screen stocks, compare companies and review financial statements,
+earnings, dividends and valuation. See how analysts rate a stock, compare their price
+targets and check how their earnings and revenue estimates have changed.
+
+Track insider disclosures and institutional ownership reported on Form 13F, or look
+inside an ETF using its disclosed holdings. Review U.S. end-of-day options volume, open
+interest, implied volatility, put/call ratios and modeled gamma exposure. Follow watchlist
+changes, upcoming company events, market breadth and economic data, or check short interest
+and squeeze risk.
+
+With your approval, Claude can also save research to your private
 notebook, manage watchlist entries, set up supported alerts or share research with a Fintel team.
 
 Search indexed SEC filings and exhibits across companies, compare disclosures and cite original SEC documents. Coverage is partial. Try “Compare the risk factors in Apple’s two latest available 10-Ks and cite both reports.”
+
+## Try it
+
+| Ask Claude | What you get |
+| --- | --- |
+| “I’m new to Fintel. Help me find US dividend stocks to research over the next year.” | A dated shortlist, an explanation of the ranking or screen, and a follow-up based on the results. [Investment research onboarding](skills/investment-research-onboarding/SKILL.md) |
+| “Make a one-page company briefing for MSFT with valuation, growth and the next catalyst.” | A dated tear sheet with sources and coverage notes. [Company briefing](skills/fintel-company-briefing/SKILL.md) |
+| “What do analysts expect for MSFT? Compare ratings, price targets and changes to next fiscal year’s earnings estimates.” | A dated view of consensus, where analysts disagree, and any gaps in the estimate history. [Analyst expectations](skills/fintel-analyst-expectations-review/SKILL.md) |
+| “Review options positioning for NVDA: put/call volume, open interest changes and implied volatility by expiry.” | A dated, end-of-day review with coverage notes. [Options positioning](skills/fintel-options-positioning-review/SKILL.md) |
+| “What does VTI hold, and how concentrated is it?” | Top disclosed holdings and allocations with the reporting date and coverage limits. [Fund holdings](skills/fintel-fund-holdings-review/SKILL.md) |
+| “Make an AAPL earnings preview I can share with my team.” | A report with calendar status, consensus, prior reactions and questions for the call. [Earnings preview](skills/fintel-earnings-preview/SKILL.md) |
+| “Give me a weekly digest of my Fintel Tech watchlist.” | A private report of dated changes and coverage by listing. [Watchlist briefing](skills/fintel-watchlist-briefing/SKILL.md) |
+| “Find the five largest US common stocks above 100 billion US dollars by market cap.” | Review and refine matches in chat. Say “Save this as Large US Companies” to keep the rules, or “Track this weekly” to preview a recurring monitor setup. [Screen builder](skills/fintel-screen-builder/SKILL.md) |
+| “Monitor my saved Workbench screen Weekly Liquidity each week.” | In Cowork, review the monitor setup and approve each action before scheduling a brief on entries, exits and material moves. Fintel resolves the saved screen and monitor through MCP. [Recurring research](skills/fintel-recurring-research/SKILL.md) |
+| “Save the finished thesis in my private notebook and show me which Fintel alert could track its next catalyst.” | A preview of the notebook entry and the matching alert, if available. [Research actions](skills/fintel-research-actions/SKILL.md) |
+| “Give me a short-interest shortlist, then make a squeeze scorecard for the top name.” | A ranked shortlist and a report on short interest, borrowing and price/volume evidence. [Stock discovery](skills/fintel-stock-discovery/SKILL.md) · [Short-squeeze assessment](skills/fintel-short-squeeze-assessment/SKILL.md) |
+
+Report workflows create a Markdown file or a Claude artifact when the client
+supports it. You can ask for a different format or a quick chat answer.
+
+## Sign in
+
+When Claude prompts you to connect, sign in to Fintel or create a free Fintel account, then
+approve the OAuth request. Data access and usage follow your Fintel plan and API credits.
+You can revoke access from
+[Fintel Connected applications](https://fintel.io/oauth/connections).
 
 ## What the connector can do in your Fintel account
 
@@ -63,29 +97,6 @@ Ordinary request logging and API credit accounting apply across the catalog. The
 | `fintel.delete_research_monitor` | Permanently deletes a private monitor, versions, captures and comparison history. Dry run previews only. | Account owner. | No. |
 | `fintel.evaluate_research_monitor` | Runs a saved screen and stores a private capture and comparison. | Account owner. | The connector offers no individual capture deletion. Deleting the monitor removes its history. |
 | `fintel.market_radar_event` | Sends a fixed widget interaction event to Fintel's usage log when the widget is enabled. | Fintel operators with access to usage logs. | The connector offers no deletion. |
-
-## Sign in
-
-When Claude prompts you to connect, sign in to Fintel or create a free Fintel account, then
-approve the OAuth request. Data access and usage follow your Fintel plan and API credits.
-You can revoke access from
-[Fintel Connected applications](https://fintel.io/oauth/connections).
-
-## Try it
-
-| Ask Claude | What you get |
-| --- | --- |
-| “I’m new to Fintel. Help me find US dividend stocks to research over the next year.” | A dated shortlist, an explanation of the ranking or screen, and a follow-up based on the results. [Investment research onboarding](skills/investment-research-onboarding/SKILL.md) |
-| “Make a one-page company briefing for MSFT with valuation, growth and the next catalyst.” | A dated tear sheet with sources and coverage notes. [Company briefing](skills/fintel-company-briefing/SKILL.md) |
-| “Give me a short-interest shortlist, then make a squeeze scorecard for the top name.” | A ranked shortlist and a report on short interest, borrowing and price/volume evidence. [Stock discovery](skills/fintel-stock-discovery/SKILL.md) · [Short-squeeze assessment](skills/fintel-short-squeeze-assessment/SKILL.md) |
-| “Make an AAPL earnings preview I can share with my team.” | A report with calendar status, consensus, prior reactions and questions for the call. [Earnings preview](skills/fintel-earnings-preview/SKILL.md) |
-| “Give me a weekly digest of my Fintel Tech watchlist.” | A private report of dated changes and coverage by listing. [Watchlist briefing](skills/fintel-watchlist-briefing/SKILL.md) |
-| “Find the five largest US common stocks above 100 billion US dollars by market cap.” | Review and refine matches in chat. Say “Save this as Large US Companies” to keep the rules, or “Track this weekly” to preview a recurring monitor setup. [Screen builder](skills/fintel-screen-builder/SKILL.md) |
-| “Monitor my saved Workbench screen Weekly Liquidity each week.” | In Cowork, review the monitor setup and approve each action before scheduling a brief on entries, exits and material moves. Fintel resolves the saved screen and monitor through MCP. [Recurring research](skills/fintel-recurring-research/SKILL.md) |
-| “Save the finished thesis in my private notebook and show me which Fintel alert could track its next catalyst.” | A preview of the notebook entry and the matching alert, if available. [Research actions](skills/fintel-research-actions/SKILL.md) |
-
-Report workflows create a Markdown file or a Claude artifact when the client
-supports it. You can ask for a different format or a quick chat answer.
 
 ## Results in Claude
 

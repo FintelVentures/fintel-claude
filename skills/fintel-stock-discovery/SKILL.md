@@ -1,6 +1,6 @@
 ---
 name: fintel-stock-discovery
-description: Answer “Which stocks should I research?” or “Which stocks have high short interest?” with ranked Fintel shortlists for short interest, squeeze candidates, options flow, dividend yield or market movers. Offer research ideas without buy recommendations. Use screen-builder for custom screens and specialist assessments for individual stocks.
+description: Answer “Which stocks should I research?” or “Which stocks have high short interest?” with ranked Fintel shortlists for short interest, squeeze candidates, options activity, dividend yield or market movers. Offer research ideas without buy recommendations. Use screen-builder for custom screens and specialist assessments for individual stocks.
 ---
 
 # Stock discovery
@@ -13,8 +13,7 @@ Present Fintel leaderboards and rankings as research shortlists, not recommendat
    `fintel_get_short_interest_leaderboard` for reported short-interest rankings and
    `fintel_get_short_squeeze_leaderboard` for squeeze-score candidates. Preserve short-interest
    settlement dates and the board's numerator, denominator and units.
-   or bearish direction. Report its completed session, model version, staleness and publication
-   floor status. For other boards, use `fintel_list_leaderboards` or `fintel_list_rankings`,
+   For other boards, use `fintel_list_leaderboards` or `fintel_list_rankings`,
    then choose the matching board or `fintel_get_leaderboard`.
 2. Check the selected board's catalog entry for supported filters before requesting a shortlist.
    For factor rankings with `country_filter_supported`, pass the requested ISO country code

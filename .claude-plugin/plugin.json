@@ -1,8 +1,8 @@
 {
   "name": "fintel",
   "displayName": "Fintel Stock Research",
-  "version": "0.5.15",
-  "description": "Stock research and investing help for beginners and experienced investors. Look up a stock's earnings, valuation, dividends, short interest and short squeeze risk, insider trades, institutional ownership, see what big investors reported buying, and track your watchlist.",
+  "version": "0.5.16",
+  "description": "Stock research in plain English. Screen stocks, compare companies, and review earnings, dividends, valuation, analyst ratings, price targets and estimate revisions. Search SEC filings, track insider trades and 13F ownership, and review disclosed ETF holdings and end-of-day options data. Follow watchlists, market trends, short interest and squeeze risk.",
   "author": {
     "name": "Fintel",
     "url": "https://fintel.io"
@@ -24,7 +24,17 @@
     "institutional ownership",
     "earnings",
     "dividends",
-    "SEC filings"
+    "SEC filings",
+    "13F",
+    "stock screener",
+    "options analysis",
+    "implied volatility",
+    "open interest",
+    "analyst ratings",
+    "price targets",
+    "analyst estimates",
+    "ETF holdings",
+    "stock valuation"
   ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/FintelVentures/fintel-claude#readme",

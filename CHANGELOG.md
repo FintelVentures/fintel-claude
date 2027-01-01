@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.16
+
+- Updated the Claude directory listing to highlight stock screening, company comparisons, analyst ratings and price targets, 13F ownership, ETF holdings, and end-of-day options analysis.
+- Moved example prompts and sign-in instructions near the top of the README and added examples for analyst consensus, options positioning and ETF holdings.
+- Updated stock discovery guidance for end-of-day options activity.
+
 ## 0.5.15
 
 - Shortened the plugin display name to “Fintel Stock Research”.
